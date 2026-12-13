@@ -39,11 +39,8 @@ const alternates = available.map((l) => ({ hreflang: LANG_META[l].htmlLang, href
 const xDefault = new URL(path, SITE.url).href;
 
 const nav = [
-  { href: localize(lang, '/') + '#this-week', label: t.nav.week },
-  { href: localize(lang, '/') + '#deadlines', label: t.nav.deadlines },
-  { href: localize(lang, '/') + '#guides', label: t.nav.guides },
+  // Only links to real pages (no jumps to sections of the homepage).
   { href: localize(lang, '/events/'), label: t.nav.free },
-  { href: localize(lang, '/') + '#families', label: t.nav.families },
   { href: localize('en', '/about/'), label: t.nav.about },
 ];
 ---
