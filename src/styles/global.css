@@ -174,3 +174,4 @@ h1, h2, h3 { margin: 0; }
 .places { list-style: none; padding: 0; }
 .places li { border-left: 6px solid var(--sapphire); padding: 6px 0 6px 14px; margin: 0 0 14px; }
 .btnrow { display: flex; flex-wrap: wrap; gap: 12px; }
+.letter { white-space: pre-wrap; font-family: inherit; font-size: 18px; background: var(--white, #fff); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--amethyst); padding: 20px 22px; margin: 0 0 24px; }

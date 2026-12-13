@@ -90,7 +90,7 @@ export const HOME = {
     { href: '/food-help/', langs: 'EN · NE · ES', en: 'WIC, SNAP + food pantries', ne: 'WIC, SNAP र खाद्य भण्डार', es: 'WIC, SNAP y despensas' },
     { href: '/childcare/', langs: 'EN · NE · ES', en: 'Childcare + free preschool', ne: 'बाल हेरचाह र निःशुल्क प्रिस्कुल', es: 'Cuidado infantil y preescolar gratis' },
     { href: '/free-things-to-do/', langs: 'EN · NE · ES', en: 'Free things to do with kids', ne: 'बच्चासँग निःशुल्क गतिविधि', es: 'Cosas gratis con niños' },
-    { href: null, langs: '', en: 'Your IEP + 504 rights', ne: 'तपाईंको IEP र 504 अधिकार', es: 'Tus derechos IEP y 504' },
+    { href: '/iep-504/', langs: 'EN · NE · ES', en: 'Your IEP + 504 rights', ne: 'तपाईंको IEP र 504 अधिकार', es: 'Tus derechos IEP y 504' },
     { href: null, langs: '', en: 'Talking to the school board', ne: 'स्कुल बोर्डसँग कुरा गर्ने', es: 'Hablar con la junta escolar' },
   ],
   soon: { en: 'Coming soon', ne: 'छिट्टै आउँदैछ', es: 'Muy pronto' } as L,

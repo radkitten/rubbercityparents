@@ -1,0 +1,236 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+import Sections, { type Section } from './Sections.astro';
+import type { Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const APS_SPED = 'https://www.akronschools.com/district/departments/special-education';
+const RIGHTS = 'https://education.ohio.gov/Topics/Special-Education/A-Guide-to-Parent-Rights-in-Special-Education';
+const ROADMAP = 'https://education.ohio.gov/getattachment/Topics/Special-Education/Families-of-Students-with-Disabilities/Sections/Section-1/EvaluationRoadmap92025-5-1.pdf.aspx?lang=en-US';
+const FAMILIES = 'https://education.ohio.gov/Topics/Special-Education/Families-of-Students-with-Disabilities';
+const OCECD = 'https://www.ocecd.org/';
+const DRO = 'https://www.disabilityrightsohio.org/';
+const OCR = 'https://www.ed.gov/about/ed-offices/ocr';
+
+const T: Record<Lang, { title: string; description: string; h1: string; sections: Section[] }> = {
+  en: {
+    title: 'IEP and 504 rights in Akron: how to get your kid evaluated and supported',
+    description: 'How to get an IEP or 504 plan at Akron Public Schools: the letter to send, the Ohio deadlines the school has to meet, your rights in meetings, and free help.',
+    h1: 'Your IEP and 504 rights in Akron',
+    sections: [
+      {
+        h: 'IEP or 504? The quick version',
+        items: [
+          'IEP (Individualized Education Program): for kids whose disability means they need specially designed teaching. It comes with goals, services like speech or OT, and progress reports. The law behind it is IDEA, the federal special education law.',
+          'A 504 plan: for kids with a disability who can learn in a regular class with the right accommodations, like extra test time, breaks, a seat up front or nurse visits. ADHD, anxiety, diabetes and serious allergies are common examples. It comes from Section 504, a federal civil rights law.',
+          "Not sure which one fits? Ask for an evaluation anyway. The evaluation is how everyone finds out.",
+        ],
+      },
+      {
+        id: 'request',
+        h: 'Step 1: Ask for an evaluation in writing',
+        p: [
+          "If you think your kid has a disability that's getting in the way at school, you can ask APS to evaluate them for free. Put it in writing, even an email counts. Send it to your kid's teacher, the principal and the APS Office of Special Education (330-761-3146). Keep a copy with the date.",
+          'You can copy this:',
+        ],
+        letter: "Dear [principal's name],\n\nI am the parent of [child's name], a student in [grade] at [school]. I am concerned about [their reading / behavior / attention / speech / other]. I am requesting a full evaluation for special education services under IDEA, and for Section 504.\n\nPlease send me the consent form and let me know the next steps. I prefer to communicate in [English / Nepali / Spanish / other] and would like an interpreter at meetings.\n\nThank you,\n[Your name]\n[Phone and email]\n[Date]",
+        callout: "A school can try extra help (\"interventions\") first, but that can't be used to stall your evaluation.",
+      },
+      {
+        id: 'timeline',
+        h: 'Step 2: The clock Ohio puts on the school',
+        items: [
+          '30 days: After the school gets your request, it has 30 days to respond. It either asks for your consent to evaluate, or sends a written notice explaining why it refuses.',
+          '60 days: Once you sign consent, the school has 60 calendar days to finish the evaluation. The results go in an Evaluation Team Report (ETR), and you meet with the team to go over them.',
+          '30 days: If your kid qualifies, the team has 30 days to write the IEP with you.',
+          'Every 3 years: Kids with an IEP get re-evaluated at least every three years. You can ask sooner.',
+        ],
+      },
+      {
+        id: 'meetings',
+        h: 'Your rights in meetings',
+        items: [
+          "You're a full member of the team. Nothing gets decided about your kid without you.",
+          'You can bring someone: a partner, a friend, an advocate, someone who knows your kid.',
+          "If English isn't your first language, the school has to make sure you understand. Ask for an interpreter ahead of time.",
+          "You don't have to sign anything at the meeting. You can take the IEP home to read it first.",
+          'You can ask for a meeting any time things aren\'t working, and you can see your kid\'s school records.',
+          "Write things down. Follow up big conversations with an email that says what was agreed.",
+        ],
+      },
+      {
+        id: 'little-kids',
+        h: 'Kids under 5',
+        p: [
+          'From age 3, APS has to evaluate and serve kids with disabilities, even if they are not in school yet. Ask the APS Office of Special Education about preschool special education.',
+          "Under 3? Ohio's early intervention program, Help Me Grow, is where to start.",
+        ],
+      },
+      {
+        id: 'help',
+        h: 'Free help when you get stuck',
+        places: [
+          { name: 'Ohio Coalition for the Education of Children with Disabilities (OCECD)', detail: "Ohio's official parent training and information center. Free advocates and answers. 740-382-5452." },
+          { name: 'Disability Rights Ohio', detail: 'Free legal advocacy for people with disabilities. 800-282-9181.' },
+          { name: 'Ohio Office for Exceptional Children', detail: 'The state office that oversees special education. You can file a complaint here. 877-644-6338.' },
+          { name: 'U.S. Office for Civil Rights', detail: 'For 504 and disability discrimination complaints. 800-421-3481. Complaints usually have to be filed within 180 days.' },
+        ],
+        links: [{ label: 'Ohio guide to parent rights', href: RIGHTS }, { label: 'OCECD', href: OCECD }],
+      },
+    ],
+  },
+  ne: {
+    title: 'एक्रनमा IEP र 504 अधिकार: बच्चाको मूल्याङ्कन र सहयोग कसरी पाउने',
+    description: 'एक्रन पब्लिक स्कुलमा IEP वा 504 योजना कसरी पाउने: पठाउनुपर्ने पत्र, स्कुलले पूरा गर्नुपर्ने ओहायोका म्याद, बैठकमा तपाईंका अधिकार, र निःशुल्क सहयोग।',
+    h1: 'एक्रनमा तपाईंको IEP र 504 अधिकार',
+    sections: [
+      {
+        h: 'IEP कि 504? छोटोमा',
+        items: [
+          'IEP (Individualized Education Program): अपाङ्गताका कारण विशेष रूपमा तयार गरिएको पढाइ चाहिने बच्चाका लागि। यसमा लक्ष्य, बोली वा OT जस्ता सेवा र प्रगति रिपोर्ट हुन्छ। यसको कानुन IDEA, संघीय विशेष शिक्षा कानुन हो।',
+          '504 योजना: उचित सहुलियतसहित नियमित कक्षामै पढ्न सक्ने अपाङ्गता भएका बच्चाका लागि, जस्तै परीक्षामा थप समय, विश्राम, अगाडि बस्ने ठाउँ वा नर्सकहाँ जाने अनुमति। ADHD, चिन्ता, मधुमेह र गम्भीर एलर्जी सामान्य उदाहरण हुन्। यो Section 504, संघीय नागरिक अधिकार कानुनबाट आउँछ।',
+          'कुन मिल्छ थाहा छैन? तैपनि मूल्याङ्कन माग्नुहोस्। मूल्याङ्कनबाटै सबैलाई थाहा हुन्छ।',
+        ],
+      },
+      {
+        id: 'request',
+        h: 'चरण 1: लिखित रूपमा मूल्याङ्कन माग्नुहोस्',
+        p: [
+          'तपाईंको बच्चालाई स्कुलमा बाधा पुर्‍याउने अपाङ्गता छ जस्तो लाग्छ भने APS लाई निःशुल्क मूल्याङ्कन गर्न भन्न सक्नुहुन्छ। लिखित रूपमा दिनुहोस्, इमेल पनि हुन्छ। बच्चाको शिक्षक, प्रधानाध्यापक र APS Office of Special Education (330-761-3146) लाई पठाउनुहोस्। मितिसहित एक प्रति राख्नुहोस्।',
+          'यो प्रयोग गर्न सक्नुहुन्छ (स्कुलका लागि अङ्ग्रेजीमा पठाउन सकिन्छ, वा नेपालीमै):',
+        ],
+        letter: "आदरणीय [प्रधानाध्यापकको नाम],\n\nम [बच्चाको नाम] को अभिभावक हुँ, जो [स्कुल] मा [कक्षा] मा पढ्छ। मलाई [पढाइ / व्यवहार / ध्यान / बोली / अन्य] बारे चिन्ता छ। म IDEA अन्तर्गत विशेष शिक्षा सेवा र Section 504 का लागि पूर्ण मूल्याङ्कन अनुरोध गर्दछु।\n\nकृपया सहमति फारम पठाइदिनुहोस् र अर्को चरण बताइदिनुहोस्। म [नेपाली / अङ्ग्रेजी / अन्य] भाषामा कुरा गर्न चाहन्छु र बैठकमा दोभाषे चाहन्छु।\n\nधन्यवाद,\n[तपाईंको नाम]\n[फोन र इमेल]\n[मिति]",
+        callout: 'स्कुलले पहिले थप सहयोग ("interventions") दिन सक्छ, तर त्यसलाई मूल्याङ्कन ढिलो गर्न प्रयोग गर्न पाइँदैन।',
+      },
+      {
+        id: 'timeline',
+        h: 'चरण 2: ओहायोले स्कुललाई दिएको समयसीमा',
+        items: [
+          '30 दिन: अनुरोध पाएपछि स्कुलसँग जवाफ दिन 30 दिन हुन्छ। कि मूल्याङ्कनका लागि तपाईंको सहमति माग्छ, कि किन अस्वीकार गर्‍यो भनेर लिखित सूचना पठाउँछ।',
+          '60 दिन: तपाईंले सहमतिमा हस्ताक्षर गरेपछि स्कुलसँग मूल्याङ्कन सक्न 60 दिन हुन्छ। नतिजा Evaluation Team Report (ETR) मा हुन्छ, र तपाईं टोलीसँग बसेर हेर्नुहुन्छ।',
+          '30 दिन: बच्चा योग्य भए टोलीले तपाईंसँग मिलेर 30 दिनभित्र IEP लेख्नुपर्छ।',
+          'हरेक 3 वर्ष: IEP भएका बच्चाको कम्तीमा हरेक तीन वर्षमा पुनः मूल्याङ्कन हुन्छ। तपाईं चाँडो माग्न सक्नुहुन्छ।',
+        ],
+      },
+      {
+        id: 'meetings',
+        h: 'बैठकमा तपाईंका अधिकार',
+        items: [
+          'तपाईं टोलीको पूर्ण सदस्य हुनुहुन्छ। तपाईंबिना बच्चाबारे केही निर्णय हुँदैन।',
+          'तपाईं कसैलाई ल्याउन सक्नुहुन्छ: जीवनसाथी, साथी, अधिवक्ता, बच्चालाई चिन्ने कोही।',
+          'अङ्ग्रेजी तपाईंको पहिलो भाषा होइन भने स्कुलले तपाईंले बुझ्नुभएको सुनिश्चित गर्नुपर्छ। पहिल्यै दोभाषे माग्नुहोस्।',
+          'बैठकमै केहीमा हस्ताक्षर गर्नु पर्दैन। IEP घर लगेर पहिले पढ्न सक्नुहुन्छ।',
+          'कुरा नमिलेको बेला जुनसुकै बेला बैठक माग्न सक्नुहुन्छ, र बच्चाको स्कुल रेकर्ड हेर्न सक्नुहुन्छ।',
+          'कुरा लेखेर राख्नुहोस्। ठूला कुराकानीपछि के सहमति भयो भनेर इमेल पठाउनुहोस्।',
+        ],
+      },
+      {
+        id: 'little-kids',
+        h: '5 वर्षमुनिका बच्चा',
+        p: [
+          '3 वर्षदेखि, स्कुल नगएका भए पनि APS ले अपाङ्गता भएका बच्चाको मूल्याङ्कन र सेवा गर्नुपर्छ। प्रिस्कुल विशेष शिक्षाबारे APS Office of Special Education लाई सोध्नुहोस्।',
+          '3 वर्षमुनि? ओहायोको प्रारम्भिक हस्तक्षेप कार्यक्रम Help Me Grow बाट सुरु गर्नुहोस्।',
+        ],
+      },
+      {
+        id: 'help',
+        h: 'अड्किँदा निःशुल्क सहयोग',
+        places: [
+          { name: 'Ohio Coalition for the Education of Children with Disabilities (OCECD)', detail: 'ओहायोको आधिकारिक अभिभावक तालिम र सूचना केन्द्र। निःशुल्क अधिवक्ता र जवाफ। 740-382-5452।' },
+          { name: 'Disability Rights Ohio', detail: 'अपाङ्गता भएका व्यक्तिका लागि निःशुल्क कानुनी वकालत। 800-282-9181।' },
+          { name: 'Ohio Office for Exceptional Children', detail: 'विशेष शिक्षाको निगरानी गर्ने राज्य कार्यालय। यहाँ उजुरी दिन सकिन्छ। 877-644-6338।' },
+          { name: 'U.S. Office for Civil Rights', detail: '504 र अपाङ्गता भेदभावका उजुरीका लागि। 800-421-3481। उजुरी प्रायः 180 दिनभित्र दिनुपर्छ।' },
+        ],
+        links: [{ label: 'अभिभावक अधिकारबारे ओहायोको गाइड', href: RIGHTS }, { label: 'OCECD', href: OCECD }],
+      },
+    ],
+  },
+  es: {
+    title: 'Derechos IEP y 504 en Akron: cómo lograr que evalúen y apoyen a tu hijo',
+    description: 'Cómo conseguir un IEP o un plan 504 en Akron Public Schools: la carta que debes enviar, los plazos de Ohio que la escuela debe cumplir, tus derechos en las reuniones y ayuda gratis.',
+    h1: 'Tus derechos IEP y 504 en Akron',
+    sections: [
+      {
+        h: '¿IEP o 504? Lo básico',
+        items: [
+          'IEP (Programa de Educación Individualizada): para niños cuya discapacidad requiere enseñanza diseñada especialmente. Incluye metas, servicios como terapia del habla u ocupacional, y reportes de progreso. La ley detrás es IDEA, la ley federal de educación especial.',
+          'Plan 504: para niños con una discapacidad que pueden aprender en un salón regular con las adaptaciones correctas, como más tiempo en exámenes, descansos, sentarse adelante o visitas a la enfermera. TDAH, ansiedad, diabetes y alergias graves son ejemplos comunes. Viene de la Sección 504, una ley federal de derechos civiles.',
+          '¿No sabes cuál aplica? Pide la evaluación de todos modos. La evaluación es como todos lo averiguan.',
+        ],
+      },
+      {
+        id: 'request',
+        h: 'Paso 1: Pide una evaluación por escrito',
+        p: [
+          'Si crees que tu hijo tiene una discapacidad que le afecta en la escuela, puedes pedir que APS lo evalúe gratis. Hazlo por escrito, un correo electrónico cuenta. Envíalo a la maestra, al director y a la Oficina de Educación Especial de APS (330-761-3146). Guarda una copia con la fecha.',
+          'Puedes copiar esto:',
+        ],
+        letter: "Estimado/a [nombre del director/a]:\n\nSoy el padre/la madre de [nombre del niño], estudiante de [grado] en [escuela]. Me preocupa [su lectura / conducta / atención / habla / otro]. Solicito una evaluación completa para servicios de educación especial bajo IDEA, y para la Sección 504.\n\nPor favor envíenme el formulario de consentimiento e indíquenme los próximos pasos. Prefiero comunicarme en [español / inglés / otro] y quisiera un intérprete en las reuniones.\n\nGracias,\n[Tu nombre]\n[Teléfono y correo]\n[Fecha]",
+        callout: 'La escuela puede intentar primero ayuda extra ("intervenciones"), pero no puede usarla para retrasar tu evaluación.',
+      },
+      {
+        id: 'timeline',
+        h: 'Paso 2: Los plazos que Ohio le pone a la escuela',
+        items: [
+          '30 días: Después de recibir tu solicitud, la escuela tiene 30 días para responder. O te pide consentimiento para evaluar, o te envía un aviso por escrito explicando por qué se niega.',
+          '60 días: Cuando firmas el consentimiento, la escuela tiene 60 días calendario para terminar la evaluación. Los resultados van en un Evaluation Team Report (ETR), y te reúnes con el equipo para revisarlos.',
+          '30 días: Si tu hijo califica, el equipo tiene 30 días para escribir el IEP contigo.',
+          'Cada 3 años: Los niños con IEP se reevalúan al menos cada tres años. Puedes pedirlo antes.',
+        ],
+      },
+      {
+        id: 'meetings',
+        h: 'Tus derechos en las reuniones',
+        items: [
+          'Eres miembro pleno del equipo. Nada sobre tu hijo se decide sin ti.',
+          'Puedes llevar a alguien: tu pareja, una amistad, un defensor, alguien que conozca a tu hijo.',
+          'Si el inglés no es tu primer idioma, la escuela tiene que asegurarse de que entiendas. Pide un intérprete con anticipación.',
+          'No tienes que firmar nada en la reunión. Puedes llevarte el IEP a casa para leerlo primero.',
+          'Puedes pedir una reunión cuando las cosas no estén funcionando, y puedes ver los expedientes escolares de tu hijo.',
+          'Anota todo. Después de conversaciones importantes, manda un correo con lo que se acordó.',
+        ],
+      },
+      {
+        id: 'little-kids',
+        h: 'Niños menores de 5',
+        p: [
+          'Desde los 3 años, APS tiene que evaluar y atender a niños con discapacidades, aunque todavía no estén en la escuela. Pregunta a la Oficina de Educación Especial de APS por la educación especial preescolar.',
+          '¿Menor de 3? El programa de intervención temprana de Ohio, Help Me Grow, es donde se empieza.',
+        ],
+      },
+      {
+        id: 'help',
+        h: 'Ayuda gratis cuando te atores',
+        places: [
+          { name: 'Ohio Coalition for the Education of Children with Disabilities (OCECD)', detail: 'El centro oficial de capacitación e información para padres de Ohio. Defensores y respuestas gratis. 740-382-5452.' },
+          { name: 'Disability Rights Ohio', detail: 'Defensa legal gratis para personas con discapacidades. 800-282-9181.' },
+          { name: 'Ohio Office for Exceptional Children', detail: 'La oficina estatal que supervisa la educación especial. Aquí puedes presentar una queja. 877-644-6338.' },
+          { name: 'Oficina de Derechos Civiles de EE. UU. (OCR)', detail: 'Para quejas sobre 504 y discriminación por discapacidad. 800-421-3481. Normalmente hay que presentarlas dentro de 180 días.' },
+        ],
+        links: [{ label: 'Guía de Ohio sobre derechos de los padres', href: RIGHTS }, { label: 'OCECD', href: OCECD }],
+      },
+    ],
+  },
+};
+const t = T[lang];
+---
+<GuideLayout
+  lang={lang}
+  path="/iep-504/"
+  title={t.title}
+  description={t.description}
+  h1={t.h1}
+  updated="2026-12-13"
+  sources={[
+    { label: 'Akron Public Schools: Office of Special Education', href: APS_SPED },
+    { label: 'Ohio Department of Education and Workforce: A Guide to Parent Rights in Special Education', href: RIGHTS },
+    { label: 'Ohio Department of Education and Workforce: Evaluation Roadmap for Families (2025)', href: ROADMAP },
+    { label: 'Ohio Department of Education and Workforce: Families of Students with Disabilities', href: FAMILIES },
+    { label: 'Ohio Coalition for the Education of Children with Disabilities', href: OCECD },
+    { label: 'Disability Rights Ohio', href: DRO },
+    { label: 'U.S. Department of Education: Office for Civil Rights', href: OCR },
+  ]}
+>
+  <Sections lang={lang} sections={t.sections} />
+</GuideLayout>

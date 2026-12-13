@@ -11,6 +11,7 @@ export interface Section {
   places?: { name: string; detail: string }[];
   links?: Link[];
   callout?: string;
+  letter?: string;
 }
 interface Props { lang: Lang; sections: Section[] }
 const { lang, sections } = Astro.props;
@@ -19,7 +20,7 @@ const href = (h: string) => (h.startsWith('/') ? localize(lang, h) : h);
 {sections.map((s) => (
   <section id={s.id}>
     <h2>{s.h}</h2>
-    {s.callout && <p class="callout">{s.callout}</p>}
+    {s.callout && !s.letter && <p class="callout">{s.callout}</p>}
     {s.p?.map((t) => <p>{t}</p>)}
     {s.items && <ul>{s.items.map((i) => <li>{i}</li>)}</ul>}
     {s.places && (
@@ -27,6 +28,8 @@ const href = (h: string) => (h.startsWith('/') ? localize(lang, h) : h);
         {s.places.map((pl) => <li><strong>{pl.name}</strong><br />{pl.detail}</li>)}
       </ul>
     )}
+    {s.letter && <pre class="letter">{s.letter}</pre>}
+    {s.letter && s.callout && <p class="callout">{s.callout}</p>}
     {s.links && (
       <p class="btnrow">
         {s.links.map((l, i) => <a class={`btn ${i === 0 ? 'btn--emerald' : 'btn--amethyst'}`} href={href(l.href)}>{l.label} →</a>)}
