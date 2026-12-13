@@ -55,7 +55,8 @@ h1, h2, h3 { margin: 0; }
 .hero__text { flex: 999 1 560px; min-width: 0; }
 .kicker { margin: 0 0 12px; font-weight: 800; font-size: 17px; letter-spacing: 0.08em; text-transform: uppercase; }
 .hero h1 { font-family: var(--display); font-size: clamp(38px, 5.5vw, 64px); line-height: 1.04; letter-spacing: -0.01em; }
-.hl { background: var(--ruby); color: var(--white); padding: 0 8px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.hl { display: inline-block; background: var(--ruby); color: var(--white); line-height: 1; padding: 0.24em 0.25em 0; margin: 0 0.06em; }
+:lang(ne) .hl { line-height: 1.2; padding: 0.06em 0.33em 0; }
 .hero__sub { margin: 20px 0 0; font-size: 23px; max-width: 620px; }
 
 .card-signup { flex: 1 1 340px; background: var(--white); border: var(--border); box-shadow: var(--shadow); padding: 28px; display: flex; flex-direction: column; gap: 12px; transform: rotate(1deg); }
