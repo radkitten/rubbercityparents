@@ -86,14 +86,14 @@ export const HOME = {
   soon: { en: 'Coming soon', ne: 'छिट्टै आउँदैछ', es: 'Muy pronto' } as L,
   familiesTitle: { en: 'Every family. No exceptions.', ne: 'हरेक परिवार। कुनै अपवाद छैन।', es: 'Todas las familias. Sin excepciones.' } as L,
   familiesBody: {
-    en: "Queer parents, single parents, grandparents raising grandkids, foster families, families new to Akron. There's a guide for you, written for you.",
-    ne: 'LGBTQ+ अभिभावक, एकल अभिभावक, नातिनातिना हुर्काउने हजुरबा-हजुरआमा, फस्टर परिवार, एक्रनमा नयाँ आएका परिवार। तपाईंका लागि लेखिएको गाइड यहाँ छ।',
-    es: 'Padres y madres LGBTQ+, familias monoparentales, abuelos criando a sus nietos, familias de acogida, familias recién llegadas a Akron. Hay una guía para ti, escrita para ti.',
+    en: "Queer parents, single parents, relatives and other caregivers raising kids, foster families, families new to Akron. There's a guide for you, written for you.",
+    ne: 'LGBTQ+ अभिभावक, एकल अभिभावक, बच्चा हुर्काउने आफन्त र अन्य हेरचाहकर्ता, फस्टर परिवार, एक्रनमा नयाँ आएका परिवार। तपाईंका लागि लेखिएको गाइड यहाँ छ।',
+    es: 'Padres y madres LGBTQ+, familias monoparentales, familiares y otros cuidadores criando niños, familias de acogida, familias recién llegadas a Akron. Hay una guía para ti, escrita para ti.',
   } as L,
   chips: {
-    en: ['LGBTQ+ families', 'New to Akron', 'Grandparents', 'Single parents', 'Foster families'],
-    ne: ['LGBTQ+ परिवार', 'एक्रनमा नयाँ', 'हजुरबा-हजुरआमा', 'एकल अभिभावक', 'फस्टर परिवार'],
-    es: ['Familias LGBTQ+', 'Nuevos en Akron', 'Abuelos', 'Familias monoparentales', 'Familias de acogida'],
+    en: ['LGBTQ+ families', 'New to Akron', 'Caregivers', 'Single parents', 'Foster families'],
+    ne: ['LGBTQ+ परिवार', 'एक्रनमा नयाँ', 'हेरचाहकर्ता', 'एकल अभिभावक', 'फस्टर परिवार'],
+    es: ['Familias LGBTQ+', 'Nuevos en Akron', 'Cuidadores', 'Familias monoparentales', 'Familias de acogida'],
   } as L<string[]>,
   cta: {
     en: { text: 'Want to speak up about Akron schools?', button: 'Go to Rubber City Schools →' },
