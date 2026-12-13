@@ -43,8 +43,8 @@ h1, h2, h3 { margin: 0; }
 /* Header */
 .header { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; }
 .logo { text-decoration: none; display: flex; align-items: center; gap: 12px; color: var(--ink); }
-.logo__chip { font-family: var(--display); font-size: 30px; line-height: 1; background: var(--emerald); color: var(--white); padding: 8px 12px; border: var(--border); transform: rotate(-2deg); display: inline-block; }
-.logo__word { font-family: var(--display); font-size: 30px; line-height: 1; }
+.logo__chip { font-family: var(--display); font-size: clamp(32px, 4vw, 42px); line-height: 1; background: var(--emerald); color: var(--white); padding: 8px 14px; border: var(--border); transform: rotate(-2deg); display: inline-block; }
+.logo__word { font-family: var(--display); font-size: clamp(32px, 4vw, 42px); line-height: 1; }
 .mainnav { display: flex; flex-wrap: wrap; gap: 6px 22px; font-weight: 800; font-size: 19px; }
 .mainnav a { text-decoration: none; padding-block: 8px; }
 
