@@ -17,9 +17,9 @@ export const HOME = {
     } as L,
   },
   kicker: {
-    en: 'For Akron Public Schools families · North Hill made',
-    ne: 'एक्रन पब्लिक स्कुलका परिवारहरूका लागि · नर्थ हिलमा बनाइएको',
-    es: 'Para familias de Akron Public Schools · Hecho en North Hill',
+    en: 'For Akron Public Schools families · Made in Akron',
+    ne: 'एक्रन पब्लिक स्कुलका परिवारहरूका लागि · एक्रनमा बनाइएको',
+    es: 'Para familias de Akron Public Schools · Hecho en Akron',
   } as L,
   h1: {
     en: { before: "What's happening at APS, what it means for ", hl: 'your kid', after: ', and what to do about it.' },

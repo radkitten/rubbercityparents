@@ -84,7 +84,7 @@ const nav = [
     </nav>
   </header>
 
-  {t.translationNote && <p class="wrap translation-note">{t.translationNote}</p>}
+  {t.translationNote && <p class="wrap translation-note">{t.translationNote} {t.translationCta} <a href={SITE.contact}>{t.translationLink} →</a></p>}
 
   <main id="main">
     <slot />

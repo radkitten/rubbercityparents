@@ -4,6 +4,7 @@ export const LAUNCHED = false;
 
 export const SITE = {
   name: 'Rubber City Parents',
+  contact: 'https://rubbercityschools.org/contact/',
   url: 'https://rubbercityparents.org',
   schoolsSite: 'https://rubbercityschools.org',
 };
@@ -29,24 +30,30 @@ export const UI = {
     nav: { week: 'This week', deadlines: 'Deadlines', guides: 'Guides', free: 'Free stuff', families: 'Families', about: 'About' },
     langNav: 'Language',
     mainNav: 'Main',
-    footer: 'Made by parents in North Hill, Akron. Pro-public school. Pro-everybody.',
+    footer: 'Made by parents in Akron. Pro-public school. Pro-everybody.',
     translationNote: '',
+    translationCta: '',
+    translationLink: '',
     tbd: 'TBD',
   },
   ne: {
     nav: { week: 'यो हप्ता', deadlines: 'म्याद', guides: 'गाइडहरू', free: 'निःशुल्क कुराहरू', families: 'परिवारहरू', about: 'हाम्रो बारेमा' },
     langNav: 'भाषा',
     mainNav: 'मुख्य',
-    footer: 'एक्रनको नर्थ हिलका अभिभावकहरूले बनाएको। सार्वजनिक स्कुलको पक्षमा। सबैको पक्षमा।',
-    translationNote: 'यो पृष्ठ AI को सहयोगमा अनुवाद गरिएको हो र समुदायका सदस्यहरूले समीक्षा गर्दैछन्।',
+    footer: 'एक्रनका अभिभावकहरूले बनाएको। सार्वजनिक स्कुलको पक्षमा। सबैको पक्षमा।',
+    translationNote: 'यो पृष्ठ AI को सहयोगमा अनुवाद गरिएको हो, त्यसैले यसमा गल्ती हुन सक्छ।',
+    translationCta: 'गल्ती भेट्नुभयो भने हामीलाई जानकारी दिनुहोस्, वा नेपाली पृष्ठहरू जाँच गर्न स्वयंसेवक बन्नुहोस्।',
+    translationLink: 'सम्पर्क गर्नुहोस्',
     tbd: 'मिति तय हुन बाँकी',
   },
   es: {
     nav: { week: 'Esta semana', deadlines: 'Fechas límite', guides: 'Guías', free: 'Cosas gratis', families: 'Familias', about: 'Nosotros' },
     langNav: 'Idioma',
     mainNav: 'Principal',
-    footer: 'Hecho por madres y padres de North Hill, Akron. A favor de la escuela pública. A favor de todos.',
-    translationNote: 'Esta página se tradujo con ayuda de IA y está siendo revisada por miembros de la comunidad.',
+    footer: 'Hecho por madres y padres de Akron. A favor de la escuela pública. A favor de todos.',
+    translationNote: 'Esta página se tradujo con ayuda de IA, así que puede tener errores.',
+    translationCta: 'Si encuentras uno, avísanos, o hazte voluntario para revisar las páginas en español.',
+    translationLink: 'Contáctanos',
     tbd: 'Por confirmar',
   },
 } as const;
