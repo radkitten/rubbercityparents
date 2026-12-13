@@ -6,37 +6,37 @@ type L<T = string> = Record<Lang, T>;
 export const HOME = {
   meta: {
     title: {
-      en: 'Rubber City Parents | Akron Public Schools news, deadlines and free stuff',
-      ne: 'Rubber City Parents | एक्रन पब्लिक स्कुलका समाचार, म्याद र निःशुल्क कुराहरू',
-      es: 'Rubber City Parents | Noticias, fechas límite y cosas gratis de las escuelas de Akron',
+      en: 'Rubber City Parents | For Akron parents: school news, deadlines, free stuff and help',
+      ne: 'Rubber City Parents | एक्रनका अभिभावकका लागि: स्कुल समाचार, म्याद, निःशुल्क कुराहरू र सहयोग',
+      es: 'Rubber City Parents | Para familias de Akron: escuelas, fechas, cosas gratis y ayuda',
     } as L,
     description: {
-      en: 'Plain-English Akron Public Schools news, every deadline in one place, and free things to do with kids in Akron. In English, Nepali and Spanish.',
-      ne: 'एक्रन पब्लिक स्कुलका समाचार सरल भाषामा, सबै म्याद एकै ठाउँमा, र एक्रनमा बच्चासँग गर्न सकिने निःशुल्क कुराहरू।',
-      es: 'Noticias de Akron Public Schools en lenguaje sencillo, todas las fechas límite en un solo lugar y cosas gratis para hacer con niños en Akron.',
+      en: 'A guide for Akron parents: plain-English school news, every deadline in one place, free things to do with kids, and help when you need it. In English, Nepali and Spanish.',
+      ne: 'एक्रनका अभिभावकका लागि गाइड: सरल भाषामा स्कुलका समाचार, सबै म्याद एकै ठाउँमा, बच्चासँग गर्न सकिने निःशुल्क कुराहरू, र चाहिएको बेला सहयोग।',
+      es: 'Una guía para familias de Akron: noticias escolares en lenguaje sencillo, todas las fechas límite en un solo lugar, cosas gratis para hacer con niños y ayuda cuando la necesitas.',
     } as L,
   },
   kicker: {
-    en: 'For Akron Public Schools families · Made in Akron',
-    ne: 'एक्रन पब्लिक स्कुलका परिवारहरूका लागि · एक्रनमा बनाइएको',
-    es: 'Para familias de Akron Public Schools · Hecho en Akron',
+    en: 'For Akron parents and caregivers · Made in Akron',
+    ne: 'एक्रनका अभिभावक र हेरचाहकर्ताहरूका लागि · एक्रनमा बनाइएको',
+    es: 'Para madres, padres y cuidadores de Akron · Hecho en Akron',
   } as L,
   h1: {
-    en: { before: "What's happening at APS, what it means for ", hl: 'your kid', after: ', and what to do about it.' },
-    ne: { before: 'APS मा के भइरहेको छ, ', hl: 'तपाईंको बच्चा', after: 'का लागि यसको अर्थ के हो, र तपाईं के गर्न सक्नुहुन्छ।' },
-    es: { before: 'Qué pasa en APS, qué significa para ', hl: 'tu hijo', after: ' y qué puedes hacer.' },
+    en: { before: 'Raising kids in ', hl: 'Akron', after: '? Start here.' },
+    ne: { before: '', hl: 'एक्रनमा', after: ' बच्चा हुर्काउँदै हुनुहुन्छ? यहाँबाट सुरु गर्नुहोस्।' },
+    es: { before: '¿Criando niños en ', hl: 'Akron', after: '? Empieza aquí.' },
   } as L<{ before: string; hl: string; after: string }>,
   sub: {
-    en: 'Plain-English school news, every deadline in one place, and free stuff to do. Weekly. No spin, no paywall.',
-    ne: 'सरल भाषामा स्कुलका समाचार, सबै म्याद एकै ठाउँमा, र निःशुल्क गर्न सकिने कुराहरू। हरेक हप्ता। कुनै पेवाल छैन।',
-    es: 'Noticias escolares en lenguaje sencillo, todas las fechas límite en un solo lugar y cosas gratis para hacer. Cada semana. Sin rodeos, sin muro de pago.',
+    en: 'School news in plain English, every deadline in one place, free things to do, and help when you need it. Weekly. No spin, no paywall.',
+    ne: 'सरल भाषामा स्कुलका समाचार, सबै म्याद एकै ठाउँमा, निःशुल्क गर्न सकिने कुराहरू, र चाहिएको बेला सहयोग। हरेक हप्ता। कुनै पेवाल छैन।',
+    es: 'Noticias escolares en lenguaje sencillo, todas las fechas límite en un solo lugar, cosas gratis para hacer y ayuda cuando la necesitas. Cada semana. Sin rodeos, sin muro de pago.',
   } as L,
   signup: {
     en: { title: 'Get the Sunday email', sub: 'One email a week. English, नेपाली or Español.', label: 'Your email', button: 'Sign me up' },
     ne: { title: 'आइतबारको इमेल पाउनुहोस्', sub: 'हप्तामा एउटा इमेल। English, नेपाली वा Español।', label: 'तपाईंको इमेल', button: 'साइन अप गर्नुहोस्' },
     es: { title: 'Recibe el correo del domingo', sub: 'Un correo a la semana. English, नेपाली o Español.', label: 'Tu correo electrónico', button: 'Suscribirme' },
   } as L<{ title: string; sub: string; label: string; button: string }>,
-  thisWeekTitle: { en: 'This week at APS', ne: 'यो हप्ता APS मा', es: 'Esta semana en APS' } as L,
+  thisWeekTitle: { en: 'This week in Akron', ne: 'यो हप्ता एक्रनमा', es: 'Esta semana en Akron' } as L,
   stories: [
     {
       href: '/enrollment/#open-enrollment',
@@ -96,8 +96,8 @@ export const HOME = {
     es: ['Familias LGBTQ+', 'Nuevos en Akron', 'Abuelos', 'Familias monoparentales', 'Familias de acogida'],
   } as L<string[]>,
   cta: {
-    en: { text: 'Mad about the closures? Do something with it.', button: 'Act at Rubber City Schools →' },
-    ne: { text: 'स्कुल बन्दको कुराले रिस उठेको छ? केही गर्नुहोस्।', button: 'Rubber City Schools मा कदम चाल्नुहोस् →' },
-    es: { text: '¿Te enojan los cierres? Haz algo al respecto.', button: 'Actúa en Rubber City Schools →' },
+    en: { text: 'Want to speak up about Akron schools?', button: 'Go to Rubber City Schools →' },
+    ne: { text: 'एक्रनका स्कुलबारे आवाज उठाउन चाहनुहुन्छ?', button: 'Rubber City Schools मा जानुहोस् →' },
+    es: { text: '¿Quieres alzar la voz sobre las escuelas de Akron?', button: 'Ir a Rubber City Schools →' },
   } as L<{ text: string; button: string }>,
 };
