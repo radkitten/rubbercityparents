@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { HOME } from '../data/home';
+import { HOME, KIT_FORMS } from '../data/home';
 import { upcoming, formatDate } from '../data/deadlines';
 import { SITE, UI, localize, type Lang } from '../i18n';
 
@@ -36,11 +36,11 @@ const schema = [
       <h1>{h1.before}<span class="hl">{h1.hl}</span>{h1.after}</h1>
       <p class="hero__sub">{HOME.sub[lang]}</p>
     </div>
-    <form class="card-signup" action="#" method="post" id="signup">
+    <form class="card-signup" action={KIT_FORMS[lang]} method="post" id="signup">
       <p class="card-signup__title">{s.title}</p>
       <p>{s.sub}</p>
       <label for="email">{s.label}</label>
-      <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+      <input id="email" name="email_address" type="email" autocomplete="email" placeholder="you@example.com" required />
       <button type="submit" class="btn btn--amethyst">{s.button}</button>
     </form>
   </section>

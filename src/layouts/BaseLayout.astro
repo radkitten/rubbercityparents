@@ -12,9 +12,11 @@ interface Props {
   available?: Lang[];
   /** Extra JSON-LD objects for this page. */
   schema?: Record<string, unknown>[];
+  /** Keep this page out of search (thank-you pages etc.). */
+  noindex?: boolean;
 }
 
-const { lang, title, description, path, available = [...LANGS], schema = [] } = Astro.props;
+const { lang, title, description, path, available = [...LANGS], schema = [], noindex = false } = Astro.props;
 
 // Build-time guard: no page ships untagged.
 if (!title || !description) {
@@ -42,7 +44,7 @@ const nav = [
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  {!LAUNCHED && <meta name="robots" content="noindex, nofollow" />}
+  {(!LAUNCHED || noindex) && <meta name="robots" content="noindex, nofollow" />}
   <link rel="canonical" href={canonical} />
   {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
   <link rel="alternate" hreflang="x-default" href={xDefault} />

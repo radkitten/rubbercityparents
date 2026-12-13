@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { localize, type Lang } from '../i18n';
+
+interface Props { lang: Lang; step: 'thanks' | 'confirmed' }
+const { lang, step } = Astro.props;
+
+const T = {
+  thanks: {
+    en: { title: 'Check your email | Rubber City Parents', h1: 'Almost done. Check your email.', body: "We just sent you a confirmation email. Tap the button in it and you're on the list.", tip: "Can't find it? Check your spam or promotions folder, and look for an email from Rubber City Parents.", back: 'Back to the homepage' },
+    ne: { title: 'इमेल हेर्नुहोस् | Rubber City Parents', h1: 'लगभग सकियो। आफ्नो इमेल हेर्नुहोस्।', body: 'हामीले भर्खरै पुष्टि गर्ने इमेल पठाएका छौं। त्यसमा भएको बटन थिच्नुहोस्, अनि तपाईं सूचीमा हुनुहुन्छ।', tip: 'भेट्नुभएन? स्प्याम वा प्रमोसन फोल्डर हेर्नुहोस्, र Rubber City Parents बाट आएको इमेल खोज्नुहोस्।', back: 'गृहपृष्ठमा फर्कनुहोस्' },
+    es: { title: 'Revisa tu correo | Rubber City Parents', h1: 'Casi listo. Revisa tu correo.', body: 'Te acabamos de enviar un correo de confirmación. Toca el botón y quedas en la lista.', tip: '¿No lo encuentras? Revisa la carpeta de spam o promociones y busca un correo de Rubber City Parents.', back: 'Volver al inicio' },
+  },
+  confirmed: {
+    en: { title: "You're in | Rubber City Parents", h1: "You're in.", body: 'Your first Sunday email lands this weekend: what changed at APS, what\'s due, and free things to do.', tip: 'Know another Akron parent who\'d want this? Send them the homepage.', back: 'Back to the homepage' },
+    ne: { title: 'तपाईं सामेल हुनुभयो | Rubber City Parents', h1: 'तपाईं सामेल हुनुभयो।', body: 'तपाईंको पहिलो आइतबारको इमेल यो सप्ताहन्त आउँछ: APS मा के परिवर्तन भयो, के को म्याद छ, र निःशुल्क गर्न सकिने कुराहरू।', tip: 'यो चाहने अर्को एक्रनका अभिभावक चिन्नुहुन्छ? उनलाई गृहपृष्ठ पठाउनुहोस्।', back: 'गृहपृष्ठमा फर्कनुहोस्' },
+    es: { title: 'Ya estás dentro | Rubber City Parents', h1: 'Ya estás dentro.', body: 'Tu primer correo del domingo llega este fin de semana: qué cambió en APS, qué fechas vienen y cosas gratis para hacer.', tip: '¿Conoces a otra familia de Akron que lo quiera? Mándale el enlace al inicio.', back: 'Volver al inicio' },
+  },
+}[step][lang];
+---
+<BaseLayout lang={lang} path={`/${step}/`} title={T.title} description={T.body} noindex>
+  <article class="wrap prose">
+    <h1>{T.h1}</h1>
+    <p class="lede">{T.body}</p>
+    <p class="callout">{T.tip}</p>
+    <p><a class="btn btn--emerald" href={localize(lang, '/')}>{T.back} →</a></p>
+  </article>
+</BaseLayout>

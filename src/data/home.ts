@@ -3,6 +3,13 @@ import type { Lang } from '../i18n';
 // Homepage copy for every language. Translations are AI drafts pending community review.
 type L<T = string> = Record<Lang, T>;
 
+// Kit form per language (each language = its own form, so broadcasts can be segmented by form).
+export const KIT_FORMS: Record<Lang, string> = {
+  en: 'https://app.kit.com/forms/10328176/subscriptions',
+  ne: 'https://app.kit.com/forms/10328183/subscriptions',
+  es: 'https://app.kit.com/forms/10328191/subscriptions',
+};
+
 export const HOME = {
   meta: {
     title: {

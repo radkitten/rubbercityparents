@@ -12,6 +12,7 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
+      filter: (page) => !/\/(thanks|confirmed)\/$/.test(page),
       i18n: {
         defaultLocale: 'en',
         locales: { en: 'en', ne: 'ne', es: 'es' },
