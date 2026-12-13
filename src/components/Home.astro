@@ -1,0 +1,120 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { HOME } from '../data/home';
+import { DEADLINES, formatDate } from '../data/deadlines';
+import { SITE, UI, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = UI[lang];
+const h1 = HOME.h1[lang];
+const s = HOME.signup[lang];
+const cta = HOME.cta[lang];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: SITE.name,
+    url: SITE.url,
+    areaServed: { '@type': 'City', name: 'Akron, Ohio' },
+    sameAs: [SITE.schoolsSite],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE.name,
+    url: SITE.url,
+    inLanguage: ['en', 'ne', 'es'],
+  },
+];
+---
+<BaseLayout lang={lang} path="/" title={HOME.meta.title[lang]} description={HOME.meta.description[lang]} schema={schema}>
+  <section class="wrap hero">
+    <div class="hero__text">
+      <p class="kicker">{HOME.kicker[lang]}</p>
+      <h1>{h1.before}<span class="hl">{h1.hl}</span>{h1.after}</h1>
+      <p class="hero__sub">{HOME.sub[lang]}</p>
+    </div>
+    <form class="card-signup" action="#" method="post" id="signup">
+      <p class="card-signup__title">{s.title}</p>
+      <p>{s.sub}</p>
+      <label for="email">{s.label}</label>
+      <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+      <button type="submit" class="btn btn--amethyst">{s.button}</button>
+    </form>
+  </section>
+
+  <section class="band" id="this-week" aria-labelledby="this-week-h">
+    <div class="wrap band__inner">
+      <h2 class="h2" id="this-week-h">{HOME.thisWeekTitle[lang]}</h2>
+      <div class="grid">
+        {HOME.stories.map((st) => (
+          <article class="story">
+            <span class="tag">{st[lang].tag}</span>
+            <h3>{st[lang].title}</h3>
+            <p>{st[lang].blurb}</p>
+            <a href={st.href}>{st[lang].cta}</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap split">
+    <div class="split__main" id="deadlines">
+      <h2 class="h2">{HOME.deadlinesTitle[lang]}</h2>
+      <ul class="deadlines">
+        {DEADLINES.map((d) => (
+          <li>
+            <span class="deadlines__date">{d.date ? formatDate(d.date, lang) : t.tbd}</span>
+            <span class="deadlines__label">{d.url ? <a href={d.url}>{d.label[lang]}</a> : d.label[lang]}</span>
+          </li>
+        ))}
+      </ul>
+      <a class="btn btn--emerald" href="/deadlines.ics">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="3" y="5" width="18" height="16"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>
+        {HOME.calendarButton[lang]}
+      </a>
+    </div>
+    <aside class="card-free" id="free" aria-labelledby="free-h">
+      <h2 id="free-h">{HOME.freeTitle[lang]}</h2>
+      <ul>
+        {HOME.freeItems[lang].map((f) => <li>{f}</li>)}
+      </ul>
+      <a href="#free">{HOME.freeLink[lang]}</a>
+    </aside>
+  </section>
+
+  <section class="wrap guides" id="guides">
+    <h2 class="h2">{HOME.guidesTitle[lang]}</h2>
+    <p class="guides__sub">{HOME.guidesSub[lang]}</p>
+    <div class="grid">
+      {HOME.guides.map((g) => (
+        <a class="guide" href="#guides">
+          <span class="guide__title">{g[lang]}</span>
+          <span class="guide__langs">{g.langs}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="families" id="families">
+    <div class="wrap families__inner">
+      <div class="families__text">
+        <h2 class="h2">{HOME.familiesTitle[lang]}</h2>
+        <p>{HOME.familiesBody[lang]}</p>
+      </div>
+      <div class="chips">
+        {HOME.chips[lang].map((c) => <a href="#families">{c}</a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap cta">
+    <div class="cta__box">
+      <p>{cta.text}</p>
+      <a class="btn btn--ruby" href={SITE.schoolsSite}>{cta.button}</a>
+    </div>
+  </section>
+</BaseLayout>

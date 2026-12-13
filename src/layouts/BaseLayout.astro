@@ -1,0 +1,100 @@
+---
+import '../styles/global.css';
+import { LANGS, LANG_META, LAUNCHED, SITE, UI, WELCOME, localize, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** English path of this page, e.g. '/' or '/about/'. Used for canonical + hreflang. */
+  path: string;
+  /** Languages this page exists in. Defaults to all three. */
+  available?: Lang[];
+  /** Extra JSON-LD objects for this page. */
+  schema?: Record<string, unknown>[];
+}
+
+const { lang, title, description, path, available = [...LANGS], schema = [] } = Astro.props;
+
+// Build-time guard: no page ships untagged.
+if (!title || !description) {
+  throw new Error(`Page ${path} (${lang}) is missing a title or description.`);
+}
+
+const t = UI[lang];
+const canonical = new URL(localize(lang, path), SITE.url).href;
+const alternates = available.map((l) => ({ hreflang: LANG_META[l].htmlLang, href: new URL(localize(l, path), SITE.url).href }));
+const xDefault = new URL(path, SITE.url).href;
+
+const nav = [
+  { href: localize(lang, '/') + '#this-week', label: t.nav.week },
+  { href: localize(lang, '/') + '#deadlines', label: t.nav.deadlines },
+  { href: localize(lang, '/') + '#guides', label: t.nav.guides },
+  { href: localize(lang, '/') + '#free', label: t.nav.free },
+  { href: localize(lang, '/') + '#families', label: t.nav.families },
+  { href: localize('en', '/about/'), label: t.nav.about },
+];
+---
+<!doctype html>
+<html lang={LANG_META[lang].htmlLang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  {!LAUNCHED && <meta name="robots" content="noindex, nofollow" />}
+  <link rel="canonical" href={canonical} />
+  {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+  <link rel="alternate" hreflang="x-default" href={xDefault} />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={SITE.name} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Mukta:wght@400;600;800&display=swap" />
+  {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="langbar">
+    <div class="wrap langbar__inner">
+      <p class="langbar__welcome">{WELCOME}</p>
+      <nav aria-label={t.langNav} class="langbar__langs">
+        {LANGS.map((l) => (
+          available.includes(l)
+            ? <a href={localize(l, path)} hreflang={LANG_META[l].htmlLang} lang={LANG_META[l].htmlLang} aria-current={l === lang ? 'true' : undefined}>{LANG_META[l].label}</a>
+            : <a href={localize(l, '/')} hreflang={LANG_META[l].htmlLang} lang={LANG_META[l].htmlLang}>{LANG_META[l].label}</a>
+        ))}
+      </nav>
+    </div>
+  </div>
+
+  <header class="wrap header">
+    <a href={localize(lang, '/')} class="logo" aria-label={`${SITE.name} home`}>
+      <span class="logo__chip">RUBBER CITY</span>
+      <span class="logo__word">PARENTS</span>
+    </a>
+    <nav aria-label={t.mainNav} class="mainnav">
+      {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+    </nav>
+  </header>
+
+  {t.translationNote && <p class="wrap translation-note">{t.translationNote}</p>}
+
+  <main id="main">
+    <slot />
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <span>{t.footer}</span>
+      <span><a href={localize('en', '/about/')}>{t.nav.about}</a> · <a href={SITE.schoolsSite}>Rubber City Schools</a></span>
+    </div>
+  </footer>
+</body>
+</html>
