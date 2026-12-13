@@ -58,7 +58,7 @@ const schema = [
       <ul>
         {sources.map((s) => <li><a href={s.href}>{s.label}</a></li>)}
       </ul>
-      <p>{L.wrong} <a href={SITE.contact}>{L.tell} →</a></p>
+      <p>{L.wrong} <a href={localize(lang, SITE.contact)}>{L.tell} →</a></p>
     </footer>
   </article>
 </BaseLayout>

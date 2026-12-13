@@ -4,7 +4,7 @@ export const LAUNCHED = false;
 
 export const SITE = {
   name: 'Rubber City Parents',
-  contact: 'https://rubbercityschools.org/contact/',
+  contact: '/contact/',
   url: 'https://rubbercityparents.org',
   schoolsSite: 'https://rubbercityschools.org',
 };
@@ -27,7 +27,7 @@ export const WELCOME = 'All families welcome here · सबै परिवा�
 
 export const UI = {
   en: {
-    nav: { week: 'This week', deadlines: 'Deadlines', guides: 'Guides', free: 'Free stuff', families: 'Families', about: 'About' },
+    nav: { week: 'This week', deadlines: 'Deadlines', guides: 'Guides', free: 'Free stuff', families: 'Families', about: 'About', contact: 'Contact' },
     langNav: 'Language',
     mainNav: 'Main',
     footer: 'Made by parents in Akron. Pro-public school. Pro-everybody.',
@@ -37,7 +37,7 @@ export const UI = {
     tbd: 'TBD',
   },
   ne: {
-    nav: { week: 'यो हप्ता', deadlines: 'म्याद', guides: 'गाइडहरू', free: 'निःशुल्क कुराहरू', families: 'परिवारहरू', about: 'हाम्रो बारेमा' },
+    nav: { week: 'यो हप्ता', deadlines: 'म्याद', guides: 'गाइडहरू', free: 'निःशुल्क कुराहरू', families: 'परिवारहरू', about: 'हाम्रो बारेमा', contact: 'सम्पर्क' },
     langNav: 'भाषा',
     mainNav: 'मुख्य',
     footer: 'एक्रनका अभिभावकहरूले बनाएको। सार्वजनिक स्कुलको पक्षमा। सबैको पक्षमा।',
@@ -47,7 +47,7 @@ export const UI = {
     tbd: 'मिति तय हुन बाँकी',
   },
   es: {
-    nav: { week: 'Esta semana', deadlines: 'Fechas límite', guides: 'Guías', free: 'Cosas gratis', families: 'Familias', about: 'Nosotros' },
+    nav: { week: 'Esta semana', deadlines: 'Fechas límite', guides: 'Guías', free: 'Cosas gratis', families: 'Familias', about: 'Nosotros', contact: 'Contacto' },
     langNav: 'Idioma',
     mainNav: 'Principal',
     footer: 'Hecho por madres y padres de Akron. A favor de la escuela pública. A favor de todos.',

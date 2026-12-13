@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+// Same handler + Cloudflare Turnstile widget as rubbercityschools.org/contact/.
+// Messages land in the same inbox; the "page" field shows which site they came from.
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbw1HDlQe6BgRXPKOQr7fd7_0XUZAfm0NrkKJdMDk3hcB3DHe5zK5nQy9xRgnaG7aHVfdw/exec';
+const SITEKEY = '0x4AAAAAAGp7YIRS7bsK3aoj';
+
+const T = {
+  en: {
+    title: 'Contact Rubber City Parents | Questions, corrections, translation help',
+    description: 'Send Rubber City Parents a question, a correction, a translation fix, or volunteer to proofread our Nepali and Spanish pages.',
+    h1: 'Talk to us.',
+    lede: 'Question about APS? Spotted a wrong date or a bad translation? Want to help? A real Akron parent reads every message.',
+    name: 'Your name', email: 'Your email', emailHint: '(so we can write back)', topic: "What's this about?", message: 'Your message',
+    topics: ['Question', 'Correction', 'Translation mistake', 'I want to proofread translations', 'Suggestion', 'I want to help', 'Something else'],
+    send: 'Send message', sending: 'Sending...',
+    errFields: 'Please add your name, a working email and a message.',
+    errBot: 'Hang on a second while the bot check finishes, then hit Send again.',
+    errSend: "That didn't go through. Please try again.",
+    errNet: "That didn't go through. Check your connection and try again.",
+    privacy: "Your message goes to one inbox and nowhere else. We don't sell it, share it or add you to a list. Cloudflare runs a quick, private bot check before it sends.",
+    doneH: 'Got it. Thank you.', done: 'Your message is in. If you asked something, a real person will write back, usually within a few days.',
+    helpH: 'Speak Nepali or Spanish?', help: 'Pick "I want to proofread translations" and tell us which language. Even 20 minutes helps families get information they can trust.',
+    apsH: 'Need APS directly?', aps: 'This form reaches Rubber City Parents, not Akron Public Schools. For enrollment, call the APS Engagement Center at 330-761-2810.',
+  },
+  ne: {
+    title: 'Rubber City Parents लाई सम्पर्क गर्नुहोस् | प्रश्न, सुधार, अनुवाद सहयोग',
+    description: 'Rubber City Parents लाई प्रश्न, सुधार वा अनुवादको गल्ती पठाउनुहोस्, वा नेपाली पृष्ठ जाँच गर्न स्वयंसेवक बन्नुहोस्।',
+    h1: 'हामीसँग कुरा गर्नुहोस्।',
+    lede: 'APS बारे प्रश्न छ? गलत मिति वा अनुवादको गल्ती देख्नुभयो? सहयोग गर्न चाहनुहुन्छ? एक्रनका एक अभिभावकले हरेक सन्देश पढ्छन्।',
+    name: 'तपाईंको नाम', email: 'तपाईंको इमेल', emailHint: '(जवाफ दिन)', topic: 'केको बारेमा हो?', message: 'तपाईंको सन्देश',
+    topics: ['प्रश्न', 'सुधार', 'अनुवादको गल्ती', 'म अनुवाद जाँच गर्न चाहन्छु', 'सुझाव', 'म सहयोग गर्न चाहन्छु', 'अरू केही'],
+    send: 'सन्देश पठाउनुहोस्', sending: 'पठाउँदै...',
+    errFields: 'कृपया आफ्नो नाम, सही इमेल र सन्देश लेख्नुहोस्।',
+    errBot: 'सुरक्षा जाँच सकिन एकछिन पर्खनुहोस्, अनि फेरि पठाउनुहोस्।',
+    errSend: 'पठाउन सकिएन। फेरि प्रयास गर्नुहोस्।',
+    errNet: 'पठाउन सकिएन। इन्टरनेट जाँचेर फेरि प्रयास गर्नुहोस्।',
+    privacy: 'तपाईंको सन्देश एउटै इनबक्समा मात्र जान्छ। हामी यसलाई बेच्दैनौं, बाँड्दैनौं, वा तपाईंलाई कुनै सूचीमा थप्दैनौं।',
+    doneH: 'प्राप्त भयो। धन्यवाद।', done: 'तपाईंको सन्देश आइपुग्यो। प्रश्न सोध्नुभएको छ भने, सामान्यतया केही दिनभित्र जवाफ आउँछ।',
+    helpH: 'नेपाली बोल्नुहुन्छ?', help: '"म अनुवाद जाँच गर्न चाहन्छु" छान्नुहोस्। २० मिनेटको सहयोगले पनि परिवारहरूलाई भरपर्दो जानकारी दिन मद्दत गर्छ।',
+    apsH: 'सिधै APS सँग कुरा गर्नुपर्छ?', aps: 'यो फारम Rubber City Parents मा आउँछ, एक्रन पब्लिक स्कुलमा होइन। भर्नाका लागि APS Engagement Center मा 330-761-2810 मा फोन गर्नुहोस्।',
+  },
+  es: {
+    title: 'Contacta a Rubber City Parents | Preguntas, correcciones, ayuda con traducciones',
+    description: 'Envía a Rubber City Parents una pregunta, una corrección o un error de traducción, o hazte voluntario para revisar nuestras páginas en español.',
+    h1: 'Escríbenos.',
+    lede: '¿Pregunta sobre APS? ¿Viste una fecha incorrecta o una mala traducción? ¿Quieres ayudar? Una madre de Akron lee cada mensaje.',
+    name: 'Tu nombre', email: 'Tu correo', emailHint: '(para poder responderte)', topic: '¿De qué se trata?', message: 'Tu mensaje',
+    topics: ['Pregunta', 'Corrección', 'Error de traducción', 'Quiero revisar traducciones', 'Sugerencia', 'Quiero ayudar', 'Otra cosa'],
+    send: 'Enviar mensaje', sending: 'Enviando...',
+    errFields: 'Agrega tu nombre, un correo válido y un mensaje.',
+    errBot: 'Espera un momento a que termine la verificación y vuelve a enviar.',
+    errSend: 'No se pudo enviar. Inténtalo de nuevo.',
+    errNet: 'No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.',
+    privacy: 'Tu mensaje va a un solo buzón y a ningún otro lugar. No lo vendemos, no lo compartimos y no te agregamos a ninguna lista.',
+    doneH: 'Recibido. Gracias.', done: 'Tu mensaje llegó. Si hiciste una pregunta, una persona real te responderá, normalmente en unos días.',
+    helpH: '¿Hablas español?', help: 'Elige "Quiero revisar traducciones". Incluso 20 minutos ayudan a que las familias tengan información confiable.',
+    apsH: '¿Necesitas hablar con APS?', aps: 'Este formulario llega a Rubber City Parents, no a Akron Public Schools. Para inscripciones, llama al Engagement Center de APS al 330-761-2810.',
+  },
+}[lang];
+
+const msgs = { fields: T.errFields, bot: T.errBot, send: T.errSend, net: T.errNet, sending: T.sending };
+---
+<BaseLayout lang={lang} path="/contact/" title={T.title} description={T.description}>
+  <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <div class="wrap contact">
+    <div class="contact__main">
+      <h1 class="display contact__h1">{T.h1}</h1>
+      <p class="lede">{T.lede}</p>
+      <form id="cf" class="contact__form" novalidate data-endpoint={ENDPOINT} data-msgs={JSON.stringify(msgs)} data-lang={lang}>
+        <div class="contact__two">
+          <div><label for="name">{T.name}</label><input id="name" name="name" autocomplete="name" required maxlength="100" /></div>
+          <div><label for="email">{T.email} <small>{T.emailHint}</small></label><input id="email" name="email" type="email" autocomplete="email" required maxlength="200" /></div>
+        </div>
+        <div><label for="topic">{T.topic}</label>
+          <select id="topic" name="topic">{T.topics.map((tp, i) => <option value={['Question','Correction','Translation mistake','Proofreading volunteer','Suggestion or campaign idea','I want to help','Something else'][i]}>{tp}</option>)}</select>
+        </div>
+        <div><label for="message">{T.message}</label><textarea id="message" name="message" required maxlength="5000"></textarea></div>
+        <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off" /></div>
+        <div class="cf-turnstile" data-sitekey={SITEKEY} data-theme="light"></div>
+        <div><button class="btn btn--amethyst" type="submit" id="send">{T.send}</button></div>
+        <p class="status" id="st" role="status" aria-live="polite"></p>
+        <p class="note">{T.privacy}</p>
+      </form>
+      <div class="callout" id="done" hidden><p class="display" style="margin:0 0 8px;font-size:28px">{T.doneH}</p><p style="margin:0;font-weight:600">{T.done}</p></div>
+    </div>
+    <aside class="contact__side">
+      <div class="card-side"><h2>{T.helpH}</h2><p>{T.help}</p></div>
+      <div class="card-side"><h2>{T.apsH}</h2><p>{T.aps}</p></div>
+    </aside>
+  </div>
+  <script is:inline>
+  (function(){
+    var f=document.getElementById('cf'); if(!f) return;
+    var st=document.getElementById('st'), btn=document.getElementById('send');
+    var M=JSON.parse(f.dataset.msgs), EP=f.dataset.endpoint, t0=Date.now();
+    f.addEventListener('submit', async function(ev){
+      ev.preventDefault(); st.className='status';
+      if(!f.checkValidity()){ st.className='status err'; st.textContent=M.fields; return; }
+      var fd=new FormData(f);
+      if(!fd.get('cf-turnstile-response')){ st.className='status err'; st.textContent=M.bot; return; }
+      fd.append('t', String(t0)); fd.append('page', location.href); fd.append('site', 'rubbercityparents.org'); fd.append('lang', f.dataset.lang);
+      btn.disabled=true; st.textContent=M.sending;
+      try{
+        var r=await fetch(EP,{method:'POST',body:new URLSearchParams(fd)}); var j=await r.json();
+        if(j.ok){ f.hidden=true; document.getElementById('done').hidden=false; window.scrollTo({top:0}); }
+        else { st.className='status err'; st.textContent=j.error||M.send; if(window.turnstile) turnstile.reset(); }
+      }catch(e){ st.className='status err'; st.textContent=M.net; }
+      btn.disabled=false;
+    });
+  })();
+  </script>
+</BaseLayout>

@@ -151,3 +151,21 @@ h1, h2, h3 { margin: 0; }
 .guide-foot { margin-top: 48px; border-top: var(--border); padding-top: 8px; font-size: 18px; }
 .guide-foot h2 { font-size: 22px; }
 .guide-foot li { font-size: 18px; }
+
+/* Contact */
+.contact { padding-block: 16px 64px; display: flex; flex-wrap: wrap; gap: 48px; }
+.contact__main { flex: 999 1 560px; min-width: 0; }
+.contact__h1 { font-size: clamp(40px, 6vw, 64px); margin-bottom: 12px; }
+.contact__form { display: grid; gap: 18px; max-width: 680px; margin-top: 24px; }
+.contact__form label { display: block; font-weight: 800; font-size: 18px; margin-bottom: 6px; }
+.contact__form label small { font-weight: 600; }
+.contact__form input, .contact__form select, .contact__form textarea { width: 100%; font: inherit; font-size: 19px; color: var(--ink); background: var(--white); border: var(--border); padding: 12px 14px; min-height: 52px; }
+.contact__form textarea { min-height: 180px; resize: vertical; }
+.contact__two { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.status { margin: 0; font-weight: 800; min-height: 1.5em; }
+.status.err { color: var(--ruby); }
+.contact__side { flex: 1 1 300px; display: grid; gap: 20px; align-content: start; }
+.card-side { background: var(--white); border: var(--border); padding: 22px; }
+.card-side h2 { font-family: var(--display); font-size: 22px; margin-bottom: 8px; }
+.card-side p { margin: 0; font-size: 19px; }

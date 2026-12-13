@@ -84,7 +84,7 @@ const nav = [
     </nav>
   </header>
 
-  {t.translationNote && <p class="wrap translation-note">{t.translationNote} {t.translationCta} <a href={SITE.contact}>{t.translationLink} →</a></p>}
+  {t.translationNote && <p class="wrap translation-note">{t.translationNote} {t.translationCta} <a href={localize(lang, SITE.contact)}>{t.translationLink} →</a></p>}
 
   <main id="main">
     <slot />
@@ -93,7 +93,7 @@ const nav = [
   <footer class="footer">
     <div class="wrap footer__inner">
       <span>{t.footer}</span>
-      <span><a href={localize('en', '/about/')}>{t.nav.about}</a> · <a href={SITE.schoolsSite}>Rubber City Schools</a></span>
+      <span><a href={localize('en', '/about/')}>{t.nav.about}</a> · <a href={localize(lang, '/contact/')}>{t.nav.contact}</a> · <a href={SITE.schoolsSite}>Rubber City Schools</a></span>
     </div>
   </footer>
 </body>
