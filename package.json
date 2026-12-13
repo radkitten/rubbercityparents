@@ -9,6 +9,10 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
+    "@fontsource/baloo-2": "^5.3.1",
+    "@fontsource/grandstander": "^5.3.1",
+    "@fontsource/lexend": "^5.3.1",
+    "@fontsource/mukta": "^5.3.1",
     "astro": "^7.5.1"
   }
 }

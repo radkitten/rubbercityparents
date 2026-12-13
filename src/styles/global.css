@@ -1,4 +1,4 @@
-/* Rubber City Parents: zine direction, dark gem tones */
+/* Rubber City Parents: zine direction, dark gem tones. Fonts: Grandstander + Lexend (Nepali: Baloo 2 + Mukta). */
 :root {
   --ink: #17153B;
   --paper: #EEF0F5;
@@ -8,8 +8,8 @@
   --amethyst: #5B21B6;
   --ruby: #BE185D;
   --teal: #5EEAD4;
-  --display: 'Archivo Black', 'Mukta', system-ui, sans-serif;
-  --body: 'Mukta', system-ui, sans-serif;
+  --display: 'Grandstander', 'Baloo 2', system-ui, sans-serif;
+  --body: 'Lexend', 'Mukta', system-ui, sans-serif;
   --border: 3px solid var(--ink);
   --shadow: 8px 8px 0 var(--ink);
 }
@@ -175,3 +175,7 @@ h1, h2, h3 { margin: 0; }
 .places li { border-left: 6px solid var(--sapphire); padding: 6px 0 6px 14px; margin: 0 0 14px; }
 .btnrow { display: flex; flex-wrap: wrap; gap: 12px; }
 .letter { white-space: pre-wrap; font-family: inherit; font-size: 18px; background: var(--white, #fff); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--amethyst); padding: 20px 22px; margin: 0 0 24px; }
+
+/* Devanagari needs more room between lines: vowel marks sit above and below the letters. */
+:lang(ne) .hero h1, :lang(ne) .h2, :lang(ne) .display, :lang(ne) .prose h1, :lang(ne) .prose h2,
+:lang(ne) .card-free h2, :lang(ne) .cta__box p { line-height: 1.35; }

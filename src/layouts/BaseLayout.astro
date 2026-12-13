@@ -1,4 +1,14 @@
 ---
+// Self-hosted fonts. Latin: Grandstander (headlines) + Lexend (body).
+// Devanagari fallbacks for Nepali: Baloo 2 (headlines) + Mukta (body).
+import '@fontsource/grandstander/900.css';
+import '@fontsource/lexend/400.css';
+import '@fontsource/lexend/600.css';
+import '@fontsource/lexend/800.css';
+import '@fontsource/baloo-2/800.css';
+import '@fontsource/mukta/400.css';
+import '@fontsource/mukta/600.css';
+import '@fontsource/mukta/800.css';
 import '../styles/global.css';
 import { LANGS, LANG_META, LAUNCHED, SITE, UI, WELCOME, localize, type Lang } from '../i18n';
 
@@ -56,9 +66,6 @@ const nav = [
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="sitemap" href="/sitemap-index.xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Mukta:wght@400;600;800&display=swap" />
   {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
 </head>
 <body>
