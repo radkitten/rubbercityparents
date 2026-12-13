@@ -26,7 +26,7 @@ export const DEADLINES: Deadline[] = [
     id: 'board-2026-12-21',
     date: '2026-12-21',
     time: '17:30',
-    url: 'https://rubbercityschools.org/board/',
+    url: '/school-board/',
     label: {
       en: 'Board of Education meeting, 5:30 p.m., 10 N. Main St.',
       ne: 'शिक्षा बोर्डको बैठक, बेलुका 5:30 बजे, 10 N. Main St.',

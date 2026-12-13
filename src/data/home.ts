@@ -91,7 +91,7 @@ export const HOME = {
     { href: '/childcare/', langs: 'EN · NE · ES', en: 'Childcare + free preschool', ne: 'बाल हेरचाह र निःशुल्क प्रिस्कुल', es: 'Cuidado infantil y preescolar gratis' },
     { href: '/free-things-to-do/', langs: 'EN · NE · ES', en: 'Free things to do with kids', ne: 'बच्चासँग निःशुल्क गतिविधि', es: 'Cosas gratis con niños' },
     { href: '/iep-504/', langs: 'EN · NE · ES', en: 'Your IEP + 504 rights', ne: 'तपाईंको IEP र 504 अधिकार', es: 'Tus derechos IEP y 504' },
-    { href: null, langs: '', en: 'Talking to the school board', ne: 'स्कुल बोर्डसँग कुरा गर्ने', es: 'Hablar con la junta escolar' },
+    { href: '/school-board/', langs: 'EN · NE · ES', en: 'Talking to the school board', ne: 'स्कुल बोर्डसँग कुरा गर्ने', es: 'Hablar con la junta escolar' },
   ],
   soon: { en: 'Coming soon', ne: 'छिट्टै आउँदैछ', es: 'Muy pronto' } as L,
   familiesTitle: { en: 'Every family. No exceptions.', ne: 'हरेक परिवार। कुनै अपवाद छैन।', es: 'Todas las familias. Sin excepciones.' } as L,
