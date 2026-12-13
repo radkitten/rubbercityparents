@@ -1,0 +1,117 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+import type { Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const CLOSINGS = 'https://www.akronschools.com/for-students-families/school-closings';
+
+const T = {
+  en: {
+    title: 'Is Akron Public Schools closed today? How APS snow days and closings work',
+    description: 'How to find out fast if Akron Public Schools is closed or letting out early, when APS announces it, and how to make sure the all-call actually reaches you.',
+    h1: 'Is APS closed today? How snow days work',
+    quickH: 'The quick answer',
+    quick: 'APS announces closings by 6:30 a.m. Check any of these:',
+    where: [
+      'The APS School Closings page (link below)',
+      'APS social media',
+      'TV channels 3, 5, 8, 19 and 25',
+      'Local radio',
+      'The APS all-call to your phone',
+    ],
+    checkBtn: 'Check APS School Closings',
+    callH: 'Make sure the call actually reaches you',
+    call: "APS says that if your phone number and email aren't current, it will not be able to reach you. Update them every year in Home Access Center (HAC), or call your school's office.",
+    closedH: 'If school is closed',
+    closed: "Kids stay home. Nobody will be at school buildings to help a student who shows up anyway, so make sure your kid knows not to go.",
+    earlyH: 'If school lets out early',
+    early: "For an emergency early dismissal, APS notifies TV and radio and sends the all-call at least 90 minutes before kids are let out. Staff stay with any kids who don't get picked up.",
+    planH: 'Make a plan before the first storm',
+    plan: [
+      "Decide who's picking up if school lets out early.",
+      "Tell your kid what to do if they get home and nobody's there.",
+      'Save the APS School Closings page on your phone.',
+      'Update your phone and email in Home Access Center.',
+    ],
+  },
+  ne: {
+    title: 'के आज एक्रन पब्लिक स्कुल बन्द छ? हिउँ र स्कुल बन्दबारे जानकारी',
+    description: 'एक्रन पब्लिक स्कुल बन्द छ वा चाँडै छुट्टी हुँदैछ भनेर छिट्टै कसरी थाहा पाउने, APS ले कहिले घोषणा गर्छ, र फोन कल तपाईंसम्म पुग्ने कसरी सुनिश्चित गर्ने।',
+    h1: 'के आज APS बन्द छ? हिउँ परेको दिनबारे',
+    quickH: 'छोटो जवाफ',
+    quick: 'APS ले बिहान 6:30 बजेसम्म स्कुल बन्दको घोषणा गर्छ। यीमध्ये कुनै पनि हेर्नुहोस्:',
+    where: [
+      'APS को स्कुल बन्द सम्बन्धी पृष्ठ (तलको लिङ्क)',
+      'APS को सामाजिक सञ्जाल',
+      'टिभी च्यानल 3, 5, 8, 19 र 25',
+      'स्थानीय रेडियो',
+      'तपाईंको फोनमा APS को स्वचालित कल (all-call)',
+    ],
+    checkBtn: 'APS स्कुल बन्द पृष्ठ हेर्नुहोस्',
+    callH: 'फोन कल तपाईंसम्म पुग्ने बनाउनुहोस्',
+    call: 'तपाईंको फोन नम्बर र इमेल अद्यावधिक छैन भने APS ले तपाईंलाई सम्पर्क गर्न सक्दैन। हरेक वर्ष Home Access Center (HAC) मा अद्यावधिक गर्नुहोस्, वा स्कुलको अफिसमा फोन गर्नुहोस्।',
+    closedH: 'स्कुल बन्द भएमा',
+    closed: 'बच्चाहरू घरमै बस्छन्। स्कुल भवनमा कोही हुँदैन, त्यसैले बच्चालाई स्कुल नजान भन्नुहोस्।',
+    earlyH: 'स्कुल चाँडै छुट्टी भएमा',
+    early: 'आपतकालीन चाँडो छुट्टी हुँदा APS ले बच्चाहरूलाई छोड्नुभन्दा कम्तीमा 90 मिनेट अगाडि टिभी, रेडियो र फोन कलमार्फत जानकारी दिन्छ। लिन नआएका बच्चाहरूसँग कर्मचारी बस्छन्।',
+    planH: 'पहिलो हिउँअघि योजना बनाउनुहोस्',
+    plan: [
+      'स्कुल चाँडै छुट्टी भए बच्चालाई कसले लिन जाने, अहिल्यै तय गर्नुहोस्।',
+      'घरमा कोही नभए के गर्ने भनेर बच्चालाई सिकाउनुहोस्।',
+      'APS स्कुल बन्द पृष्ठ फोनमा सेभ गर्नुहोस्।',
+      'Home Access Center मा फोन र इमेल अद्यावधिक गर्नुहोस्।',
+    ],
+  },
+  es: {
+    title: '¿Está cerrado Akron Public Schools hoy? Cómo funcionan los días de nieve',
+    description: 'Cómo saber rápido si Akron Public Schools cierra o sale temprano, a qué hora lo anuncia APS y cómo asegurarte de que te llegue la llamada.',
+    h1: '¿Está cerrado APS hoy? Cómo funcionan los días de nieve',
+    quickH: 'La respuesta rápida',
+    quick: 'APS anuncia los cierres antes de las 6:30 a.m. Revisa cualquiera de estos:',
+    where: [
+      'La página de cierres de APS (enlace abajo)',
+      'Las redes sociales de APS',
+      'Los canales de TV 3, 5, 8, 19 y 25',
+      'La radio local',
+      'La llamada automática de APS a tu teléfono',
+    ],
+    checkBtn: 'Ver cierres de APS',
+    callH: 'Asegúrate de que te llegue la llamada',
+    call: 'APS dice que si tu teléfono y correo no están al día, no podrá comunicarse contigo. Actualízalos cada año en Home Access Center (HAC) o llama a la oficina de tu escuela.',
+    closedH: 'Si la escuela está cerrada',
+    closed: 'Los niños se quedan en casa. No habrá nadie en las escuelas para ayudar a un estudiante que llegue, así que asegúrate de que tu hijo sepa que no debe ir.',
+    earlyH: 'Si la escuela sale temprano',
+    early: 'En una salida temprana de emergencia, APS avisa a la TV y la radio y hace la llamada automática al menos 90 minutos antes. El personal se queda con los niños que nadie recoge.',
+    planH: 'Haz un plan antes de la primera tormenta',
+    plan: [
+      'Decide quién recoge a tu hijo si salen temprano.',
+      'Dile a tu hijo qué hacer si llega a casa y no hay nadie.',
+      'Guarda la página de cierres de APS en tu teléfono.',
+      'Actualiza tu teléfono y correo en Home Access Center.',
+    ],
+  },
+}[lang];
+---
+<GuideLayout
+  lang={lang}
+  path="/snow-days/"
+  title={T.title}
+  description={T.description}
+  h1={T.h1}
+  updated="2026-12-13"
+  sources={[{ label: 'Akron Public Schools: School Closings', href: CLOSINGS }]}
+>
+  <h2>{T.quickH}</h2>
+  <p>{T.quick}</p>
+  <ul>{T.where.map((w) => <li>{w}</li>)}</ul>
+  <p><a class="btn btn--emerald" href={CLOSINGS}>{T.checkBtn} →</a></p>
+  <h2>{T.callH}</h2>
+  <p>{T.call}</p>
+  <h2>{T.closedH}</h2>
+  <p>{T.closed}</p>
+  <h2>{T.earlyH}</h2>
+  <p>{T.early}</p>
+  <h2>{T.planH}</h2>
+  <ul>{T.plan.map((p) => <li>{p}</li>)}</ul>
+</GuideLayout>

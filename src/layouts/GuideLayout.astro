@@ -1,0 +1,64 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { SITE, localize, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  path: string;
+  title: string;
+  description: string;
+  h1: string;
+  updated: string; // YYYY-MM-DD
+  sources: { label: string; href: string }[];
+}
+const { lang, path, title, description, h1, updated, sources } = Astro.props;
+
+const L = {
+  en: { home: 'Home', guides: 'Guides', checked: 'Last checked', sources: 'Sources', wrong: 'See something wrong?', tell: 'Tell us' },
+  ne: { home: 'गृहपृष्ठ', guides: 'गाइडहरू', checked: 'अन्तिम पटक जाँच गरिएको', sources: 'स्रोतहरू', wrong: 'केही गलत देख्नुभयो?', tell: 'हामीलाई भन्नुहोस्' },
+  es: { home: 'Inicio', guides: 'Guías', checked: 'Revisado por última vez', sources: 'Fuentes', wrong: '¿Ves algo incorrecto?', tell: 'Avísanos' },
+}[lang];
+
+const locale = { en: 'en-US', ne: 'ne-NP', es: 'es-US' }[lang];
+const updatedText = new Date(`${updated}T12:00:00`).toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric' });
+const url = new URL(localize(lang, path), SITE.url).href;
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: h1,
+    description,
+    inLanguage: lang,
+    dateModified: updated,
+    url,
+    publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+    about: { '@type': 'EducationalOrganization', name: 'Akron Public Schools', url: 'https://www.akronschools.com' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: L.home, item: new URL(localize(lang, '/'), SITE.url).href },
+      { '@type': 'ListItem', position: 2, name: h1, item: url },
+    ],
+  },
+];
+---
+<BaseLayout lang={lang} path={path} title={title} description={description} schema={schema}>
+  <article class="wrap prose guide-page">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href={localize(lang, '/')}>{L.home}</a> › <a href={localize(lang, '/') + '#guides'}>{L.guides}</a>
+    </nav>
+    <h1>{h1}</h1>
+    <p class="updated">{L.checked}: <time datetime={updated}>{updatedText}</time></p>
+    <slot />
+    <footer class="guide-foot">
+      <h2>{L.sources}</h2>
+      <ul>
+        {sources.map((s) => <li><a href={s.href}>{s.label}</a></li>)}
+      </ul>
+      <p>{L.wrong} <a href={SITE.contact}>{L.tell} →</a></p>
+    </footer>
+  </article>
+</BaseLayout>

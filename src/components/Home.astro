@@ -1,8 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { HOME } from '../data/home';
-import { DEADLINES, formatDate } from '../data/deadlines';
-import { SITE, UI, type Lang } from '../i18n';
+import { upcoming, formatDate } from '../data/deadlines';
+import { SITE, UI, localize, type Lang } from '../i18n';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -54,7 +54,7 @@ const schema = [
             <span class="tag">{st[lang].tag}</span>
             <h3>{st[lang].title}</h3>
             <p>{st[lang].blurb}</p>
-            <a href={st.href}>{st[lang].cta}</a>
+            <a href={st.local ? localize(lang, st.href) : st.href}>{st[lang].cta}</a>
           </article>
         ))}
       </div>
@@ -65,10 +65,10 @@ const schema = [
     <div class="split__main" id="deadlines">
       <h2 class="h2">{HOME.deadlinesTitle[lang]}</h2>
       <ul class="deadlines">
-        {DEADLINES.map((d) => (
+        {upcoming().map((d) => (
           <li>
-            <span class="deadlines__date">{d.date ? formatDate(d.date, lang) : t.tbd}</span>
-            <span class="deadlines__label">{d.url ? <a href={d.url}>{d.label[lang]}</a> : d.label[lang]}</span>
+            <span class="deadlines__date">{formatDate(d.date, lang)}</span>
+            <span class="deadlines__label">{d.url ? <a href={d.url.startsWith('/') ? localize(lang, d.url) : d.url}>{d.label[lang]}</a> : d.label[lang]}</span>
           </li>
         ))}
       </ul>
@@ -91,10 +91,9 @@ const schema = [
     <p class="guides__sub">{HOME.guidesSub[lang]}</p>
     <div class="grid">
       {HOME.guides.map((g) => (
-        <a class="guide" href="#guides">
-          <span class="guide__title">{g[lang]}</span>
-          <span class="guide__langs">{g.langs}</span>
-        </a>
+        g.href
+          ? <a class="guide" href={localize(lang, g.href)}><span class="guide__title">{g[lang]}</span><span class="guide__langs">{g.langs}</span></a>
+          : <div class="guide guide--soon"><span class="guide__title">{g[lang]}</span><span class="guide__langs">{HOME.soon[lang]}</span></div>
       ))}
     </div>
   </section>

@@ -1,0 +1,83 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+import { CALENDAR } from '../data/calendar';
+import { formatRange } from '../data/deadlines';
+import type { Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const T = {
+  en: {
+    title: 'Akron Public Schools calendar 2026-27: every day off, in plain English',
+    description: 'Every 2026-27 Akron Public Schools day off: winter break, spring break, holidays, staff training days and conferences. Add them all to your phone in one tap.',
+    h1: 'APS calendar 2026-27: every day off',
+    intro: "Kids are off on every day marked below. Add the whole list to your phone so you're never surprised by a staff training day again.",
+    button: 'Add every day off to my phone',
+    offLabel: 'No school',
+    when: 'When',
+    what: 'What',
+    note: "APS hasn't posted the 2026-27 calendar on akronschools.com yet (only 2025-26 is linked there). These dates come from the board-approved 2026-27 calendar. Double-check with your school before you book travel.",
+    count: (n: number) => `${n} stretches of no school left this year`,
+    year: '2026-27 school year',
+  },
+  ne: {
+    title: 'एक्रन पब्लिक स्कुल क्यालेन्डर 2026-27: सबै बिदाका दिन',
+    description: 'एक्रन पब्लिक स्कुल 2026-27 का सबै बिदा: जाडो बिदा, वसन्त बिदा, चाडपर्व, कर्मचारी तालिम दिवस र अभिभावक भेटघाट। एकै क्लिकमा फोनमा थप्नुहोस्।',
+    h1: 'APS क्यालेन्डर 2026-27: सबै बिदाका दिन',
+    intro: 'तल चिन्ह लगाइएका दिनहरूमा बच्चाहरूको स्कुल बिदा हुन्छ। पूरा सूची आफ्नो फोनमा थप्नुहोस्।',
+    button: 'सबै बिदा मेरो फोनमा थप्नुहोस्',
+    offLabel: 'बिदा',
+    when: 'कहिले',
+    what: 'के',
+    note: 'APS ले आफ्नो वेबसाइटमा 2026-27 को क्यालेन्डर अझै राखेको छैन। यी मितिहरू बोर्डले स्वीकृत गरेको 2026-27 क्यालेन्डरबाट लिइएका हुन्। यात्रा बुक गर्नुअघि आफ्नो स्कुलसँग पक्का गर्नुहोस्।',
+    count: (n: number) => `यो वर्ष अझै ${n} पटक बिदा बाँकी`,
+    year: '2026-27 शैक्षिक वर्ष',
+  },
+  es: {
+    title: 'Calendario de Akron Public Schools 2026-27: todos los días sin clases',
+    description: 'Todos los días sin clases de Akron Public Schools 2026-27: vacaciones de invierno y primavera, feriados, días de capacitación y conferencias. Agrégalos a tu teléfono con un toque.',
+    h1: 'Calendario de APS 2026-27: todos los días sin clases',
+    intro: 'Los niños no tienen clases en los días marcados abajo. Agrega la lista completa a tu teléfono.',
+    button: 'Agrega todos los días sin clases a mi teléfono',
+    offLabel: 'Sin clases',
+    when: 'Cuándo',
+    what: 'Qué',
+    note: 'APS todavía no ha publicado el calendario 2026-27 en akronschools.com. Estas fechas vienen del calendario 2026-27 aprobado por la junta. Confirma con tu escuela antes de reservar un viaje.',
+    count: (n: number) => `Quedan ${n} periodos sin clases este año`,
+    year: 'Año escolar 2026-27',
+  },
+}[lang];
+
+const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+const left = CALENDAR.filter((c) => c.off && (c.end ?? c.start) >= today).length;
+---
+<GuideLayout
+  lang={lang}
+  path="/calendar/"
+  title={T.title}
+  description={T.description}
+  h1={T.h1}
+  updated="2026-12-13"
+  sources={[
+    { label: 'Akron Public Schools: District calendar', href: 'https://www.akronschools.com/district/district-information/calendar' },
+    { label: 'Board-approved 2026-27 calendar, as published by publicschoolscalendar.com', href: 'https://publicschoolscalendar.com/akron-public-schools-calendar-2026-2027/' },
+  ]}
+>
+  <p class="lede">{T.intro}</p>
+  <p><a class="btn btn--emerald" href="/deadlines.ics">{T.button}</a></p>
+  <p class="callout">{T.count(left)}</p>
+  <table class="cal">
+    <caption>{T.year}</caption>
+    <thead><tr><th scope="col">{T.when}</th><th scope="col">{T.what}</th></tr></thead>
+    <tbody>
+      {CALENDAR.map((c) => (
+        <tr class={[c.off && 'is-off', (c.end ?? c.start) < today && 'is-past'].filter(Boolean).join(' ')}>
+          <td class="cal__when">{formatRange(c.start, c.end, lang)}</td>
+          <td>{c.off && <span class="cal__tag">{T.offLabel}</span>} {c.label[lang]}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="note">{T.note}</p>
+</GuideLayout>

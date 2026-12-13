@@ -1,0 +1,192 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+import type { Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ENROLL = 'https://www.akronschools.com/enrollment';
+const OPEN = 'https://www.akronschools.com/enrollment/open-enrollment';
+
+const T = {
+  en: {
+    title: 'How to enroll in Akron Public Schools, and how open enrollment works',
+    description: 'Enroll your kid in Akron Public Schools step by step: documents you need, where to get help in your language, and how to apply for a different school during open enrollment.',
+    h1: 'How to enroll in Akron Public Schools',
+    alert: 'Heads up: open enrollment for 2027-28 closes Tuesday, Dec. 15, 2026 at 4:30 p.m. Late or incomplete applications are not processed.',
+    alertLink: 'Jump to open enrollment',
+    newH: 'New to APS? Enroll in 4 steps',
+    steps: [
+      "Find your assigned school with APS's Find My School tool. You just need your home address.",
+      'Start the online registration at akronschools.com/enrollment ("Register a New Student"). Every child needs their own form.',
+      'Upload your documents (list below).',
+      'Sign electronically and submit. No internet at home? Every APS building and the Engagement Center has kiosks you can use.',
+    ],
+    enrollBtn: 'Go to APS enrollment',
+    docsH: 'Documents you need',
+    docs: [
+      "Your child's birth certificate",
+      "Your child's current shot (immunization) record",
+      'A photo ID for the parent or guardian',
+      "Two proofs of address with the parent's name and a recent date: a utility bill, lease, bank statement, pay stub or post office change of address. Junk mail doesn't count.",
+      'Custody papers, if you have them',
+      'Any current IEP or ETR from another school',
+    ],
+    helpH: 'Get help in person or in your language',
+    help: 'The APS Engagement Center is in the Sylvester Small Administration Building, 10 N. Main St., downtown. Call 330-761-2810 or email enrollment@apslearns.org. APS has step-by-step enrollment guides in Nepali, Spanish, Arabic, Burmese, Farsi, Karen, Pashto and Swahili, and says help is available for other languages too. Ask when you call.',
+    ageH: 'Kindergarten and pre-K age',
+    age: "APS's website gives two different cutoffs. One page says your child must turn 5 by Aug. 31 for kindergarten (4 by Aug. 31 for pre-K). Another says by the first day of school, with half-day preschool at age 3. Call the Engagement Center to confirm before you count on a date.",
+    openH: 'Open enrollment: choosing a school that isn\'t your neighborhood school',
+    open: [
+      'Open enrollment lets you request a specialty school or any APS school outside your assigned one. Kids from other Ohio districts can apply too.',
+      'The window for 2027-28 is Oct. 1 to Dec. 15, 2026. Applications and documents are due Dec. 15 at 4:30 p.m.',
+      'Apply with the "Apply Now" link on the APS open enrollment page. One application per child.',
+      'Rank your choices. Elementary and middle school students can pick up to 2 schools. High schoolers can pick up to 3.',
+      "There's no busing for open-enrolled students, except at NIHF STEM Middle School. Plan your ride before you apply.",
+      "Siblings get priority (except at specialty schools), but it's not guaranteed.",
+      'Already open-enrolled? Your kid stays without reapplying.',
+      'Results come by email, so check your spam folder. Specialty schools notify on Feb. 6, 2027. Regular schools notify by the end of February.',
+    ],
+    specialH: 'Specialty schools have extra steps',
+    special: [
+      'Miller South (visual and performing arts): open call for grade 4, audition for grade 6',
+      'Akron School for the Arts at Firestone: audition required',
+      'IB High School at Firestone: application plus recommendations',
+      'STEM High School and NIHF STEM Middle School: lottery',
+    ],
+    openBtn: 'Apply for open enrollment',
+    returningH: 'Already at APS?',
+    returning: 'Update your contact and health info every year in Home Access Center (HAC). That\'s also how the snow-day call reaches you.',
+  },
+  ne: {
+    title: 'एक्रन पब्लिक स्कुलमा कसरी भर्ना गर्ने, र खुला भर्ना कसरी काम गर्छ',
+    description: 'एक्रन पब्लिक स्कुलमा बच्चा भर्ना गर्ने चरणहरू: चाहिने कागजात, आफ्नै भाषामा सहयोग कहाँ पाउने, र खुला भर्नामा अर्को स्कुल कसरी रोज्ने।',
+    h1: 'एक्रन पब्लिक स्कुलमा कसरी भर्ना गर्ने',
+    alert: 'ध्यान दिनुहोस्: 2027-28 को खुला भर्ना मंगलबार, डिसेम्बर 15, 2026 बेलुका 4:30 बजे बन्द हुन्छ। ढिला वा अपूर्ण आवेदन स्वीकार गरिँदैन।',
+    alertLink: 'खुला भर्नामा जानुहोस्',
+    newH: 'APS मा नयाँ? 4 चरणमा भर्ना गर्नुहोस्',
+    steps: [
+      'APS को Find My School टुलमा आफ्नो घरको ठेगाना हालेर तोकिएको स्कुल पत्ता लगाउनुहोस्।',
+      'akronschools.com/enrollment मा अनलाइन दर्ता सुरु गर्नुहोस् ("Register a New Student")। हरेक बच्चाको छुट्टै फारम चाहिन्छ।',
+      'आफ्ना कागजातहरू अपलोड गर्नुहोस् (तलको सूची)।',
+      'इलेक्ट्रोनिक हस्ताक्षर गरेर पठाउनुहोस्। घरमा इन्टरनेट छैन? हरेक APS भवन र Engagement Center मा प्रयोग गर्न मिल्ने कम्प्युटर (kiosk) छन्।',
+    ],
+    enrollBtn: 'APS भर्ना पृष्ठमा जानुहोस्',
+    docsH: 'चाहिने कागजातहरू',
+    docs: [
+      'बच्चाको जन्म प्रमाणपत्र',
+      'बच्चाको हालको खोप (immunization) रेकर्ड',
+      'अभिभावकको फोटो सहितको परिचयपत्र',
+      'अभिभावकको नाम र हालको मिति भएका ठेगानाका दुई प्रमाण: बिजुली/पानीको बिल, घरभाडा सम्झौता, बैंक स्टेटमेन्ट, तलब पर्ची, वा हुलाकको ठेगाना परिवर्तन। विज्ञापनका चिठी मान्य हुँदैनन्।',
+      'संरक्षकत्वका कागजात, भएमा',
+      'अर्को स्कुलको हालको IEP वा ETR, भएमा',
+    ],
+    helpH: 'आफ्नै भाषामा, आमनेसामने सहयोग लिनुहोस्',
+    help: 'APS Engagement Center डाउनटाउनको Sylvester Small Administration Building, 10 N. Main St. मा छ। 330-761-2810 मा फोन गर्नुहोस् वा enrollment@apslearns.org मा इमेल गर्नुहोस्। APS सँग नेपाली, स्पेनिस, अरबी, बर्मेली, फारसी, करेन, पश्तो र स्वाहिलीमा भर्ना गाइड छन्। अन्य भाषामा पनि सहयोग उपलब्ध छ भनी APS भन्छ। फोन गर्दा सोध्नुहोस्।',
+    ageH: 'किन्डरगार्टन र प्रि-के उमेर',
+    age: 'APS को वेबसाइटमा दुई फरक उमेर सीमा छन्। एउटा पृष्ठमा किन्डरगार्टनका लागि अगस्ट 31 सम्म 5 वर्ष (प्रि-केका लागि 4 वर्ष) पुग्नुपर्ने भनिएको छ। अर्कोमा स्कुलको पहिलो दिनसम्म भनिएको छ, र आधा-दिने प्रिस्कुल 3 वर्षमा। पक्का गर्न Engagement Center मा फोन गर्नुहोस्।',
+    openH: 'खुला भर्ना: आफ्नो छिमेकको बाहेक अर्को स्कुल रोज्ने',
+    open: [
+      'खुला भर्नाले तपाईंलाई विशेष स्कुल वा तोकिएको बाहेक अर्को APS स्कुल माग्न दिन्छ। ओहायोका अन्य जिल्लाका बच्चाले पनि आवेदन दिन सक्छन्।',
+      '2027-28 का लागि आवेदन अवधि अक्टोबर 1 देखि डिसेम्बर 15, 2026 सम्म हो। आवेदन र कागजात डिसेम्बर 15 बेलुका 4:30 बजेसम्म बुझाउनुपर्छ।',
+      'APS खुला भर्ना पृष्ठको "Apply Now" लिङ्कबाट आवेदन दिनुहोस्। हरेक बच्चाको छुट्टै आवेदन।',
+      'आफ्ना रोजाइ क्रमशः राख्नुहोस्। प्राथमिक र माध्यमिक तहले 2 वटा स्कुलसम्म, हाई स्कुलले 3 वटासम्म रोज्न सक्छन्।',
+      'NIHF STEM Middle School बाहेक, खुला भर्नाका विद्यार्थीलाई स्कुल बस सुविधा हुँदैन। आवेदन दिनुअघि यातायातको योजना बनाउनुहोस्।',
+      'दाजुभाइ-दिदीबहिनीलाई प्राथमिकता हुन्छ (विशेष स्कुलमा बाहेक), तर ग्यारेन्टी छैन।',
+      'पहिल्यै खुला भर्नामा हुनुहुन्छ? फेरि आवेदन दिन पर्दैन।',
+      'नतिजा इमेलमा आउँछ, त्यसैले स्प्याम फोल्डर पनि हेर्नुहोस्। विशेष स्कुलको नतिजा फेब्रुअरी 6, 2027 मा, अरू स्कुलको फेब्रुअरीको अन्त्यसम्म।',
+    ],
+    specialH: 'विशेष स्कुलका लागि थप चरण',
+    special: [
+      'Miller South (कला): कक्षा 4 का लागि open call, कक्षा 6 का लागि अडिसन',
+      'Firestone को Akron School for the Arts: अडिसन आवश्यक',
+      'Firestone को IB High School: आवेदन र सिफारिस',
+      'STEM High School र NIHF STEM Middle School: गोलाप्रथा (lottery)',
+    ],
+    openBtn: 'खुला भर्नाका लागि आवेदन दिनुहोस्',
+    returningH: 'पहिल्यै APS मा हुनुहुन्छ?',
+    returning: 'हरेक वर्ष Home Access Center (HAC) मा सम्पर्क र स्वास्थ्य जानकारी अद्यावधिक गर्नुहोस्। हिउँ परेको दिनको फोन कल पनि यसैबाट आउँछ।',
+  },
+  es: {
+    title: 'Cómo inscribirte en Akron Public Schools y cómo funciona la inscripción abierta',
+    description: 'Inscribe a tu hijo en Akron Public Schools paso a paso: documentos que necesitas, dónde conseguir ayuda en tu idioma y cómo pedir otra escuela durante la inscripción abierta.',
+    h1: 'Cómo inscribirte en Akron Public Schools',
+    alert: 'Atención: la inscripción abierta para 2027-28 cierra el martes 15 de diciembre de 2026 a las 4:30 p.m. Las solicitudes tardías o incompletas no se procesan.',
+    alertLink: 'Ir a inscripción abierta',
+    newH: '¿Nuevo en APS? Inscríbete en 4 pasos',
+    steps: [
+      'Encuentra tu escuela asignada con la herramienta Find My School de APS. Solo necesitas tu dirección.',
+      'Empieza la inscripción en línea en akronschools.com/enrollment ("Register a New Student"). Cada niño necesita su propio formulario.',
+      'Sube tus documentos (lista abajo).',
+      'Firma electrónicamente y envía. ¿No tienes internet en casa? Todas las escuelas de APS y el Engagement Center tienen computadoras (kioscos).',
+    ],
+    enrollBtn: 'Ir a la inscripción de APS',
+    docsH: 'Documentos que necesitas',
+    docs: [
+      'Acta de nacimiento de tu hijo',
+      'Registro de vacunas actual de tu hijo',
+      'Identificación con foto del padre, madre o tutor',
+      'Dos comprobantes de domicilio con el nombre del padre o madre y fecha reciente: recibo de servicios, contrato de renta, estado de cuenta, talón de pago o cambio de dirección del correo. La publicidad no cuenta.',
+      'Papeles de custodia, si los tienes',
+      'Cualquier IEP o ETR actual de otra escuela',
+    ],
+    helpH: 'Consigue ayuda en persona o en tu idioma',
+    help: 'El Engagement Center de APS está en el Sylvester Small Administration Building, 10 N. Main St., en el centro. Llama al 330-761-2810 o escribe a enrollment@apslearns.org. APS tiene guías de inscripción en español, nepalí, árabe, birmano, farsi, karen, pastún y suajili, y dice que hay ayuda en otros idiomas. Pregunta cuando llames.',
+    ageH: 'Edad para kínder y pre-K',
+    age: 'El sitio de APS da dos fechas distintas. Una página dice que tu hijo debe cumplir 5 años antes del 31 de agosto para kínder (4 para pre-K). Otra dice antes del primer día de clases, y preescolar de medio día a los 3 años. Llama al Engagement Center para confirmar.',
+    openH: 'Inscripción abierta: elegir una escuela que no sea la de tu vecindario',
+    open: [
+      'La inscripción abierta te deja pedir una escuela especializada o cualquier escuela de APS fuera de la asignada. Niños de otros distritos de Ohio también pueden aplicar.',
+      'El periodo para 2027-28 es del 1 de octubre al 15 de diciembre de 2026. Las solicitudes y documentos se entregan a más tardar el 15 de diciembre a las 4:30 p.m.',
+      'Aplica con el enlace "Apply Now" de la página de inscripción abierta de APS. Una solicitud por niño.',
+      'Ordena tus opciones. Primaria y secundaria pueden elegir hasta 2 escuelas. Preparatoria, hasta 3.',
+      'No hay autobús para estudiantes de inscripción abierta, excepto en NIHF STEM Middle School. Planea el transporte antes de aplicar.',
+      'Los hermanos tienen prioridad (excepto en escuelas especializadas), pero no está garantizado.',
+      '¿Ya estás en inscripción abierta? Tu hijo se queda sin volver a aplicar.',
+      'Los resultados llegan por correo, revisa tu carpeta de spam. Las escuelas especializadas avisan el 6 de febrero de 2027. Las demás, antes de fin de febrero.',
+    ],
+    specialH: 'Las escuelas especializadas tienen pasos extra',
+    special: [
+      'Miller South (artes visuales y escénicas): convocatoria abierta para 4.º grado, audición para 6.º',
+      'Akron School for the Arts en Firestone: audición obligatoria',
+      'IB High School en Firestone: solicitud y recomendaciones',
+      'STEM High School y NIHF STEM Middle School: sorteo',
+    ],
+    openBtn: 'Aplicar a la inscripción abierta',
+    returningH: '¿Ya estás en APS?',
+    returning: 'Actualiza tu información de contacto y salud cada año en Home Access Center (HAC). Así también te llega la llamada de los días de nieve.',
+  },
+}[lang];
+
+const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+const openWindow = today <= '2026-12-15';
+---
+<GuideLayout
+  lang={lang}
+  path="/enrollment/"
+  title={T.title}
+  description={T.description}
+  h1={T.h1}
+  updated="2026-12-13"
+  sources={[
+    { label: 'Akron Public Schools: Enrollment', href: ENROLL },
+    { label: 'Akron Public Schools: Open Enrollment', href: OPEN },
+  ]}
+>
+  {openWindow && <p class="callout callout--alert">{T.alert} <a href="#open-enrollment">{T.alertLink} ↓</a></p>}
+  <h2>{T.newH}</h2>
+  <ol>{T.steps.map((s) => <li>{s}</li>)}</ol>
+  <p><a class="btn btn--emerald" href={ENROLL}>{T.enrollBtn} →</a></p>
+  <h2>{T.docsH}</h2>
+  <ul>{T.docs.map((d) => <li>{d}</li>)}</ul>
+  <h2>{T.helpH}</h2>
+  <p>{T.help}</p>
+  <h2>{T.ageH}</h2>
+  <p>{T.age}</p>
+  <h2 id="open-enrollment">{T.openH}</h2>
+  <ul>{T.open.map((o) => <li>{o}</li>)}</ul>
+  <h3>{T.specialH}</h3>
+  <ul>{T.special.map((s) => <li>{s}</li>)}</ul>
+  <p><a class="btn btn--amethyst" href={OPEN}>{T.openBtn} →</a></p>
+  <h2>{T.returningH}</h2>
+  <p>{T.returning}</p>
+</GuideLayout>
