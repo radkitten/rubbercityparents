@@ -1,0 +1,173 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { upcomingEvents, currentOngoing, type Event } from '../data/events';
+import { formatDate } from '../data/deadlines';
+import { SITE, localize, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const T = {
+  en: {
+    title: 'Free and cheap things to do with kids in Akron this month | Rubber City Parents',
+    description: 'A day-by-day calendar of free and low-cost things to do with kids in Akron: library events, Metro Parks programs, museum free days, skating and more. Real dates and times.',
+    h1: 'Free and cheap this month',
+    lede: 'Real dates and times for free and low-cost things to do with kids in and around Akron. Updated as we find more. Always check the link before you go, since plans change.',
+    all: 'Everything', free: 'Free only', low: 'Under $15',
+    allSeason: 'All season', through: 'Through',
+    free_: 'Free', more: 'Details',
+    addCal: 'Add these to my phone calendar',
+    empty: "Nothing listed right now. We're adding more soon.",
+    tellH: 'Know something we missed?',
+    tell: 'Library programs, rec center events, church or community dinners, free days anywhere in Akron. Send it our way.',
+    tellBtn: 'Send us an event',
+    guide: 'Places that are always free or cheap',
+  },
+  ne: {
+    title: 'यस महिना एक्रनमा बच्चासँग निःशुल्क र सस्ता गतिविधि | Rubber City Parents',
+    description: 'एक्रनमा बच्चासँग गर्न सकिने निःशुल्क र सस्ता गतिविधिको दैनिक क्यालेन्डर: पुस्तकालय, मेट्रो पार्क, संग्रहालयका निःशुल्क दिन, स्केटिङ र अरू। साँचो मिति र समय।',
+    h1: 'यस महिना निःशुल्क र सस्तो',
+    lede: 'एक्रन र वरपर बच्चासँग गर्न सकिने निःशुल्क र सस्ता गतिविधिका साँचो मिति र समय। थप भेटिएपछि अद्यावधिक गरिन्छ। योजना बदलिन सक्छ, त्यसैले जानुअघि लिङ्क हेर्नुहोस्।',
+    all: 'सबै', free: 'निःशुल्क मात्र', low: '$15 भन्दा कम',
+    allSeason: 'पूरा सिजन', through: 'सम्म',
+    free_: 'निःशुल्क', more: 'विवरण',
+    addCal: 'यी मेरो फोनको क्यालेन्डरमा थप्नुहोस्',
+    empty: 'अहिले केही सूचीमा छैन। छिट्टै थप्दैछौं।',
+    tellH: 'हामीले छुटाएको केही थाहा छ?',
+    tell: 'पुस्तकालयका कार्यक्रम, रिक सेन्टरका कार्यक्रम, सामुदायिक भोज, एक्रनमा कहीँ पनि निःशुल्क दिन। हामीलाई पठाउनुहोस्।',
+    tellBtn: 'कार्यक्रम पठाउनुहोस्',
+    guide: 'सधैं निःशुल्क वा सस्ता ठाउँहरू',
+  },
+  es: {
+    title: 'Cosas gratis y baratas para hacer con niños en Akron este mes | Rubber City Parents',
+    description: 'Calendario día por día de actividades gratis y de bajo costo con niños en Akron: biblioteca, programas de Metro Parks, días gratis en museos, patinaje y más. Fechas y horas reales.',
+    h1: 'Gratis y barato este mes',
+    lede: 'Fechas y horas reales de cosas gratis y baratas para hacer con niños en Akron y alrededores. Lo actualizamos cuando encontramos más. Revisa el enlace antes de ir, los planes cambian.',
+    all: 'Todo', free: 'Solo gratis', low: 'Menos de $15',
+    allSeason: 'Toda la temporada', through: 'Hasta el',
+    free_: 'Gratis', more: 'Detalles',
+    addCal: 'Agregar esto al calendario de mi teléfono',
+    empty: 'No hay nada por ahora. Pronto agregamos más.',
+    tellH: '¿Sabes de algo que nos faltó?',
+    tell: 'Programas de la biblioteca, eventos de centros recreativos, cenas comunitarias, días gratis en cualquier parte de Akron. Mándanoslo.',
+    tellBtn: 'Envíanos un evento',
+    guide: 'Lugares que siempre son gratis o baratos',
+  },
+}[lang];
+
+function clock(hhmm: string) {
+  const [h, m] = hhmm.split(':').map(Number);
+  const h12 = ((h + 11) % 12) + 1;
+  const mm = m ? `:${String(m).padStart(2, '0')}` : '';
+  if (lang === 'ne') {
+    const part = h < 12 ? 'बिहान' : h < 17 ? 'दिउँसो' : 'बेलुका';
+    return `${part} ${h12}${mm}`;
+  }
+  return `${h12}${mm} ${h < 12 ? 'a.m.' : 'p.m.'}`;
+}
+const when = (e: Event) => (e.start ? (e.end ? `${clock(e.start)}–${clock(e.end)}` : clock(e.start)) : '');
+
+const events = upcomingEvents();
+const days = [...new Set(events.map((e) => e.date))].map((date) => ({ date, items: events.filter((e) => e.date === date) }));
+const ongoing = currentOngoing();
+const dayLabel = (d: string) => formatDate(d, lang, { weekday: 'long', month: 'long', day: 'numeric' });
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  itemListElement: events.slice(0, 30).map((e, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': 'Event',
+      name: e.title,
+      startDate: e.start ? `${e.date}T${e.start}` : e.date,
+      ...(e.end ? { endDate: `${e.date}T${e.end}` } : {}),
+      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+      eventStatus: 'https://schema.org/EventScheduled',
+      location: { '@type': 'Place', name: e.place.name, address: e.place.address ? `${e.place.address}, ${e.place.area.includes('Twinsburg') ? 'Twinsburg' : 'Akron'}, OH` : e.place.area },
+      isAccessibleForFree: e.cost === 'free',
+      url: e.url,
+    },
+  })),
+};
+---
+<BaseLayout lang={lang} path="/events/" title={T.title} description={T.description} schema={[schema]}>
+  <article class="wrap events">
+    <h1 class="events__h1">{T.h1}</h1>
+    <p class="lede">{T.lede}</p>
+
+    <div class="events__bar">
+      <div class="filters" role="group" aria-label="Filter">
+        <button type="button" data-f="all" aria-pressed="true">{T.all}</button>
+        <button type="button" data-f="free" aria-pressed="false">{T.free}</button>
+        <button type="button" data-f="low" aria-pressed="false">{T.low}</button>
+      </div>
+      <a class="btn btn--emerald" href="/events.ics">{T.addCal}</a>
+    </div>
+
+    {ongoing.length > 0 && (
+      <section class="ongoing" aria-labelledby="ongoing-h">
+        <h2 id="ongoing-h" class="day__h">{T.allSeason}</h2>
+        <ul class="ev-list">
+          {ongoing.map((o) => (
+            <li class="ev" data-cost={o.cost}>
+              <div class="ev__when">{lang === 'ne' ? `${formatDate(o.until, lang, { month: 'short', day: 'numeric' })} ${T.through}` : `${T.through} ${formatDate(o.until, lang, { month: 'short', day: 'numeric' })}`}</div>
+              <div class="ev__body">
+                <h3 class="ev__title"><a href={o.url}>{o.title}</a></h3>
+                <p class="ev__where">{o.place.name}{o.place.address ? ` · ${o.place.address}` : ''} · {o.place.area}</p>
+                <p>{o.what[lang]}</p>
+              </div>
+              <span class={`chip chip--${o.cost}`}>{o.price ? o.price[lang] : T.free_}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {days.length === 0 && <p class="callout">{T.empty}</p>}
+    {days.map((d) => (
+      <section class="day" data-day>
+        <h2 class="day__h"><time datetime={d.date}>{dayLabel(d.date)}</time></h2>
+        <ul class="ev-list">
+          {d.items.map((e) => (
+            <li class="ev" data-cost={e.cost} id={e.id}>
+              <div class="ev__when">{when(e)}</div>
+              <div class="ev__body">
+                <h3 class="ev__title"><a href={e.url}>{e.title}</a></h3>
+                <p class="ev__where">{e.place.name}{e.place.address ? ` · ${e.place.address}` : ''} · {e.place.area}</p>
+                <p>{e.what[lang]}</p>
+                {e.note && <p class="ev__note">{e.note[lang]}</p>}
+              </div>
+              <span class={`chip chip--${e.cost}`}>{e.cost === 'low' && e.price ? e.price[lang] : T.free_}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+
+    <section class="cta__box events__tell">
+      <div>
+        <h2 class="day__h">{T.tellH}</h2>
+        <p>{T.tell}</p>
+      </div>
+      <p class="btnrow">
+        <a class="btn btn--ruby" href={localize(lang, '/contact/')}>{T.tellBtn} →</a>
+        <a class="btn btn--amethyst" href={localize(lang, '/free-things-to-do/')}>{T.guide} →</a>
+      </p>
+    </section>
+  </article>
+  <script>
+    const btns = document.querySelectorAll<HTMLButtonElement>('.filters button');
+    btns.forEach((b) => b.addEventListener('click', () => {
+      const f = b.dataset.f;
+      btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      document.querySelectorAll<HTMLElement>('.ev').forEach((el) => {
+        el.hidden = f !== 'all' && el.dataset.cost !== f;
+      });
+      document.querySelectorAll<HTMLElement>('[data-day], .ongoing').forEach((sec) => {
+        sec.hidden = !sec.querySelector('.ev:not([hidden])');
+      });
+    }));
+  </script>
+</BaseLayout>

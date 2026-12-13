@@ -15,3 +15,7 @@ Akron parent guide: plain-English APS news, deadlines, free stuff. English, рдир
 
 ## Translations
 Nepali and Spanish are AI drafts pending community review.
+
+## Events calendar
+
+`/events/` (and `/events.ics`) come from `src/data/events.ts`. Add an event to `EVENTS` with a date, times, cost (`free` or `low`), a short description in all three languages and the official link. Season-long things (Lock 3, holiday tours) go in `ONGOING`. Past events drop off on the daily rebuild.

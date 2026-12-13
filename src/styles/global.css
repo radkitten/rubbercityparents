@@ -179,3 +179,36 @@ h1, h2, h3 { margin: 0; }
 /* Devanagari needs more room between lines: vowel marks sit above and below the letters. */
 :lang(ne) .hero h1, :lang(ne) .h2, :lang(ne) .display, :lang(ne) .prose h1, :lang(ne) .prose h2,
 :lang(ne) .card-free h2, :lang(ne) .cta__box p { line-height: 1.35; }
+
+/* events calendar */
+.events { padding-top: 32px; padding-bottom: 48px; }
+.events__h1 { font-family: var(--display); font-size: clamp(38px, 5.5vw, 60px); line-height: 1.05; margin-bottom: 12px; }
+.events .lede { max-width: 760px; margin: 0 0 24px; }
+.events__bar { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; margin-bottom: 32px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.filters button { font: inherit; font-weight: 800; font-size: 17px; padding: 8px 16px; border: var(--border); background: var(--white); color: var(--ink); cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--ink); color: var(--teal); }
+.day, .ongoing { margin-bottom: 36px; }
+.day__h { font-family: var(--display); font-size: 30px; line-height: 1.15; margin: 0 0 14px; }
+.ev-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.ev { display: grid; grid-template-columns: 170px 1fr auto; gap: 8px 20px; align-items: start; background: var(--white); border: var(--border); box-shadow: 5px 5px 0 var(--sapphire); padding: 16px 20px; }
+.ongoing .ev { box-shadow: 5px 5px 0 var(--amethyst); }
+.ev__when { font-weight: 800; color: var(--emerald); }
+.ev__title { font-family: var(--display); font-size: 23px; line-height: 1.2; margin: 0 0 4px; }
+.ev__title a { color: var(--ink); }
+.ev__where { font-size: 17px; font-weight: 600; margin: 0 0 6px; }
+.ev__body p { margin: 0 0 6px; }
+.ev__note { font-size: 17px; font-style: italic; }
+.chip { font-weight: 800; font-size: 15px; padding: 3px 10px; border: 2px solid var(--ink); white-space: nowrap; }
+.chip--free { background: var(--teal); color: var(--ink); }
+.chip--low { background: var(--ruby); color: var(--white); }
+.events__tell { flex-wrap: wrap; margin-top: 16px; }
+.events__tell .day__h { color: inherit; }
+@media (max-width: 700px) {
+  .ev { grid-template-columns: 1fr auto; }
+  .ev__when { grid-column: 1 / -1; }
+}
+:lang(ne) .events__h1, :lang(ne) .day__h, :lang(ne) .ev__title { line-height: 1.35; }
+.events__tell p { font-family: var(--body); font-size: 20px; line-height: 1.5; flex: initial; }
+.events__tell > div { flex: 1 1 420px; }
+.ev[hidden], .day[hidden], .ongoing[hidden] { display: none; }

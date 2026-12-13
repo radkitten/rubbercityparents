@@ -76,6 +76,7 @@ export const HOME = {
     es: ['Cuentos en la biblioteca · en todas las sucursales', 'Akron Art Museum · jueves gratis, menores de 18 siempre gratis', 'Centros de naturaleza de Metro Parks · siempre gratis', 'Zoológico · $5 por persona con EBT o WIC'],
   } as L<string[]>,
   freeLink: { en: 'All the free stuff →', ne: 'सबै निःशुल्क कुराहरू →', es: 'Todo lo gratis →' } as L,
+  eventsLink: { en: 'This month, day by day →', ne: 'यो महिना, दिनदिनै →', es: 'Este mes, día por día →' } as L,
   guidesTitle: { en: 'Guides that actually help', ne: 'साँच्चै काम लाग्ने गाइडहरू', es: 'Guías que de verdad ayudan' } as L,
   guidesSub: {
     en: 'The big ones come in English, नेपाली and Español.',
