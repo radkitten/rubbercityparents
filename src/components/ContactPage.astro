@@ -5,10 +5,10 @@ import type { Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 
-// Same handler + Cloudflare Turnstile widget as rubbercityschools.org/contact/.
-// Messages land in the same inbox; the "page" field shows which site they came from.
-const ENDPOINT = 'https://script.google.com/macros/s/AKfycbw1HDlQe6BgRXPKOQr7fd7_0XUZAfm0NrkKJdMDk3hcB3DHe5zK5nQy9xRgnaG7aHVfdw/exec';
-const SITEKEY = '0x4AAAAAAGp7YIRS7bsK3aoj';
+// Own Apps Script project ("Rubber City Parents contact form") + own Turnstile widget.
+// Emails arrive with subject "[Rubber City Parents] <topic> from <name>".
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbyMrmB1Br3U58f3EwjDBJa5ZIRuYXSHF17T51-nrpxaxSQ2vwPhoAo_i2b8Oa9A3Al4/exec';
+const SITEKEY = '0x4AAAAAAGt53bRmiD_rfBoO';
 
 const T = {
   en: {
