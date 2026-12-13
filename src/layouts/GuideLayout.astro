@@ -10,8 +10,12 @@ interface Props {
   h1: string;
   updated: string; // YYYY-MM-DD
   sources: { label: string; href: string }[];
+  about?: Record<string, unknown> | null;
 }
-const { lang, path, title, description, h1, updated, sources } = Astro.props;
+const { lang, path, title, description, h1, updated, sources, about } = Astro.props;
+const aboutNode = about === undefined
+  ? { '@type': 'EducationalOrganization', name: 'Akron Public Schools', url: 'https://www.akronschools.com' }
+  : about;
 
 const L = {
   en: { home: 'Home', guides: 'Guides', checked: 'Last checked', sources: 'Sources', wrong: 'See something wrong?', tell: 'Tell us' },
@@ -33,7 +37,7 @@ const schema = [
     dateModified: updated,
     url,
     publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
-    about: { '@type': 'EducationalOrganization', name: 'Akron Public Schools', url: 'https://www.akronschools.com' },
+    ...(aboutNode ? { about: aboutNode } : {}),
   },
   {
     '@context': 'https://schema.org',

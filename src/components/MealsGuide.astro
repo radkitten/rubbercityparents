@@ -1,0 +1,126 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+import Sections, { type Section } from './Sections.astro';
+import type { Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const NUTRITION = 'https://www.akronschools.com/district/departments/child-nutrition-services';
+
+const T: Record<Lang, { title: string; description: string; h1: string; sections: Section[] }> = {
+  en: {
+    title: 'Free school meals at Akron Public Schools: breakfast, lunch and summer meals',
+    description: 'Every Akron Public Schools student gets free breakfast and lunch every school day. No application. Plus where Akron kids can eat free in the summer.',
+    h1: 'Free school meals in Akron',
+    sections: [
+      {
+        h: 'The short answer',
+        callout: 'Every APS student gets free breakfast and lunch every school day. No form, no application, no income check.',
+        p: ["APS is part of a federal program called the Community Eligibility Provision (CEP). It lets a whole district serve free meals to every kid, so nobody has to prove anything and nobody gets singled out in the lunch line."],
+      },
+      {
+        h: 'What you need to do',
+        items: [
+          'Nothing. Your kid just goes through the line.',
+          "Got a food allergy or a medical diet? Tell your school's office and nurse so the cafeteria knows.",
+          'Questions about menus or special diets? Contact APS Child Nutrition Services (link below).',
+        ],
+        links: [{ label: 'APS Child Nutrition Services', href: NUTRITION }],
+      },
+      {
+        h: 'Summer meals',
+        p: [
+          'When school is out, the City of Akron and APS run free summer meals for kids 18 and under at community centers, parks and other city sites. In 2026 it ran June 8 to July 31 at about 15 locations, with breakfast and lunch at most of them.',
+          'The 2027 site list usually comes out in late spring. We will post it here and in the Sunday email.',
+        ],
+      },
+      {
+        h: 'Need food at home too?',
+        p: ['Free school meals cover the school day. For groceries, WIC, SNAP and food pantries, see our food help guide.'],
+        links: [{ label: 'Food help in Akron', href: '/food-help/' }],
+      },
+    ],
+  },
+  ne: {
+    title: 'एक्रन पब्लिक स्कुलमा निःशुल्क खाना: बिहानको खाजा, दिउँसोको खाना र गर्मीको खाना',
+    description: 'एक्रन पब्लिक स्कुलका हरेक विद्यार्थीले हरेक स्कुल दिन निःशुल्क बिहानको खाजा र दिउँसोको खाना पाउँछन्। कुनै आवेदन चाहिँदैन। गर्मीमा निःशुल्क खाना कहाँ पाइन्छ भन्ने जानकारी पनि।',
+    h1: 'एक्रनमा निःशुल्क स्कुल खाना',
+    sections: [
+      {
+        h: 'छोटो जवाफ',
+        callout: 'APS का हरेक विद्यार्थीले हरेक स्कुल दिन निःशुल्क बिहानको खाजा र दिउँसोको खाना पाउँछन्। कुनै फारम, आवेदन वा आम्दानी जाँच चाहिँदैन।',
+        p: ['APS सामुदायिक योग्यता प्रावधान (CEP) भन्ने संघीय कार्यक्रममा छ। यसले पूरै जिल्लालाई सबै बच्चालाई निःशुल्क खाना दिन दिन्छ, त्यसैले कसैले केही प्रमाणित गर्नु पर्दैन र कोही पनि अलग देखिँदैन।'],
+      },
+      {
+        h: 'तपाईंले के गर्नुपर्छ',
+        items: [
+          'केही पनि होइन। बच्चा सिधै लाइनमा जान्छ।',
+          'खानाको एलर्जी वा स्वास्थ्यसम्बन्धी खानाको आवश्यकता छ? स्कुलको अफिस र नर्सलाई भन्नुहोस्।',
+          'मेनु वा विशेष खानाबारे प्रश्न छ? APS Child Nutrition Services लाई सम्पर्क गर्नुहोस् (तलको लिङ्क)।',
+        ],
+        links: [{ label: 'APS Child Nutrition Services', href: NUTRITION }],
+      },
+      {
+        h: 'गर्मीको खाना',
+        p: [
+          'स्कुल बिदा हुँदा एक्रन सहर र APS ले 18 वर्ष वा कम उमेरका बच्चाहरूलाई सामुदायिक केन्द्र, पार्क र सहरका अन्य ठाउँमा निःशुल्क खाना दिन्छन्। 2026 मा यो जुन 8 देखि जुलाई 31 सम्म करिब 15 ठाउँमा चल्यो, धेरैजसो ठाउँमा बिहान र दिउँसो दुवै खाना थियो।',
+          '2027 को ठाउँहरूको सूची प्रायः वसन्तको अन्त्यतिर आउँछ। हामी यहाँ र आइतबारको इमेलमा राख्नेछौं।',
+        ],
+      },
+      {
+        h: 'घरमा पनि खाना चाहिन्छ?',
+        p: ['निःशुल्क स्कुल खानाले स्कुलको दिन मात्र समेट्छ। किराना, WIC, SNAP र खाद्य भण्डारका लागि हाम्रो खाद्य सहयोग गाइड हेर्नुहोस्।'],
+        links: [{ label: 'एक्रनमा खाद्य सहयोग', href: '/food-help/' }],
+      },
+    ],
+  },
+  es: {
+    title: 'Comidas gratis en Akron Public Schools: desayuno, almuerzo y comidas de verano',
+    description: 'Todos los estudiantes de Akron Public Schools reciben desayuno y almuerzo gratis cada día de clases. Sin solicitud. Y dónde comen gratis los niños de Akron en verano.',
+    h1: 'Comidas escolares gratis en Akron',
+    sections: [
+      {
+        h: 'La respuesta corta',
+        callout: 'Todos los estudiantes de APS reciben desayuno y almuerzo gratis cada día de clases. Sin formulario, sin solicitud, sin revisar ingresos.',
+        p: ['APS participa en un programa federal llamado Community Eligibility Provision (CEP). Permite que todo el distrito dé comidas gratis a todos los niños, así nadie tiene que comprobar nada y nadie queda señalado en la fila del almuerzo.'],
+      },
+      {
+        h: 'Qué tienes que hacer',
+        items: [
+          'Nada. Tu hijo simplemente pasa por la fila.',
+          '¿Alergia a algún alimento o dieta médica? Avísale a la oficina y a la enfermera de la escuela.',
+          '¿Preguntas sobre menús o dietas especiales? Contacta a APS Child Nutrition Services (enlace abajo).',
+        ],
+        links: [{ label: 'APS Child Nutrition Services', href: NUTRITION }],
+      },
+      {
+        h: 'Comidas de verano',
+        p: [
+          'Cuando no hay clases, la Ciudad de Akron y APS ofrecen comidas gratis para niños de 18 años o menos en centros comunitarios, parques y otros lugares de la ciudad. En 2026 funcionó del 8 de junio al 31 de julio en unos 15 lugares, con desayuno y almuerzo en la mayoría.',
+          'La lista de 2027 suele salir a finales de la primavera. La publicaremos aquí y en el correo del domingo.',
+        ],
+      },
+      {
+        h: '¿También necesitas comida en casa?',
+        p: ['Las comidas escolares cubren el día de clases. Para el súper, WIC, SNAP y despensas de comida, mira nuestra guía de ayuda con comida.'],
+        links: [{ label: 'Ayuda con comida en Akron', href: '/food-help/' }],
+      },
+    ],
+  },
+};
+const t = T[lang];
+---
+<GuideLayout
+  lang={lang}
+  path="/school-meals/"
+  title={t.title}
+  description={t.description}
+  h1={t.h1}
+  updated="2026-12-13"
+  sources={[
+    { label: 'Akron Public Schools: Child Nutrition Services', href: NUTRITION },
+    { label: 'Cleveland 19: Akron launches free summer meal program for kids (June 2026)', href: 'https://www.cleveland19.com/2026/06/08/akron-launches-free-summer-meal-program-kids/' },
+  ]}
+>
+  <Sections lang={lang} sections={t.sections} />
+</GuideLayout>

@@ -1,0 +1,190 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+import Sections, { type Section } from './Sections.astro';
+import type { Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const PFCC = 'https://www.summitcountyjfsohio.gov/pages/Help-Paying-for-Child-Care.html';
+const PFCC_FAQ = 'https://www.summitcountyjfsohio.gov/pages/Child-Care-FAQs.html';
+const PORTAL = 'https://ssp.benefits.ohio.gov/';
+const SEARCH = 'https://childcaresearch.ohio.gov/';
+const HEADSTART = 'https://www.ca-akron.org/head-start';
+const HS_FEDERAL = 'https://acf.gov/ohs/programs-services/apply-services';
+const ENROLL = 'https://www.akronschools.com/enrollment';
+
+const T: Record<Lang, { title: string; description: string; h1: string; sections: Section[] }> = {
+  en: {
+    title: 'Childcare help in Akron: paying for daycare, Head Start and free preschool',
+    description: 'How Akron parents can get help paying for childcare, find a licensed daycare, and sign up for free Head Start or APS preschool. Where to apply and who to call.',
+    h1: 'Childcare help in Akron',
+    sections: [
+      {
+        h: 'Three places to start',
+        items: [
+          'Help paying for daycare: Publicly Funded Child Care, through Summit County Job and Family Services.',
+          'Free preschool and infant care: Head Start and Early Head Start, run by Community Action Akron Summit.',
+          'Preschool at APS: Akron Public Schools runs preschool for 3- and 4-year-olds, and many families qualify for it free.',
+        ],
+      },
+      {
+        id: 'pay',
+        h: 'Help paying for childcare',
+        p: [
+          "Ohio's Publicly Funded Child Care program helps pay for care while you work, go to school or do job training. You pick the provider: a licensed center, a family childcare home, or in some cases an approved relative.",
+          "Whether you qualify depends on your household size, income, your kid's age and why you need care. Some families pay a monthly copay based on income. The income limits change every year, so the fastest way to know is to apply.",
+          'Apply online on the Ohio Benefits portal or call 844-640-6446. For help in person, go to Summit County JFS at 1180 S. Main St. in Akron.',
+          "Earn a little too much? Ask JFS about Ohio's Child Care Choice Voucher program, which is for families just over the regular income limit.",
+        ],
+        links: [{ label: 'Apply on Ohio Benefits', href: PORTAL }, { label: 'Summit County JFS: child care', href: PFCC }],
+      },
+      {
+        id: 'find',
+        h: 'Find a licensed daycare',
+        p: ["Ohio Child Care Search lists every licensed program in the state, with inspection reports and its Step Up To Quality star rating. Search by ZIP code, then call a few. Waitlists for infant care can be long, so start early."],
+        links: [{ label: 'Ohio Child Care Search', href: SEARCH }],
+      },
+      {
+        id: 'head-start',
+        h: 'Head Start and Early Head Start (free)',
+        p: [
+          'Head Start is free preschool for 3- and 4-year-olds. Early Head Start serves babies, toddlers and pregnant parents. Both include meals and family support.',
+          'It is mostly for families with low incomes. Kids in foster care, families without stable housing, and families getting public assistance usually qualify no matter their income. Kids with disabilities are welcome.',
+          'In Summit County, Head Start is run by Community Action Akron Summit (330-376-7730). Their centers include Arlington, Cedar, Five Points, Oak Creek, Summit Lake and Waterloo.',
+        ],
+        links: [{ label: 'Community Action: Head Start', href: HEADSTART }, { label: 'How Head Start works', href: HS_FEDERAL }],
+      },
+      {
+        id: 'aps-preschool',
+        h: 'Preschool at Akron Public Schools',
+        p: [
+          'APS runs early learning programs for 3- and 4-year-olds, including full-day classes. Many families qualify to go free. Spots fill up, so ask early.',
+          'To ask about openings or enroll, call the APS Engagement Center at 330-761-2810 or email enrollment@apslearns.org.',
+        ],
+        links: [{ label: 'APS enrollment', href: ENROLL }, { label: 'Our APS enrollment guide', href: '/enrollment/' }],
+      },
+    ],
+  },
+  ne: {
+    title: 'एक्रनमा बाल हेरचाह सहयोग: डेकेयरको खर्च, Head Start र निःशुल्क प्रिस्कुल',
+    description: 'एक्रनका अभिभावकले बाल हेरचाहको खर्चमा सहयोग कसरी पाउने, इजाजतप्राप्त डेकेयर कसरी खोज्ने, र निःशुल्क Head Start वा APS प्रिस्कुलमा कसरी भर्ना गर्ने।',
+    h1: 'एक्रनमा बाल हेरचाह सहयोग',
+    sections: [
+      {
+        h: 'सुरु गर्ने तीन ठाउँ',
+        items: [
+          'डेकेयरको खर्चमा सहयोग: Publicly Funded Child Care, Summit County Job and Family Services मार्फत।',
+          'निःशुल्क प्रिस्कुल र शिशु हेरचाह: Head Start र Early Head Start, Community Action Akron Summit ले चलाउँछ।',
+          'APS मा प्रिस्कुल: एक्रन पब्लिक स्कुलले 3 र 4 वर्षका बच्चाका लागि प्रिस्कुल चलाउँछ, र धेरै परिवार निःशुल्कका लागि योग्य हुन्छन्।',
+        ],
+      },
+      {
+        id: 'pay',
+        h: 'बाल हेरचाहको खर्चमा सहयोग',
+        p: [
+          'ओहायोको Publicly Funded Child Care कार्यक्रमले तपाईं काम गर्दा, पढ्दा वा रोजगार तालिम लिँदा हेरचाहको खर्चमा सहयोग गर्छ। हेरचाहकर्ता तपाईं आफैं छान्नुहुन्छ: इजाजतप्राप्त केन्द्र, पारिवारिक हेरचाह घर, वा कहिलेकाहीँ स्वीकृत आफन्त।',
+          'योग्यता परिवारको आकार, आम्दानी, बच्चाको उमेर र हेरचाह किन चाहिन्छ भन्नेमा भर पर्छ। केही परिवारले आम्दानी अनुसार मासिक शुल्क तिर्छन्। आम्दानी सीमा हरेक वर्ष बदलिन्छ, त्यसैले थाहा पाउने सबैभन्दा छिटो तरिका आवेदन दिनु हो।',
+          'Ohio Benefits पोर्टलमा अनलाइन आवेदन दिनुहोस् वा 844-640-6446 मा फोन गर्नुहोस्। प्रत्यक्ष सहयोगका लागि एक्रनको 1180 S. Main St. मा रहेको Summit County JFS जानुहोस्।',
+          'आम्दानी अलिकति बढी छ? नियमित सीमाभन्दा थोरै माथि भएका परिवारका लागि ओहायोको Child Care Choice Voucher कार्यक्रमबारे JFS लाई सोध्नुहोस्।',
+        ],
+        links: [{ label: 'Ohio Benefits मा आवेदन', href: PORTAL }, { label: 'Summit County JFS: बाल हेरचाह', href: PFCC }],
+      },
+      {
+        id: 'find',
+        h: 'इजाजतप्राप्त डेकेयर खोज्नुहोस्',
+        p: ['Ohio Child Care Search मा राज्यका सबै इजाजतप्राप्त कार्यक्रम, निरीक्षण प्रतिवेदन र Step Up To Quality तारा रेटिङ छन्। ZIP कोडले खोज्नुहोस्, अनि केहीलाई फोन गर्नुहोस्। शिशु हेरचाहको प्रतीक्षा सूची लामो हुन सक्छ, त्यसैले चाँडै सुरु गर्नुहोस्।'],
+        links: [{ label: 'Ohio Child Care Search', href: SEARCH }],
+      },
+      {
+        id: 'head-start',
+        h: 'Head Start र Early Head Start (निःशुल्क)',
+        p: [
+          'Head Start 3 र 4 वर्षका बच्चाका लागि निःशुल्क प्रिस्कुल हो। Early Head Start ले शिशु, साना बच्चा र गर्भवती अभिभावकलाई सेवा दिन्छ। दुवैमा खाना र पारिवारिक सहयोग समावेश छ।',
+          'यो मुख्यतः कम आम्दानी भएका परिवारका लागि हो। फस्टर हेरचाहमा रहेका बच्चा, स्थिर बासस्थान नभएका परिवार, र सार्वजनिक सहायता पाउने परिवार प्रायः आम्दानी जेसुकै भए पनि योग्य हुन्छन्। अपाङ्गता भएका बच्चालाई स्वागत छ।',
+          'समिट काउन्टीमा Head Start, Community Action Akron Summit (330-376-7730) ले चलाउँछ। तिनका केन्द्रमा Arlington, Cedar, Five Points, Oak Creek, Summit Lake र Waterloo पर्छन्।',
+        ],
+        links: [{ label: 'Community Action: Head Start', href: HEADSTART }, { label: 'Head Start कसरी चल्छ', href: HS_FEDERAL }],
+      },
+      {
+        id: 'aps-preschool',
+        h: 'एक्रन पब्लिक स्कुलमा प्रिस्कुल',
+        p: [
+          'APS ले 3 र 4 वर्षका बच्चाका लागि पूरा दिनका कक्षासहित प्रारम्भिक शिक्षा कार्यक्रम चलाउँछ। धेरै परिवार निःशुल्कका लागि योग्य हुन्छन्। ठाउँ भरिन्छ, त्यसैले चाँडै सोध्नुहोस्।',
+          'खाली ठाउँबारे सोध्न वा भर्ना गर्न APS Engagement Center लाई 330-761-2810 मा फोन गर्नुहोस् वा enrollment@apslearns.org मा इमेल गर्नुहोस्।',
+        ],
+        links: [{ label: 'APS भर्ना', href: ENROLL }, { label: 'हाम्रो APS भर्ना गाइड', href: '/enrollment/' }],
+      },
+    ],
+  },
+  es: {
+    title: 'Ayuda con el cuidado infantil en Akron: pagar la guardería, Head Start y preescolar gratis',
+    description: 'Cómo las familias de Akron pueden recibir ayuda para pagar el cuidado infantil, encontrar una guardería con licencia e inscribirse en Head Start o el preescolar gratis de APS.',
+    h1: 'Ayuda con el cuidado infantil en Akron',
+    sections: [
+      {
+        h: 'Tres lugares para empezar',
+        items: [
+          'Ayuda para pagar la guardería: Publicly Funded Child Care, a través de Summit County Job and Family Services.',
+          'Preescolar y cuidado de bebés gratis: Head Start y Early Head Start, de Community Action Akron Summit.',
+          'Preescolar en APS: Akron Public Schools tiene preescolar para niños de 3 y 4 años, y muchas familias califican para que sea gratis.',
+        ],
+      },
+      {
+        id: 'pay',
+        h: 'Ayuda para pagar el cuidado infantil',
+        p: [
+          'El programa Publicly Funded Child Care de Ohio ayuda a pagar el cuidado mientras trabajas, estudias o haces capacitación laboral. Tú eliges el proveedor: un centro con licencia, un hogar de cuidado familiar o, en algunos casos, un familiar aprobado.',
+          'Si calificas depende del tamaño de tu hogar, tus ingresos, la edad de tu hijo y por qué necesitas el cuidado. Algunas familias pagan un copago mensual según sus ingresos. Los límites de ingreso cambian cada año, así que la forma más rápida de saberlo es aplicar.',
+          'Aplica en línea en el portal Ohio Benefits o llama al 844-640-6446. Para ayuda en persona, ve a Summit County JFS en 1180 S. Main St. en Akron.',
+          '¿Ganas un poco más del límite? Pregúntale a JFS por el programa Child Care Choice Voucher de Ohio, que es para familias apenas por encima del límite normal.',
+        ],
+        links: [{ label: 'Aplicar en Ohio Benefits', href: PORTAL }, { label: 'Summit County JFS: cuidado infantil', href: PFCC }],
+      },
+      {
+        id: 'find',
+        h: 'Encuentra una guardería con licencia',
+        p: ['Ohio Child Care Search muestra todos los programas con licencia del estado, con reportes de inspección y su calificación de estrellas Step Up To Quality. Busca por código postal y llama a varios. Las listas de espera para bebés pueden ser largas, así que empieza temprano.'],
+        links: [{ label: 'Ohio Child Care Search', href: SEARCH }],
+      },
+      {
+        id: 'head-start',
+        h: 'Head Start y Early Head Start (gratis)',
+        p: [
+          'Head Start es preescolar gratis para niños de 3 y 4 años. Early Head Start atiende a bebés, niños pequeños y padres embarazados. Los dos incluyen comidas y apoyo familiar.',
+          'Es principalmente para familias de bajos ingresos. Los niños en cuidado de acogida, las familias sin vivienda estable y las familias que reciben asistencia pública normalmente califican sin importar sus ingresos. Los niños con discapacidades son bienvenidos.',
+          'En el condado de Summit, Head Start lo maneja Community Action Akron Summit (330-376-7730). Sus centros incluyen Arlington, Cedar, Five Points, Oak Creek, Summit Lake y Waterloo.',
+        ],
+        links: [{ label: 'Community Action: Head Start', href: HEADSTART }, { label: 'Cómo funciona Head Start', href: HS_FEDERAL }],
+      },
+      {
+        id: 'aps-preschool',
+        h: 'Preescolar en Akron Public Schools',
+        p: [
+          'APS tiene programas de aprendizaje temprano para niños de 3 y 4 años, incluyendo clases de día completo. Muchas familias califican para que sea gratis. Los lugares se llenan, así que pregunta temprano.',
+          'Para preguntar por lugares o inscribir, llama al Engagement Center de APS al 330-761-2810 o escribe a enrollment@apslearns.org.',
+        ],
+        links: [{ label: 'Inscripción de APS', href: ENROLL }, { label: 'Nuestra guía de inscripción', href: '/enrollment/' }],
+      },
+    ],
+  },
+};
+const t = T[lang];
+---
+<GuideLayout
+  lang={lang}
+  path="/childcare/"
+  title={t.title}
+  description={t.description}
+  h1={t.h1}
+  updated="2026-12-13"
+  about={{ '@type': 'Place', name: 'Akron, Ohio' }}
+  sources={[
+    { label: 'Summit County JFS: Help Paying for Child Care', href: PFCC },
+    { label: 'Summit County JFS: Child Care FAQs', href: PFCC_FAQ },
+    { label: 'Ohio Child Care Search', href: SEARCH },
+    { label: 'Community Action Akron Summit: Head Start', href: HEADSTART },
+    { label: 'Office of Head Start: Apply for Services', href: HS_FEDERAL },
+  ]}
+>
+  <Sections lang={lang} sections={t.sections} />
+</GuideLayout>

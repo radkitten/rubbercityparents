@@ -169,3 +169,8 @@ h1, h2, h3 { margin: 0; }
 .card-side { background: var(--white); border: var(--border); padding: 22px; }
 .card-side h2 { font-family: var(--display); font-size: 22px; margin-bottom: 8px; }
 .card-side p { margin: 0; font-size: 19px; }
+
+/* guide helpers */
+.places { list-style: none; padding: 0; }
+.places li { border-left: 6px solid var(--sapphire); padding: 6px 0 6px 14px; margin: 0 0 14px; }
+.btnrow { display: flex; flex-wrap: wrap; gap: 12px; }

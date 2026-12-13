@@ -1,0 +1,167 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+import Sections, { type Section } from './Sections.astro';
+import type { Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const WIC = 'https://www.scph.org/wic';
+const WIC_CONTACT = 'https://scph.org/WIC/contact';
+const SNAP = 'https://www.summitcountyjfsohio.gov/pages/SNAP-Supplemental-Nutrition-Assistance-Pro.html';
+const PORTAL = 'https://ssp.benefits.ohio.gov/';
+const FOODBANK = 'https://www.akroncantonfoodbank.org/find-help';
+
+// Akron WIC clinics (Summit County Public Health WIC contact page, checked 2026-12-13).
+const CLINICS = {
+  en: [
+    { name: 'West Akron', detail: '1867 W. Market St. · 330-375-2142 · Mon, Wed, Thu, Fri 8am–4pm; Tue 10am–6:30pm' },
+    { name: 'Arlington Plaza', detail: '1400 S. Arlington St. · 330-375-2177 · Mon, Tue, Wed, Fri 8am–4pm; Thu 10am–6:30pm' },
+    { name: "Downtown (Akron Children's Hospital Family Resource Center, 3rd floor)", detail: '214 W. Bowery St. · 330-812-3770 · Thursdays only, 8am–4pm (closed 11:30–12:30)' },
+  ],
+  ne: [
+    { name: 'वेस्ट एक्रन', detail: '1867 W. Market St. · 330-375-2142 · सोम, बुध, बिहि, शुक्र बिहान 8–बेलुका 4; मंगल बिहान 10–बेलुका 6:30' },
+    { name: 'आर्लिङ्टन प्लाजा', detail: '1400 S. Arlington St. · 330-375-2177 · सोम, मंगल, बुध, शुक्र बिहान 8–बेलुका 4; बिहि बिहान 10–बेलुका 6:30' },
+    { name: 'डाउनटाउन (Akron Children\'s Hospital Family Resource Center, तेस्रो तल्ला)', detail: '214 W. Bowery St. · 330-812-3770 · बिहिबार मात्र, बिहान 8–बेलुका 4 (11:30–12:30 बन्द)' },
+  ],
+  es: [
+    { name: 'West Akron', detail: '1867 W. Market St. · 330-375-2142 · lun, mié, jue, vie 8am–4pm; mar 10am–6:30pm' },
+    { name: 'Arlington Plaza', detail: '1400 S. Arlington St. · 330-375-2177 · lun, mar, mié, vie 8am–4pm; jue 10am–6:30pm' },
+    { name: "Downtown (Akron Children's Hospital Family Resource Center, 3er piso)", detail: '214 W. Bowery St. · 330-812-3770 · solo jueves, 8am–4pm (cerrado 11:30–12:30)' },
+  ],
+}[lang];
+
+const T: Record<Lang, { title: string; description: string; h1: string; sections: Section[] }> = {
+  en: {
+    title: 'Food help for Akron families: WIC, SNAP and food pantries',
+    description: 'How Akron families can get WIC, SNAP (food stamps) and free groceries from food pantries. Who qualifies, where to go, and the phone numbers to call.',
+    h1: 'Food help for Akron families',
+    sections: [
+      {
+        h: 'Need food today?',
+        callout: 'Call 211 any time, or use the Akron-Canton Regional Foodbank map to find a pantry or hot meal near you.',
+        links: [{ label: 'Find a food pantry', href: FOODBANK }],
+      },
+      {
+        id: 'wic',
+        h: 'WIC: for pregnancy, babies and kids under 5',
+        p: [
+          "WIC gives you healthy food benefits on a card, plus nutrition and breastfeeding help. It's for people who are pregnant, just had a baby or are breastfeeding, and for babies and kids up to age 5. Dads, grandparents, foster parents and other caregivers can sign up kids under 5 too.",
+          "If you already get SNAP, Medicaid or Ohio Works First, you usually meet WIC's income rule automatically. WIC does not ask about immigration status.",
+          'In Summit County, WIC is run by Summit County Public Health. To get an appointment, call 330-375-2142 or request one online. Akron clinics:',
+        ],
+        places: CLINICS,
+        links: [{ label: 'Request a WIC appointment', href: WIC }, { label: 'All WIC clinics', href: WIC_CONTACT }],
+      },
+      {
+        id: 'snap',
+        h: 'SNAP (food stamps)',
+        p: [
+          'SNAP puts money for groceries on an Ohio Direction Card each month. In Summit County it goes through Summit County Job and Family Services.',
+          'Apply online at the Ohio Benefits portal, or by phone at 844-640-6446 (weekdays, 8am to 4pm). If you need help, go to Summit County JFS at 1180 S. Main St.',
+          "SNAP rules for non-citizens are different from WIC's. If you aren't sure, ask JFS or a legal aid office before you decide not to apply.",
+        ],
+        links: [{ label: 'Apply on Ohio Benefits', href: PORTAL }, { label: 'Summit County JFS: SNAP', href: SNAP }],
+      },
+      {
+        h: 'Bonus: your EBT or WIC card gets you into places cheap',
+        p: ['Through Museums for All, your card gets you into the Akron Zoo, the Akron Children\'s Museum and the Akron Art Museum for a few dollars each. Details are in our free things to do guide.'],
+        links: [{ label: 'Free and cheap things to do', href: '/free-things-to-do/' }],
+      },
+    ],
+  },
+  ne: {
+    title: 'एक्रनका परिवारका लागि खाद्य सहयोग: WIC, SNAP र खाद्य भण्डार',
+    description: 'एक्रनका परिवारले WIC, SNAP (फुड स्ट्याम्प) र खाद्य भण्डारबाट निःशुल्क किराना कसरी पाउने। को योग्य छ, कहाँ जाने र कुन नम्बरमा फोन गर्ने।',
+    h1: 'एक्रनका परिवारका लागि खाद्य सहयोग',
+    sections: [
+      {
+        h: 'आजै खाना चाहिन्छ?',
+        callout: 'जुनसुकै बेला 211 मा फोन गर्नुहोस्, वा Akron-Canton Regional Foodbank को नक्सामा नजिकको खाद्य भण्डार वा तातो खाना खोज्नुहोस्।',
+        links: [{ label: 'खाद्य भण्डार खोज्नुहोस्', href: FOODBANK }],
+      },
+      {
+        id: 'wic',
+        h: 'WIC: गर्भावस्था, शिशु र 5 वर्षमुनिका बच्चाका लागि',
+        p: [
+          'WIC ले कार्डमा स्वस्थ खानाको सुविधा, र पोषण तथा स्तनपान सहयोग दिन्छ। यो गर्भवती, भर्खर बच्चा जन्माएका वा स्तनपान गराइरहेका व्यक्ति, र 5 वर्षसम्मका शिशु र बच्चाका लागि हो। बुबा, हजुरबुबा-हजुरआमा, फस्टर अभिभावक र अन्य हेरचाहकर्ताले पनि 5 वर्षमुनिका बच्चालाई दर्ता गर्न सक्छन्।',
+          'तपाईंले पहिले नै SNAP, Medicaid वा Ohio Works First पाउनुहुन्छ भने प्रायः WIC को आम्दानी नियम स्वतः पूरा हुन्छ। WIC ले अध्यागमन स्थितिबारे सोध्दैन।',
+          'समिट काउन्टीमा WIC, Summit County Public Health ले चलाउँछ। अपोइन्टमेन्टका लागि 330-375-2142 मा फोन गर्नुहोस् वा अनलाइन अनुरोध गर्नुहोस्। एक्रनका क्लिनिकहरू:',
+        ],
+        places: CLINICS,
+        links: [{ label: 'WIC अपोइन्टमेन्ट अनुरोध गर्नुहोस्', href: WIC }, { label: 'सबै WIC क्लिनिक', href: WIC_CONTACT }],
+      },
+      {
+        id: 'snap',
+        h: 'SNAP (फुड स्ट्याम्प)',
+        p: [
+          'SNAP ले हरेक महिना Ohio Direction Card मा किराना किन्ने पैसा राख्छ। समिट काउन्टीमा यो Summit County Job and Family Services मार्फत हुन्छ।',
+          'Ohio Benefits पोर्टलमा अनलाइन, वा 844-640-6446 मा फोन गरेर आवेदन दिनुहोस् (सोम–शुक्र, बिहान 8–बेलुका 4)। सहयोग चाहिए 1180 S. Main St. मा रहेको Summit County JFS जानुहोस्।',
+          'गैर-नागरिकका लागि SNAP का नियम WIC भन्दा फरक छन्। पक्का हुनुहुन्न भने आवेदन नदिने निर्णय गर्नुअघि JFS वा कानुनी सहायता कार्यालयलाई सोध्नुहोस्।',
+        ],
+        links: [{ label: 'Ohio Benefits मा आवेदन', href: PORTAL }, { label: 'Summit County JFS: SNAP', href: SNAP }],
+      },
+      {
+        h: 'थप: तपाईंको EBT वा WIC कार्डले सस्तोमा घुम्न पाइन्छ',
+        p: ['Museums for All मार्फत तपाईंको कार्डले Akron Zoo, Akron Children\'s Museum र Akron Art Museum मा केही डलरमै प्रवेश पाइन्छ। विवरण हाम्रो निःशुल्क गतिविधि गाइडमा छ।'],
+        links: [{ label: 'निःशुल्क र सस्ता गतिविधि', href: '/free-things-to-do/' }],
+      },
+    ],
+  },
+  es: {
+    title: 'Ayuda con comida para familias de Akron: WIC, SNAP y despensas',
+    description: 'Cómo las familias de Akron pueden recibir WIC, SNAP (cupones de alimentos) y comida gratis en despensas. Quién califica, a dónde ir y a qué números llamar.',
+    h1: 'Ayuda con comida para familias de Akron',
+    sections: [
+      {
+        h: '¿Necesitas comida hoy?',
+        callout: 'Llama al 211 a cualquier hora, o usa el mapa del Akron-Canton Regional Foodbank para encontrar una despensa o comida caliente cerca de ti.',
+        links: [{ label: 'Encontrar una despensa', href: FOODBANK }],
+      },
+      {
+        id: 'wic',
+        h: 'WIC: embarazo, bebés y niños menores de 5',
+        p: [
+          'WIC te da beneficios para comida saludable en una tarjeta, además de ayuda con nutrición y lactancia. Es para personas embarazadas, que acaban de dar a luz o que están amamantando, y para bebés y niños hasta los 5 años. Papás, abuelos, familias de acogida y otros cuidadores también pueden inscribir a niños menores de 5.',
+          'Si ya recibes SNAP, Medicaid u Ohio Works First, normalmente cumples automáticamente con el requisito de ingresos de WIC. WIC no pregunta por tu estatus migratorio.',
+          'En el condado de Summit, WIC lo maneja Summit County Public Health. Para una cita, llama al 330-375-2142 o pídela en línea. Clínicas en Akron:',
+        ],
+        places: CLINICS,
+        links: [{ label: 'Pedir una cita de WIC', href: WIC }, { label: 'Todas las clínicas de WIC', href: WIC_CONTACT }],
+      },
+      {
+        id: 'snap',
+        h: 'SNAP (cupones de alimentos)',
+        p: [
+          'SNAP pone dinero para comida en una tarjeta Ohio Direction cada mes. En el condado de Summit se tramita con Summit County Job and Family Services.',
+          'Aplica en línea en el portal Ohio Benefits, o por teléfono al 844-640-6446 (lunes a viernes, 8am a 4pm). Si necesitas ayuda, ve a Summit County JFS en 1180 S. Main St.',
+          'Las reglas de SNAP para personas que no son ciudadanas son distintas a las de WIC. Si no estás seguro, pregunta a JFS o a una oficina de ayuda legal antes de decidir no aplicar.',
+        ],
+        links: [{ label: 'Aplicar en Ohio Benefits', href: PORTAL }, { label: 'Summit County JFS: SNAP', href: SNAP }],
+      },
+      {
+        h: 'Extra: tu tarjeta EBT o WIC te da entradas baratas',
+        p: ['Con Museums for All, tu tarjeta te da entrada al Akron Zoo, el Akron Children\'s Museum y el Akron Art Museum por pocos dólares. Los detalles están en nuestra guía de cosas gratis para hacer.'],
+        links: [{ label: 'Cosas gratis y baratas', href: '/free-things-to-do/' }],
+      },
+    ],
+  },
+};
+const t = T[lang];
+---
+<GuideLayout
+  lang={lang}
+  path="/food-help/"
+  title={t.title}
+  description={t.description}
+  h1={t.h1}
+  updated="2026-12-13"
+  about={{ '@type': 'Place', name: 'Akron, Ohio' }}
+  sources={[
+    { label: 'Summit County Public Health: WIC', href: WIC },
+    { label: 'Summit County Public Health: WIC clinic locations', href: WIC_CONTACT },
+    { label: 'Summit County Job and Family Services: SNAP', href: SNAP },
+    { label: 'Akron-Canton Regional Foodbank: Find help', href: FOODBANK },
+  ]}
+>
+  <Sections lang={lang} sections={t.sections} />
+</GuideLayout>

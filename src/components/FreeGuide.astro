@@ -1,0 +1,163 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+import Sections, { type Section } from './Sections.astro';
+import type { Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const LIB_KIDS = 'https://www.akronlibrary.org/kids-parents';
+const LIB_STORY = 'https://www.akronlibrary.org/for-you/early-literacy/programs';
+const METRO = 'https://www.summitmetroparks.org/';
+const METRO_NC = 'https://summitmetroparks.org/nature-centers';
+const CVNP = 'https://www.nps.gov/cuva/';
+const ART = 'https://akronartmuseum.org/visit/';
+const ZOO = 'https://www.akronzoo.org/museums-for-all';
+const KIDS = 'https://akronkids.org/visit';
+
+const T: Record<Lang, { title: string; description: string; h1: string; sections: Section[] }> = {
+  en: {
+    title: 'Free things to do with kids in Akron (and cheap ones with an EBT or WIC card)',
+    description: 'Free things to do with kids in Akron: library storytimes, Metro Parks nature centers, free Thursdays at the Akron Art Museum, and $2 to $5 zoo and museum entry with EBT or WIC.',
+    h1: 'Free things to do with kids in Akron',
+    sections: [
+      {
+        h: 'Always free',
+        places: [
+          { name: 'Library storytimes', detail: 'Akron-Summit County Public Library runs free storytimes at its branches: baby time, toddler and preschool storytime, family storytime, music and movement, play labs. Check the events calendar for your branch.' },
+          { name: 'Your library card', detail: "Free to get. Besides books, you get free online homework help through Tutor.com, movies and music to stream, and the Library of Things." },
+          { name: 'Summit Metro Parks', detail: "The parks and trails are free, and so are the park district's three nature centers. Lots of naturalist programs for kids are free too, like fishing programs and storybook trails." },
+          { name: 'Cuyahoga Valley National Park', detail: "Right next door, with no entrance fee. Brandywine Falls and the Towpath Trail are easy wins with little kids." },
+        ],
+        links: [{ label: 'Library storytimes', href: LIB_STORY }, { label: 'Metro Parks events', href: METRO }],
+      },
+      {
+        h: 'Free on certain days',
+        places: [
+          { name: 'Akron Art Museum', detail: 'Kids 17 and under are always free. Gallery admission is free for everyone on Thursdays. Active-duty military families are free all year.' },
+          { name: 'Akron Zoo', detail: 'The zoo has held free days, including Martin Luther King Jr. Day and Inclusion Days (wear orange). Watch the zoo and our Sunday email for dates.' },
+        ],
+        links: [{ label: 'Akron Art Museum hours', href: ART }],
+      },
+      {
+        id: 'ebt',
+        h: 'Cheap with an EBT or WIC card (Museums for All)',
+        p: ['Show your Ohio Direction (EBT) or WIC card with a matching photo ID at the door.'],
+        places: [
+          { name: 'Akron Zoo', detail: '$5 a person, up to 4 people per card, during regular hours. Not for special events or evenings. Parking is free.' },
+          { name: "Akron Children's Museum", detail: '$2 a person, up to 4 people per card. Regular admission is $8.' },
+          { name: 'Akron Art Museum', detail: '$3 per adult with an Ohio EBT card, up to 4 adults per card. Kids are already free.' },
+        ],
+        links: [{ label: 'Akron Zoo: Museums for All', href: ZOO }, { label: "Children's Museum prices", href: KIDS }],
+      },
+      {
+        h: 'Know a free thing we missed?',
+        p: ['Tell us. This list gets better when parents add to it.'],
+        links: [{ label: 'Send it to us', href: '/contact/' }],
+      },
+    ],
+  },
+  ne: {
+    title: 'एक्रनमा बच्चासँग गर्न सकिने निःशुल्क कुराहरू (र EBT वा WIC कार्डले सस्ता कुराहरू)',
+    description: 'एक्रनमा बच्चासँग निःशुल्क गतिविधि: पुस्तकालयमा कथा वाचन, मेट्रो पार्कका प्रकृति केन्द्र, बिहिबार Akron Art Museum निःशुल्क, र EBT वा WIC ले $2 देखि $5 मा चिडियाखाना र संग्रहालय।',
+    h1: 'एक्रनमा बच्चासँग गर्न सकिने निःशुल्क कुराहरू',
+    sections: [
+      {
+        h: 'सधैं निःशुल्क',
+        places: [
+          { name: 'पुस्तकालयमा कथा वाचन', detail: 'Akron-Summit County Public Library ले आफ्ना शाखाहरूमा निःशुल्क कथा वाचन चलाउँछ: शिशु, साना बच्चा र प्रिस्कुलका लागि, पारिवारिक कथा वाचन, संगीत र नाच, खेल प्रयोगशाला। आफ्नो शाखाको कार्यक्रम क्यालेन्डर हेर्नुहोस्।' },
+          { name: 'तपाईंको पुस्तकालय कार्ड', detail: 'बनाउन निःशुल्क। किताबबाहेक Tutor.com मार्फत निःशुल्क अनलाइन गृहकार्य सहयोग, फिल्म र संगीत, र Library of Things पनि पाइन्छ।' },
+          { name: 'Summit Metro Parks', detail: 'पार्क र पैदल मार्ग निःशुल्क छन्, र पार्कका तीनवटा प्रकृति केन्द्र पनि। बच्चाका लागि धेरै कार्यक्रम पनि निःशुल्क छन्, जस्तै माछा मार्ने कार्यक्रम र कथा-किताब मार्ग।' },
+          { name: 'Cuyahoga Valley National Park', detail: 'नजिकै छ, र प्रवेश शुल्क छैन। साना बच्चासँग Brandywine Falls र Towpath Trail सजिलो छ।' },
+        ],
+        links: [{ label: 'पुस्तकालय कथा वाचन', href: LIB_STORY }, { label: 'मेट्रो पार्क कार्यक्रम', href: METRO }],
+      },
+      {
+        h: 'केही दिन निःशुल्क',
+        places: [
+          { name: 'Akron Art Museum', detail: '17 वर्ष र कम उमेरका बच्चा सधैं निःशुल्क। बिहिबार सबैका लागि ग्यालरी प्रवेश निःशुल्क। सक्रिय सैनिकका परिवार वर्षभरि निःशुल्क।' },
+          { name: 'Akron Zoo', detail: 'चिडियाखानाले Martin Luther King Jr. Day र Inclusion Days (सुन्तला रङ लगाउनुहोस्) जस्ता निःशुल्क दिन राखेको छ। मितिका लागि चिडियाखाना र हाम्रो आइतबारको इमेल हेर्नुहोस्।' },
+        ],
+        links: [{ label: 'Akron Art Museum समय', href: ART }],
+      },
+      {
+        id: 'ebt',
+        h: 'EBT वा WIC कार्डले सस्तो (Museums for All)',
+        p: ['ढोकामा आफ्नो Ohio Direction (EBT) वा WIC कार्ड र मिल्ने फोटो परिचयपत्र देखाउनुहोस्।'],
+        places: [
+          { name: 'Akron Zoo', detail: 'प्रतिव्यक्ति $5, एउटा कार्डमा 4 जनासम्म, नियमित समयमा। विशेष कार्यक्रम वा साँझमा लागू हुँदैन। पार्किङ निःशुल्क।' },
+          { name: "Akron Children's Museum", detail: 'प्रतिव्यक्ति $2, एउटा कार्डमा 4 जनासम्म। सामान्य प्रवेश $8।' },
+          { name: 'Akron Art Museum', detail: 'Ohio EBT कार्डसँग प्रतिवयस्क $3, एउटा कार्डमा 4 वयस्कसम्म। बच्चा पहिल्यै निःशुल्क।' },
+        ],
+        links: [{ label: 'Akron Zoo: Museums for All', href: ZOO }, { label: "Children's Museum मूल्य", href: KIDS }],
+      },
+      {
+        h: 'हामीले छुटाएको निःशुल्क कुरा थाहा छ?',
+        p: ['हामीलाई भन्नुहोस्। अभिभावकहरूले थप्दा यो सूची अझ राम्रो हुन्छ।'],
+        links: [{ label: 'हामीलाई पठाउनुहोस्', href: '/contact/' }],
+      },
+    ],
+  },
+  es: {
+    title: 'Cosas gratis para hacer con niños en Akron (y baratas con tarjeta EBT o WIC)',
+    description: 'Cosas gratis para hacer con niños en Akron: cuentos en la biblioteca, centros de naturaleza de Metro Parks, jueves gratis en el Akron Art Museum, y zoológico y museos por $2 a $5 con EBT o WIC.',
+    h1: 'Cosas gratis para hacer con niños en Akron',
+    sections: [
+      {
+        h: 'Siempre gratis',
+        places: [
+          { name: 'Hora del cuento en la biblioteca', detail: 'La Akron-Summit County Public Library tiene cuentos gratis en sus sucursales: para bebés, niños pequeños y preescolares, cuentos en familia, música y movimiento, y laboratorios de juego. Revisa el calendario de tu sucursal.' },
+          { name: 'Tu tarjeta de la biblioteca', detail: 'Sacarla es gratis. Además de libros, tienes ayuda gratis con la tarea en línea por Tutor.com, películas y música, y la Library of Things.' },
+          { name: 'Summit Metro Parks', detail: 'Los parques y senderos son gratis, y también los tres centros de naturaleza. Muchos programas para niños también son gratis, como los de pesca y los senderos de cuentos.' },
+          { name: 'Cuyahoga Valley National Park', detail: 'Está al lado y no cobra entrada. Brandywine Falls y el Towpath Trail son fáciles con niños pequeños.' },
+        ],
+        links: [{ label: 'Cuentos en la biblioteca', href: LIB_STORY }, { label: 'Eventos de Metro Parks', href: METRO }],
+      },
+      {
+        h: 'Gratis ciertos días',
+        places: [
+          { name: 'Akron Art Museum', detail: 'Los niños de 17 años o menos siempre entran gratis. Los jueves la entrada a las galerías es gratis para todos. Las familias militares en servicio activo entran gratis todo el año.' },
+          { name: 'Akron Zoo', detail: 'El zoológico ha tenido días gratis, como el Día de Martin Luther King Jr. y los Inclusion Days (vístete de naranja). Busca las fechas en el zoológico y en nuestro correo del domingo.' },
+        ],
+        links: [{ label: 'Horario del Akron Art Museum', href: ART }],
+      },
+      {
+        id: 'ebt',
+        h: 'Barato con tarjeta EBT o WIC (Museums for All)',
+        p: ['Muestra tu tarjeta Ohio Direction (EBT) o WIC con una identificación con foto que coincida.'],
+        places: [
+          { name: 'Akron Zoo', detail: '$5 por persona, hasta 4 personas por tarjeta, en horario regular. No aplica en eventos especiales ni de noche. El estacionamiento es gratis.' },
+          { name: "Akron Children's Museum", detail: '$2 por persona, hasta 4 personas por tarjeta. La entrada normal cuesta $8.' },
+          { name: 'Akron Art Museum', detail: '$3 por adulto con tarjeta Ohio EBT, hasta 4 adultos por tarjeta. Los niños ya entran gratis.' },
+        ],
+        links: [{ label: 'Akron Zoo: Museums for All', href: ZOO }, { label: 'Precios del Children\'s Museum', href: KIDS }],
+      },
+      {
+        h: '¿Conoces algo gratis que nos faltó?',
+        p: ['Cuéntanos. Esta lista mejora cuando las familias la completan.'],
+        links: [{ label: 'Envíanoslo', href: '/contact/' }],
+      },
+    ],
+  },
+};
+const t = T[lang];
+---
+<GuideLayout
+  lang={lang}
+  path="/free-things-to-do/"
+  title={t.title}
+  description={t.description}
+  h1={t.h1}
+  updated="2026-12-13"
+  about={{ '@type': 'Place', name: 'Akron, Ohio' }}
+  sources={[
+    { label: 'Akron-Summit County Public Library: Kids & Parents', href: LIB_KIDS },
+    { label: 'Akron-Summit County Public Library: Early literacy programs', href: LIB_STORY },
+    { label: 'Summit Metro Parks: Nature Centers', href: METRO_NC },
+    { label: 'National Park Service: Cuyahoga Valley', href: CVNP },
+    { label: 'Akron Art Museum: Visit', href: ART },
+    { label: 'Akron Zoo: Museums for All', href: ZOO },
+    { label: "Akron Children's Museum: Hours & Admission", href: KIDS },
+  ]}
+>
+  <Sections lang={lang} sections={t.sections} />
+</GuideLayout>
