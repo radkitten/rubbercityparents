@@ -73,21 +73,29 @@ const days = [...new Set(events.map((e) => e.date))].map((date) => ({ date, item
 const ongoing = currentOngoing();
 const dayLabel = (d: string) => formatDate(d, lang, { weekday: 'long', month: 'long', day: 'numeric' });
 
+const city = (e: Event) => (e.place.area === 'Twinsburg' ? 'Twinsburg' : 'Akron');
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
-  itemListElement: events.slice(0, 30).map((e, i) => ({
+  itemListElement: events.slice(0, 40).map((e, i) => ({
     '@type': 'ListItem',
     position: i + 1,
     item: {
       '@type': 'Event',
       name: e.title,
-      startDate: e.start ? `${e.date}T${e.start}` : e.date,
-      ...(e.end ? { endDate: `${e.date}T${e.end}` } : {}),
+      description: e.what.en,
+      startDate: e.start ? `${e.date}T${e.start}:00-05:00` : e.date,
+      ...(e.end ? { endDate: `${e.date}T${e.end}:00-05:00` } : {}),
       eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
       eventStatus: 'https://schema.org/EventScheduled',
-      location: { '@type': 'Place', name: e.place.name, address: e.place.address ? `${e.place.address}, ${e.place.area.includes('Twinsburg') ? 'Twinsburg' : 'Akron'}, OH` : e.place.area },
+      location: {
+        '@type': 'Place',
+        name: e.place.name,
+        address: { '@type': 'PostalAddress', ...(e.place.address ? { streetAddress: e.place.address.replace(/, Twinsburg$/, '') } : {}), addressLocality: city(e), addressRegion: 'OH', addressCountry: 'US' },
+      },
       isAccessibleForFree: e.cost === 'free',
+      offers: { '@type': 'Offer', price: e.cost === 'free' ? 0 : Number((e.price?.en ?? '').replace(/[^0-9.]/g, '')) || 0, priceCurrency: 'USD', url: e.url, availability: 'https://schema.org/InStock' },
+      organizer: { '@type': 'Organization', name: e.source.replace(' holiday events list', '').replace('Signal Akron', e.place.name), url: e.url },
       url: e.url,
     },
   })),

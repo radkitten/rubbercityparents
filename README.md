@@ -23,3 +23,10 @@ Nepali and Spanish are AI drafts pending community review.
 ## Icons
 
 Icons come from [Lucide](https://lucide.dev) (ISC license) via `lucide-static`. Page icons and colors are set in `src/data/icons.ts`. The favicon is `public/favicon.svg` (a tire with a heart); the PNG and ICO versions are rendered from it.
+
+## SEO
+
+- **Titles and meta descriptions** for every page live in `src/data/seo.ts` (keep titles under ~60 characters, descriptions ~120–160). A page not listed there falls back to the title and description it sets itself.
+- **Breadcrumbs** are built automatically in `BaseLayout.astro` from the page path, both on the page and as `BreadcrumbList` structured data.
+- **Structured data**: every page gets Organization, WebSite, WebPage (or AboutPage, ContactPage, CollectionPage) and BreadcrumbList. Guides add Article; the events page adds Event items; the Guides and Families pages add ItemList.
+- **Social share cards** are in `public/og/`, one per page and language. After adding or renaming a page, run `npm run build && python3 scripts/make_og.py && npm run build` to regenerate them (needs Python Playwright). Pages without a card use `public/og/default.png`.

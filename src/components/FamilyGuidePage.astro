@@ -17,6 +17,7 @@ const g = findFamilyGuide(slug);
   updated="2026-12-13"
   about={{ '@type': 'Place', name: 'Akron, Ohio' }}
   sources={g.sources}
+  crumb={g.chip[lang]}
 >
   <Sections lang={lang} sections={g.sections[lang]} />
 </GuideLayout>

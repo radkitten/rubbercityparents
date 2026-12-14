@@ -11,23 +11,7 @@ const h1 = HOME.h1[lang];
 const s = HOME.signup[lang];
 const cta = HOME.cta[lang];
 
-const schema = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: SITE.name,
-    url: SITE.url,
-    areaServed: { '@type': 'City', name: 'Akron, Ohio' },
-    sameAs: [SITE.schoolsSite],
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: SITE.name,
-    url: SITE.url,
-    inLanguage: ['en', 'ne', 'es'],
-  },
-];
+const schema: Record<string, unknown>[] = [];
 import { FAMILY_GUIDES } from '../data/families';
 import Icon from './Icon.astro';
 import IconBadge from './IconBadge.astro';

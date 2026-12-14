@@ -24,8 +24,9 @@ const groups = [
   { h: T.home, icon: 'home' as const, gem: 'sapphire' as const, items: [...HOMEHELP.map((href) => ({ href, title: label(href), blurb: '' })), { href: '/events/', title: T.events, blurb: T.eventsBlurb }] },
   { h: T.fam, icon: 'hand' as const, gem: 'ruby' as const, items: FAMILY_GUIDES.map((g) => ({ href: `/families/${g.slug}/`, title: g.chip[lang], blurb: g.blurb[lang] })) },
 ];
+const itemList = { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: groups.flatMap((g) => g.items).map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.title, url: new URL(localize(lang, it.href), 'https://rubbercityparents.org').href })) };
 ---
-<BaseLayout lang={lang} path="/guides/" title={T.title} description={T.description}>
+<BaseLayout lang={lang} path="/guides/" title={T.title} description={T.description} pageType="CollectionPage" schema={[itemList]}>
   <article class="wrap events">
     <h1 class="events__h1 guide-h1"><IconBadge name="book" gem="amethyst" size="lg" tilt={-5} /><span>{T.h1}</span></h1>
     <p class="lede">{T.lede}</p>

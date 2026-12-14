@@ -130,7 +130,10 @@ h1, h2, h3 { margin: 0; }
 /* Guides */
 .guide--soon { opacity: 0.6; border-style: dashed; }
 .guide:hover .guide__title { text-decoration: underline; }
-.crumbs { font-size: 17px; font-weight: 600; margin-bottom: 16px; }
+.crumbs { font-size: 17px; font-weight: 600; padding-top: 24px; }
+.crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 0; }
+.crumbs li + li::before { content: '›'; margin: 0 10px; color: var(--amethyst); }
+.crumbs [aria-current="page"] { color: var(--amethyst); }
 .updated { font-size: 17px; margin: -12px 0 24px; }
 .lede { font-size: 23px; }
 .prose h3 { font-size: 23px; font-weight: 800; margin: 24px 0 8px; }
@@ -235,3 +238,7 @@ h1, h2, h3 { margin: 0; }
 .mainnav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 6px; text-decoration-color: var(--ruby); }
 .guides-group { margin-bottom: 40px; }
 .guides-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+.crumbs.prose { padding-block: 24px 0; }
+.crumbs.prose ol { padding-left: 0; }
+.crumbs.prose li { font-size: 17px; margin: 0; }
+.crumbs + .prose, .crumbs + .events { padding-top: 12px; }

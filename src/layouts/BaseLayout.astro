@@ -10,7 +10,9 @@ import '@fontsource/mukta/400.css';
 import '@fontsource/mukta/600.css';
 import '@fontsource/mukta/800.css';
 import '../styles/global.css';
+import { existsSync } from 'node:fs';
 import { LANGS, LANG_META, LAUNCHED, SITE, UI, WELCOME, localize, type Lang } from '../i18n';
+import { seoFor } from '../data/seo';
 
 interface Props {
   lang: Lang;
@@ -24,9 +26,23 @@ interface Props {
   schema?: Record<string, unknown>[];
   /** Keep this page out of search (thank-you pages etc.). */
   noindex?: boolean;
+  /** Short name of this page for the breadcrumb (defaults to the nav label for top-level pages). */
+  crumb?: string;
+  /** schema.org type for this page. */
+  pageType?: 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage';
+  /** Open Graph type, plus last-updated date for articles. */
+  ogType?: 'website' | 'article';
+  modified?: string;
+  /** Line the breadcrumb up with a narrow reading column (guide pages). */
+  narrow?: boolean;
 }
 
-const { lang, title, description, path, available = [...LANGS], schema = [], noindex = false } = Astro.props;
+const { lang, title: pageTitle, description: pageDescription, path, available = [...LANGS], schema = [], noindex = false, crumb, pageType = 'WebPage', ogType = 'website', modified, narrow = false } = Astro.props;
+
+// SEO overrides from src/data/seo.ts win over what the page sets.
+const seo = seoFor(lang, path);
+const title = seo?.title ?? pageTitle;
+const description = seo?.description ?? pageDescription;
 
 // Build-time guard: no page ships untagged.
 if (!title || !description) {
@@ -37,6 +53,55 @@ const t = UI[lang];
 const canonical = new URL(localize(lang, path), SITE.url).href;
 const alternates = available.map((l) => ({ hreflang: LANG_META[l].htmlLang, href: new URL(localize(l, path), SITE.url).href }));
 const xDefault = new URL(path, SITE.url).href;
+const abs = (p: string) => new URL(p, SITE.url).href;
+
+// Breadcrumbs: every page except the homepage and 404.
+const GUIDE_PAGES = ['/enrollment/', '/snow-days/', '/school-meals/', '/iep-504/', '/school-board/', '/food-help/', '/childcare/', '/free-things-to-do/'];
+const SECTION: Record<string, string> = {
+  '/guides/': t_nav('guides'), '/calendar/': t_nav('calendar'), '/events/': t_nav('events'),
+  '/families/': t_nav('families'), '/about/': t_nav('about'), '/contact/': t_nav('contact'),
+};
+function t_nav(k: keyof typeof UI.en.nav) { return UI[lang].nav[k]; }
+const HOME_LABEL = { en: 'Home', ne: 'गृहपृष्ठ', es: 'Inicio' }[lang];
+let trail: { name: string; href: string }[] = [];
+if (path !== '/' && path !== '/404/') {
+  trail.push({ name: HOME_LABEL, href: localize(lang, '/') });
+  if (GUIDE_PAGES.includes(path)) trail.push({ name: t_nav('guides'), href: localize(lang, '/guides/') });
+  else if (path.startsWith('/families/') && path !== '/families/') trail.push({ name: t_nav('families'), href: localize(lang, '/families/') });
+  trail.push({ name: SECTION[path] ?? crumb ?? title.split(' | ')[0], href: localize(lang, path) });
+}
+
+// Social share image: a per-page card if one was generated, otherwise the default.
+const ogFile = `/og/${lang}${path === '/' ? '-home' : path.replace(/\/$/, '').replace(/\//g, '-')}.png`;
+const ogImage = abs(existsSync(`public${ogFile}`) ? ogFile : '/og/default.png');
+const OG_LOCALE = { en: 'en_US', ne: 'ne_NP', es: 'es_US' } as const;
+
+// Structured data shared by every page: the organization, the website, this page, its breadcrumb.
+const ORG_ID = `${SITE.url}/#org`;
+const SITE_ID = `${SITE.url}/#website`;
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization', '@id': ORG_ID, name: SITE.name, url: SITE.url,
+      logo: abs('/icon-512.png'), email: 'hello@rubbercityparents.org',
+      areaServed: { '@type': 'City', name: 'Akron', containedInPlace: { '@type': 'State', name: 'Ohio' } },
+      sameAs: [SITE.schoolsSite],
+    },
+    { '@type': 'WebSite', '@id': SITE_ID, name: SITE.name, url: SITE.url, inLanguage: ['en', 'ne', 'es'], publisher: { '@id': ORG_ID } },
+    {
+      '@type': pageType, '@id': `${canonical}#webpage`, url: canonical, name: title, description,
+      inLanguage: LANG_META[lang].htmlLang, isPartOf: { '@id': SITE_ID }, publisher: { '@id': ORG_ID },
+      primaryImageOfPage: { '@type': 'ImageObject', url: ogImage, width: 1200, height: 630 },
+      ...(modified ? { dateModified: modified } : {}),
+      ...(trail.length ? { breadcrumb: { '@id': `${canonical}#breadcrumb` } } : {}),
+    },
+    ...(trail.length ? [{
+      '@type': 'BreadcrumbList', '@id': `${canonical}#breadcrumb`,
+      itemListElement: trail.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: abs(c.href) })),
+    }] : []),
+  ],
+};
 
 const nav = [
   // Only links to real pages (no jumps to sections of the homepage).
@@ -59,18 +124,29 @@ const isCurrent = (m: string[]) => m.some((x) => path === x || (x !== '/' && pat
   <link rel="canonical" href={canonical} />
   {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
   <link rel="alternate" hreflang="x-default" href={xDefault} />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content={ogType} />
   <meta property="og:site_name" content={SITE.name} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={title.split(' | ')[0]} />
+  <meta property="og:locale" content={OG_LOCALE[lang]} />
+  {available.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={OG_LOCALE[l]} />)}
+  {ogType === 'article' && modified && <meta property="article:modified_time" content={modified} />}
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
   <link rel="icon" href="/favicon.ico?v=2" sizes="32x32" />
   <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
   <link rel="manifest" href="/site.webmanifest?v=2" />
   <meta name="theme-color" content="#17153B" />
   <link rel="sitemap" href="/sitemap-index.xml" />
+  <script type="application/ld+json" set:html={JSON.stringify(graph)} />
   {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
 </head>
 <body>
@@ -101,6 +177,15 @@ const isCurrent = (m: string[]) => m.some((x) => path === x || (x !== '/' && pat
   {t.translationNote && <p class="wrap translation-note">{t.translationNote} {t.translationCta} <a href={localize(lang, SITE.contact)}>{t.translationLink} →</a></p>}
 
   <main id="main">
+    {trail.length > 0 && (
+      <nav class={`wrap crumbs${narrow ? ' prose' : ''}`} aria-label="Breadcrumb">
+        <ol>
+          {trail.map((c, i) => i < trail.length - 1
+            ? <li><a href={c.href}>{c.name}</a></li>
+            : <li aria-current="page">{c.name}</li>)}
+        </ol>
+      </nav>
+    )}
     <slot />
   </main>
 
