@@ -83,6 +83,7 @@ export const HOME = {
     ne: 'मुख्य गाइडहरू English, नेपाली र Español मा उपलब्ध छन्।',
     es: 'Las más importantes vienen en English, नेपाली y Español.',
   } as L,
+  guidesAll: { en: 'See every guide →', ne: 'सबै गाइड हेर्नुहोस् →', es: 'Ver todas las guías →' } as L,
   guides: [
     { href: '/calendar/', langs: 'EN · NE · ES', en: 'School calendar + days off', ne: 'स्कुल क्यालेन्डर र बिदा', es: 'Calendario escolar y días libres' },
     { href: '/enrollment/', langs: 'EN · NE · ES', en: 'Enrolling + school choice', ne: 'भर्ना र स्कुल छनोट', es: 'Inscripción y elección de escuela' },

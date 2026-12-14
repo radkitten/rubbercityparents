@@ -46,7 +46,8 @@ const schema = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: L.home, item: new URL(localize(lang, '/'), SITE.url).href },
-      { '@type': 'ListItem', position: 2, name: h1, item: url },
+      { '@type': 'ListItem', position: 2, name: L.guides, item: new URL(localize(lang, '/guides/'), SITE.url).href },
+      { '@type': 'ListItem', position: 3, name: h1, item: url },
     ],
   },
 ];
@@ -54,7 +55,7 @@ const schema = [
 <BaseLayout lang={lang} path={path} title={title} description={description} schema={schema}>
   <article class="wrap prose guide-page">
     <nav class="crumbs" aria-label="Breadcrumb">
-      <a href={localize(lang, '/')}>{L.home}</a> › <a href={localize(lang, '/') + '#guides'}>{L.guides}</a>
+      <a href={localize(lang, '/')}>{L.home}</a> › <a href={localize(lang, '/guides/')}>{L.guides}</a>
     </nav>
     {PAGE_ICONS[path]
       ? <h1 class="guide-h1"><IconBadge name={PAGE_ICONS[path][0]} gem={PAGE_ICONS[path][1]} size="lg" tilt={-5} /><span>{h1}</span></h1>

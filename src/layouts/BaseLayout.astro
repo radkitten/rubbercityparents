@@ -40,9 +40,13 @@ const xDefault = new URL(path, SITE.url).href;
 
 const nav = [
   // Only links to real pages (no jumps to sections of the homepage).
-  { href: localize(lang, '/events/'), label: t.nav.free },
-  { href: localize('en', '/about/'), label: t.nav.about },
+  { href: localize(lang, '/guides/'), label: t.nav.guides, match: ['/guides/'] },
+  { href: localize(lang, '/calendar/'), label: t.nav.calendar, match: ['/calendar/'] },
+  { href: localize(lang, '/events/'), label: t.nav.events, match: ['/events/'] },
+  { href: localize(lang, '/families/'), label: t.nav.families, match: ['/families/'] },
+  { href: localize('en', '/about/'), label: t.nav.about, match: ['/about/'] },
 ];
+const isCurrent = (m: string[]) => m.some((x) => path === x || (x !== '/' && path.startsWith(x)));
 ---
 <!doctype html>
 <html lang={LANG_META[lang].htmlLang}>
@@ -90,7 +94,7 @@ const nav = [
       <span class="logo__word">PARENTS</span>
     </a>
     <nav aria-label={t.mainNav} class="mainnav">
-      {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+      {nav.map((n) => <a href={n.href} aria-current={isCurrent(n.match) ? 'page' : undefined}>{n.label}</a>)}
     </nav>
   </header>
 

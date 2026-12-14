@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import externalLinks from './integrations/external-links.mjs';
 
 export default defineConfig({
   site: 'https://rubbercityparents.org',
@@ -11,6 +12,7 @@ export default defineConfig({
     routing: { prefixDefaultLocale: false },
   },
   integrations: [
+    externalLinks(),
     sitemap({
       filter: (page) => !/\/(thanks|confirmed)\/$/.test(page),
       i18n: {

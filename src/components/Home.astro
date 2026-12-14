@@ -92,7 +92,7 @@ import { PAGE_ICONS } from '../data/icons';
 
   <section class="wrap guides" id="guides">
     <h2 class="h2 h2--icon"><IconBadge name="book" gem="amethyst" tilt={3} />{HOME.guidesTitle[lang]}</h2>
-    <p class="guides__sub">{HOME.guidesSub[lang]}</p>
+    <p class="guides__sub">{HOME.guidesSub[lang]} <a href={localize(lang, '/guides/')}>{HOME.guidesAll[lang]}</a></p>
     <div class="grid">
       {HOME.guides.map((g) => (
         g.href

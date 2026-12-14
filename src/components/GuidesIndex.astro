@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import IconBadge from './IconBadge.astro';
+import { HOME } from '../data/home';
+import { FAMILY_GUIDES } from '../data/families';
+import { PAGE_ICONS } from '../data/icons';
+import { localize, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const T = {
+  en: { title: 'Guides for Akron parents | Rubber City Parents', description: 'Every Rubber City Parents guide in one place: school calendar, enrollment, snow days, free meals, IEP rights, childcare, food help, free things to do and guides for every kind of family.', h1: 'Guides', lede: 'Plain-English help for raising kids in Akron, with sources on every page. All of it in English, नेपाली and Español.', school: 'School', home: 'Help at home', fam: 'For your family', events: 'Things to do this month', eventsBlurb: 'Free and cheap events, day by day.' },
+  ne: { title: 'एक्रनका अभिभावकका लागि गाइड | Rubber City Parents', description: 'Rubber City Parents का सबै गाइड एकै ठाउँमा: स्कुल क्यालेन्डर, भर्ना, हिउँका दिन, निःशुल्क खाना, IEP अधिकार, बाल हेरचाह, खाद्य सहयोग, निःशुल्क गतिविधि र हरेक परिवारका लागि गाइड।', h1: 'गाइडहरू', lede: 'एक्रनमा बच्चा हुर्काउन सरल भाषामा सहयोग, हरेक पृष्ठमा स्रोतसहित। सबै English, नेपाली र Español मा।', school: 'स्कुल', home: 'घरका लागि सहयोग', fam: 'तपाईंको परिवारका लागि', events: 'यो महिना के गर्ने', eventsBlurb: 'निःशुल्क र सस्ता कार्यक्रम, दिनदिनै।' },
+  es: { title: 'Guías para familias de Akron | Rubber City Parents', description: 'Todas las guías de Rubber City Parents en un lugar: calendario escolar, inscripción, días de nieve, comidas gratis, derechos IEP, cuidado infantil, ayuda con comida, cosas gratis y guías para todo tipo de familia.', h1: 'Guías', lede: 'Ayuda en lenguaje sencillo para criar niños en Akron, con fuentes en cada página. Todo en English, नेपाली y Español.', school: 'Escuela', home: 'Ayuda en casa', fam: 'Para tu familia', events: 'Qué hacer este mes', eventsBlurb: 'Eventos gratis y baratos, día por día.' },
+}[lang];
+
+const SCHOOL = ['/calendar/', '/enrollment/', '/snow-days/', '/school-meals/', '/iep-504/', '/school-board/'];
+const HOMEHELP = ['/food-help/', '/childcare/', '/free-things-to-do/'];
+const label = (href: string) => HOME.guides.find((g) => g.href === href)![lang];
+
+const groups = [
+  { h: T.school, icon: 'school' as const, gem: 'emerald' as const, items: SCHOOL.map((href) => ({ href, title: label(href), blurb: '' })) },
+  { h: T.home, icon: 'home' as const, gem: 'sapphire' as const, items: [...HOMEHELP.map((href) => ({ href, title: label(href), blurb: '' })), { href: '/events/', title: T.events, blurb: T.eventsBlurb }] },
+  { h: T.fam, icon: 'hand' as const, gem: 'ruby' as const, items: FAMILY_GUIDES.map((g) => ({ href: `/families/${g.slug}/`, title: g.chip[lang], blurb: g.blurb[lang] })) },
+];
+---
+<BaseLayout lang={lang} path="/guides/" title={T.title} description={T.description}>
+  <article class="wrap events">
+    <h1 class="events__h1 guide-h1"><IconBadge name="book" gem="amethyst" size="lg" tilt={-5} /><span>{T.h1}</span></h1>
+    <p class="lede">{T.lede}</p>
+    {groups.map((g) => (
+      <section class="guides-group">
+        <h2 class="day__h h2--icon"><IconBadge name={g.icon} gem={g.gem} size="sm" tilt={4} />{g.h}</h2>
+        <div class="grid guides-grid">
+          {g.items.map((it) => (
+            <a class="guide" href={localize(lang, it.href)}>
+              <span class="guide__top">
+                {PAGE_ICONS[it.href] && <IconBadge name={PAGE_ICONS[it.href][0]} gem={PAGE_ICONS[it.href][1]} size="md" tilt={-4} />}
+                <span class="guide__title">{it.title}</span>
+              </span>
+              {it.blurb && <span class="family__blurb">{it.blurb}</span>}
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+  </article>
+</BaseLayout>
