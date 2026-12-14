@@ -209,7 +209,7 @@ export const FAMILY_GUIDES: FamilyGuide[] = [
         {
           h: 'Help for immigrant and refugee families',
           places: [
-            { name: 'International Institute of Akron', detail: 'Serving Akron\'s immigrants and refugees since 1916: English classes, job help, interpreting and low-cost immigration legal help. 330-376-5106.' },
+            { name: 'International Institute of Akron', detail: 'Serving Akron\'s immigrants and refugees since 1916: English classes, job help, interpreting and low-cost immigration legal help. 530 S. Main St., Suite 1762 (Canal Place). 330-376-5106.' },
             { name: 'ASIA Inc. (Asian Services in Action)', detail: 'Health care, interpreting, classes and social services for Asian American, Pacific Islander, immigrant and refugee families. 330-535-3263.' },
             { name: 'Bhutanese Community Association of Akron', detail: 'Community connections for Akron\'s Nepali-speaking Bhutanese families, based on North Main Street in North Hill.' },
           ],
@@ -245,7 +245,7 @@ export const FAMILY_GUIDES: FamilyGuide[] = [
         {
           h: 'आप्रवासी र शरणार्थी परिवारका लागि सहयोग',
           places: [
-            { name: 'International Institute of Akron', detail: 'सन् 1916 देखि एक्रनका आप्रवासी र शरणार्थीको सेवामा: अङ्ग्रेजी कक्षा, रोजगार सहयोग, दोभाषे र सस्तो अध्यागमन कानुनी सहयोग। 330-376-5106।' },
+            { name: 'International Institute of Akron', detail: 'सन् 1916 देखि एक्रनका आप्रवासी र शरणार्थीको सेवामा: अङ्ग्रेजी कक्षा, रोजगार सहयोग, दोभाषे र सस्तो अध्यागमन कानुनी सहयोग। 530 S. Main St., Suite 1762 (Canal Place)। 330-376-5106।' },
             { name: 'ASIA Inc. (Asian Services in Action)', detail: 'एसियाली अमेरिकी, प्रशान्त टापुवासी, आप्रवासी र शरणार्थी परिवारका लागि स्वास्थ्य सेवा, दोभाषे, कक्षा र सामाजिक सेवा। 330-535-3263।' },
             { name: 'Bhutanese Community Association of Akron', detail: 'एक्रनका नेपालीभाषी भुटानी परिवारका लागि सामुदायिक सम्बन्ध, North Hill को North Main Street मा।' },
           ],
@@ -281,7 +281,7 @@ export const FAMILY_GUIDES: FamilyGuide[] = [
         {
           h: 'Ayuda para familias inmigrantes y refugiadas',
           places: [
-            { name: 'International Institute of Akron', detail: 'Al servicio de inmigrantes y refugiados de Akron desde 1916: clases de inglés, ayuda con empleo, intérpretes y ayuda legal migratoria de bajo costo. 330-376-5106.' },
+            { name: 'International Institute of Akron', detail: 'Al servicio de inmigrantes y refugiados de Akron desde 1916: clases de inglés, ayuda con empleo, intérpretes y ayuda legal migratoria de bajo costo. 530 S. Main St., Suite 1762 (Canal Place). 330-376-5106.' },
             { name: 'ASIA Inc. (Asian Services in Action)', detail: 'Salud, intérpretes, clases y servicios sociales para familias asiático-americanas, de las islas del Pacífico, inmigrantes y refugiadas. 330-535-3263.' },
             { name: 'Bhutanese Community Association of Akron', detail: 'Conexión comunitaria para las familias butanesas de habla nepalí de Akron, en North Main Street en North Hill.' },
           ],

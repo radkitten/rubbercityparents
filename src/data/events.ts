@@ -286,12 +286,12 @@ export interface Ongoing { id: string; until: string; title: string; what: T; pl
 export const ONGOING: Ongoing[] = [
   {
     id: 'lock3-winterblast',
-    until: '2027-01-31', // season runs into February; update when the city posts the end date
+    until: '2027-02-15', // Winterblast runs select days through Feb. 15 (confirmed Nov 2026)
     title: 'Winterblast at Lock 3',
     what: {
-      en: 'Free to walk in: holiday displays, Archie the Talking Snowman, the ice rink. Skating costs extra (last season: $10 with skate rental, $5 with your own skates). Wed–Thu 3–9 p.m., Fri–Sat 11 a.m.–11 p.m., Sun 11 a.m.–6 p.m. Closed Mon–Tue.',
-      ne: 'प्रवेश निःशुल्क: चाडपर्वका सजावट, Archie बोल्ने हिउँमानव, आइस रिङ्क। स्केटिङको छुट्टै शुल्क (गत सिजन: स्केट भाडासहित $10, आफ्नै स्केटसँग $5)। बुध–बिहि दिउँसो 3–बेलुका 9, शुक्र–शनि बिहान 11–राति 11, आइत बिहान 11–बेलुका 6। सोम–मंगल बन्द।',
-      es: 'Entrada gratis: decoraciones navideñas, Archie el muñeco de nieve que habla, la pista de hielo. Patinar cuesta aparte (temporada pasada: $10 con renta de patines, $5 con los tuyos). Mié–jue 3–9 p.m., vie–sáb 11 a.m.–11 p.m., dom 11 a.m.–6 p.m. Cerrado lun–mar.',
+      en: 'Free to walk in: holiday displays, Archie the Talking Snowman, the ice rink. Skating costs extra ($10 with skate rental, $5 with your own skates). Wed–Thu 3–9 p.m., Fri–Sat 11 a.m.–11 p.m., Sun 11 a.m.–6 p.m. Closed Mon–Tue.',
+      ne: 'प्रवेश निःशुल्क: चाडपर्वका सजावट, Archie बोल्ने हिउँमानव, आइस रिङ्क। स्केटिङको छुट्टै शुल्क (स्केट भाडासहित $10, आफ्नै स्केटसँग $5)। बुध–बिहि दिउँसो 3–बेलुका 9, शुक्र–शनि बिहान 11–राति 11, आइत बिहान 11–बेलुका 6। सोम–मंगल बन्द।',
+      es: 'Entrada gratis: decoraciones navideñas, Archie el muñeco de nieve que habla, la pista de hielo. Patinar cuesta aparte ($10 con renta de patines, $5 con los tuyos). Mié–jue 3–9 p.m., vie–sáb 11 a.m.–11 p.m., dom 11 a.m.–6 p.m. Cerrado lun–mar.',
     },
     place: { name: 'Lock 3', address: '200 S. Main St.', area: 'Downtown' },
     cost: 'free',
