@@ -1,5 +1,8 @@
 // Site-wide settings and UI strings for every language.
 // To launch publicly, flip LAUNCHED to true: it removes the noindex tag and opens robots.txt.
+// Google Analytics 4 measurement ID (G-XXXXXXXXXX). Leave empty to load no analytics.
+export const GA_ID = '';
+
 export const LAUNCHED = true;
 
 export const SITE = {

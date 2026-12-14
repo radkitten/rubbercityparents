@@ -11,7 +11,7 @@ import '@fontsource/mukta/600.css';
 import '@fontsource/mukta/800.css';
 import '../styles/global.css';
 import { existsSync } from 'node:fs';
-import { LANGS, LANG_META, LAUNCHED, SITE, UI, WELCOME, localize, type Lang } from '../i18n';
+import { GA_ID, LANGS, LANG_META, LAUNCHED, SITE, UI, WELCOME, localize, type Lang } from '../i18n';
 import { seoFor } from '../data/seo';
 
 interface Props {
@@ -146,6 +146,17 @@ const isCurrent = (m: string[]) => m.some((x) => path === x || (x !== '/' && pat
   <link rel="manifest" href="/site.webmanifest?v=2" />
   <meta name="theme-color" content="#17153B" />
   <link rel="sitemap" href="/sitemap-index.xml" />
+  {GA_ID && LAUNCHED && !noindex && (
+    <Fragment>
+      <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}></script>
+      <script is:inline define:vars={{ GA_ID }}>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+      </script>
+    </Fragment>
+  )}
   <script type="application/ld+json" set:html={JSON.stringify(graph)} />
   {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
 </head>
