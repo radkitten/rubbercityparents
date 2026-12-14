@@ -28,6 +28,7 @@ const schema = [
     inLanguage: ['en', 'ne', 'es'],
   },
 ];
+import { FAMILY_GUIDES } from '../data/families';
 ---
 <BaseLayout lang={lang} path="/" title={HOME.meta.title[lang]} description={HOME.meta.description[lang]} schema={schema}>
   <section class="wrap hero">
@@ -103,9 +104,10 @@ const schema = [
       <div class="families__text">
         <h2 class="h2">{HOME.familiesTitle[lang]}</h2>
         <p>{HOME.familiesBody[lang]}</p>
+        <p><a class="families__all" href={localize(lang, '/families/')}>{HOME.familiesAll[lang]}</a></p>
       </div>
       <div class="chips">
-        {HOME.chips[lang].map((c) => <a href="#families">{c}</a>)}
+        {FAMILY_GUIDES.map((g) => <a href={localize(lang, `/families/${g.slug}/`)}>{g.chip[lang]}</a>)}
       </div>
     </div>
   </section>

@@ -1,0 +1,22 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+import Sections from './Sections.astro';
+import { findFamilyGuide } from '../data/families';
+import type { Lang } from '../i18n';
+
+interface Props { lang: Lang; slug: string }
+const { lang, slug } = Astro.props;
+const g = findFamilyGuide(slug);
+---
+<GuideLayout
+  lang={lang}
+  path={`/families/${slug}/`}
+  title={g.title[lang]}
+  description={g.description[lang]}
+  h1={g.h1[lang]}
+  updated="2026-12-13"
+  about={{ '@type': 'Place', name: 'Akron, Ohio' }}
+  sources={g.sources}
+>
+  <Sections lang={lang} sections={g.sections[lang]} />
+</GuideLayout>

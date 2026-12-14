@@ -1,0 +1,7 @@
+---
+import Page from '../../../components/FamilyGuidePage.astro';
+import { FAMILY_GUIDES } from '../../../data/families';
+export function getStaticPaths() { return FAMILY_GUIDES.map((g) => ({ params: { slug: g.slug } })); }
+const { slug } = Astro.params;
+---
+<Page lang="es" slug={slug!} />

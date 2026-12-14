@@ -213,3 +213,5 @@ h1, h2, h3 { margin: 0; }
 .events__tell p { font-family: var(--body); font-size: 20px; line-height: 1.5; flex: initial; }
 .events__tell > div { flex: 1 1 420px; }
 .ev[hidden], .day[hidden], .ongoing[hidden] { display: none; }
+.family__blurb { display: block; font-weight: 400; font-size: 18px; line-height: 1.45; margin-top: 6px; }
+.families__all { font-weight: 800; color: inherit; }

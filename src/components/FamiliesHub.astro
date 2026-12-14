@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { FAMILY_GUIDES } from '../data/families';
+import { localize, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const T = {
+  en: { title: 'Every family. No exceptions. | Rubber City Parents', description: 'Guides for LGBTQ+ families, families new to Akron, relatives raising kids, single parents and foster families in Akron.', h1: 'Every family. No exceptions.', lede: "Families in Akron look a lot of different ways. Here's help written for yours." },
+  ne: { title: 'हरेक परिवार। कुनै अपवाद छैन। | Rubber City Parents', description: 'एक्रनका LGBTQ+ परिवार, नयाँ आएका परिवार, बच्चा हुर्काउने आफन्त, एकल अभिभावक र फस्टर परिवारका लागि गाइड।', h1: 'हरेक परिवार। कुनै अपवाद छैन।', lede: 'एक्रनमा परिवार धेरै किसिमका हुन्छन्। तपाईंको परिवारका लागि लेखिएको सहयोग यहाँ छ।' },
+  es: { title: 'Todas las familias. Sin excepciones. | Rubber City Parents', description: 'Guías para familias LGBTQ+, familias nuevas en Akron, familiares que crían niños, familias monoparentales y familias de acogida en Akron.', h1: 'Todas las familias. Sin excepciones.', lede: 'Las familias en Akron son de muchas formas. Aquí hay ayuda escrita para la tuya.' },
+}[lang];
+---
+<BaseLayout lang={lang} path="/families/" title={T.title} description={T.description}>
+  <article class="wrap events">
+    <h1 class="events__h1">{T.h1}</h1>
+    <p class="lede">{T.lede}</p>
+    <div class="grid">
+      {FAMILY_GUIDES.map((g) => (
+        <a class="guide" href={localize(lang, `/families/${g.slug}/`)}>
+          <span class="guide__title">{g.chip[lang]}</span>
+          <span class="family__blurb">{g.blurb[lang]}</span>
+        </a>
+      ))}
+    </div>
+  </article>
+</BaseLayout>

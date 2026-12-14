@@ -101,6 +101,7 @@ export const HOME = {
     ne: 'LGBTQ+ अभिभावक, एकल अभिभावक, बच्चा हुर्काउने आफन्त र अन्य हेरचाहकर्ता, फस्टर परिवार, एक्रनमा नयाँ आएका परिवार। तपाईंका लागि लेखिएको गाइड यहाँ छ।',
     es: 'Padres y madres LGBTQ+, familias monoparentales, familiares y otros cuidadores criando niños, familias de acogida, familias recién llegadas a Akron. Hay una guía para ti, escrita para ti.',
   } as L,
+  familiesAll: { en: 'All family guides →', ne: 'सबै पारिवारिक गाइड →', es: 'Todas las guías para familias →' } as L,
   chips: {
     en: ['LGBTQ+ families', 'New to Akron', 'Caregivers', 'Single parents', 'Foster families'],
     ne: ['LGBTQ+ परिवार', 'एक्रनमा नयाँ', 'हेरचाहकर्ता', 'एकल अभिभावक', 'फस्टर परिवार'],
