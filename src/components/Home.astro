@@ -29,6 +29,9 @@ const schema = [
   },
 ];
 import { FAMILY_GUIDES } from '../data/families';
+import Icon from './Icon.astro';
+import IconBadge from './IconBadge.astro';
+import { PAGE_ICONS } from '../data/icons';
 ---
 <BaseLayout lang={lang} path="/" title={HOME.meta.title[lang]} description={HOME.meta.description[lang]} schema={schema}>
   <section class="wrap hero">
@@ -48,7 +51,7 @@ import { FAMILY_GUIDES } from '../data/families';
 
   <section class="band" id="this-week" aria-labelledby="this-week-h">
     <div class="wrap band__inner">
-      <h2 class="h2" id="this-week-h">{HOME.thisWeekTitle[lang]}</h2>
+      <h2 class="h2 h2--icon" id="this-week-h"><IconBadge name="news" gem="teal" tilt={-5} />{HOME.thisWeekTitle[lang]}</h2>
       <div class="grid">
         {HOME.stories.map((st) => (
           <article class="story">
@@ -64,7 +67,7 @@ import { FAMILY_GUIDES } from '../data/families';
 
   <section class="wrap split">
     <div class="split__main" id="deadlines">
-      <h2 class="h2">{HOME.deadlinesTitle[lang]}</h2>
+      <h2 class="h2 h2--icon"><IconBadge name="alarm" gem="ruby" tilt={4} />{HOME.deadlinesTitle[lang]}</h2>
       <ul class="deadlines">
         {upcoming().map((d) => (
           <li>
@@ -79,7 +82,7 @@ import { FAMILY_GUIDES } from '../data/families';
       </a>
     </div>
     <aside class="card-free" id="free" aria-labelledby="free-h">
-      <h2 id="free-h">{HOME.freeTitle[lang]}</h2>
+      <h2 id="free-h" class="h2--icon"><IconBadge name="party" gem="teal" tilt={-6} />{HOME.freeTitle[lang]}</h2>
       <ul>
         {HOME.freeItems[lang].map((f) => <li>{f}</li>)}
       </ul>
@@ -88,12 +91,12 @@ import { FAMILY_GUIDES } from '../data/families';
   </section>
 
   <section class="wrap guides" id="guides">
-    <h2 class="h2">{HOME.guidesTitle[lang]}</h2>
+    <h2 class="h2 h2--icon"><IconBadge name="book" gem="amethyst" tilt={3} />{HOME.guidesTitle[lang]}</h2>
     <p class="guides__sub">{HOME.guidesSub[lang]}</p>
     <div class="grid">
       {HOME.guides.map((g) => (
         g.href
-          ? <a class="guide" href={localize(lang, g.href)}><span class="guide__title">{g[lang]}</span><span class="guide__langs">{g.langs}</span></a>
+          ? <a class="guide" href={localize(lang, g.href)}><span class="guide__top">{PAGE_ICONS[g.href] && <IconBadge name={PAGE_ICONS[g.href][0]} gem={PAGE_ICONS[g.href][1]} size="md" tilt={-4} />}<span class="guide__title">{g[lang]}</span></span><span class="guide__langs">{g.langs}</span></a>
           : <div class="guide guide--soon"><span class="guide__title">{g[lang]}</span><span class="guide__langs">{HOME.soon[lang]}</span></div>
       ))}
     </div>
@@ -107,7 +110,7 @@ import { FAMILY_GUIDES } from '../data/families';
         <p><a class="families__all" href={localize(lang, '/families/')}>{HOME.familiesAll[lang]}</a></p>
       </div>
       <div class="chips">
-        {FAMILY_GUIDES.map((g) => <a href={localize(lang, `/families/${g.slug}/`)}>{g.chip[lang]}</a>)}
+        {FAMILY_GUIDES.map((g) => <a href={localize(lang, `/families/${g.slug}/`)}><Icon name={PAGE_ICONS[`/families/${g.slug}/`][0]} size={20} />{g.chip[lang]}</a>)}
       </div>
     </div>
   </section>

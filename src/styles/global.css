@@ -215,3 +215,20 @@ h1, h2, h3 { margin: 0; }
 .ev[hidden], .day[hidden], .ongoing[hidden] { display: none; }
 .family__blurb { display: block; font-weight: 400; font-size: 18px; line-height: 1.45; margin-top: 6px; }
 .families__all { font-weight: 800; color: inherit; }
+
+/* icon stickers */
+.icon { display: inline-block; vertical-align: middle; flex: none; }
+.badge { display: inline-flex; align-items: center; justify-content: center; flex: none; border: var(--border); transform: rotate(var(--tilt, -4deg)); color: var(--white); }
+.badge--sm { width: 34px; height: 34px; border-width: 2px; }
+.badge--md { width: 48px; height: 48px; }
+.badge--lg { width: 64px; height: 64px; box-shadow: 4px 4px 0 var(--ink); }
+.badge--emerald { background: var(--emerald); }
+.badge--sapphire { background: var(--sapphire); }
+.badge--amethyst { background: var(--amethyst); }
+.badge--ruby { background: var(--ruby); }
+.badge--teal { background: var(--teal); color: var(--ink); }
+.guide__top { display: flex; align-items: center; gap: 14px; }
+.h2--icon { display: flex; align-items: center; gap: 14px; }
+.guide-h1 { display: flex; align-items: center; gap: 18px; }
+.chips a { display: inline-flex; align-items: center; gap: 8px; }
+.guides .grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }

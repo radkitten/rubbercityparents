@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { upcomingEvents, currentOngoing, type Event } from '../data/events';
 import { formatDate } from '../data/deadlines';
 import { SITE, localize, type Lang } from '../i18n';
+import IconBadge from './IconBadge.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -94,7 +95,7 @@ const schema = {
 ---
 <BaseLayout lang={lang} path="/events/" title={T.title} description={T.description} schema={[schema]}>
   <article class="wrap events">
-    <h1 class="events__h1">{T.h1}</h1>
+    <h1 class="events__h1 guide-h1"><IconBadge name="party" gem="ruby" size="lg" tilt={-5} /><span>{T.h1}</span></h1>
     <p class="lede">{T.lede}</p>
 
     <div class="events__bar">
@@ -108,7 +109,7 @@ const schema = {
 
     {ongoing.length > 0 && (
       <section class="ongoing" aria-labelledby="ongoing-h">
-        <h2 id="ongoing-h" class="day__h">{T.allSeason}</h2>
+        <h2 id="ongoing-h" class="day__h h2--icon"><IconBadge name="snow" gem="teal" size="sm" tilt={4} />{T.allSeason}</h2>
         <ul class="ev-list">
           {ongoing.map((o) => (
             <li class="ev" data-cost={o.cost}>

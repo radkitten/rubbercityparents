@@ -2,6 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { FAMILY_GUIDES } from '../data/families';
 import { localize, type Lang } from '../i18n';
+import IconBadge from './IconBadge.astro';
+import { PAGE_ICONS } from '../data/icons';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -18,7 +20,7 @@ const T = {
     <div class="grid">
       {FAMILY_GUIDES.map((g) => (
         <a class="guide" href={localize(lang, `/families/${g.slug}/`)}>
-          <span class="guide__title">{g.chip[lang]}</span>
+          <span class="guide__top"><IconBadge name={PAGE_ICONS[`/families/${g.slug}/`][0]} gem={PAGE_ICONS[`/families/${g.slug}/`][1]} size="md" tilt={-4} /><span class="guide__title">{g.chip[lang]}</span></span>
           <span class="family__blurb">{g.blurb[lang]}</span>
         </a>
       ))}

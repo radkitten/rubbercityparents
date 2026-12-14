@@ -1,0 +1,9 @@
+---
+// A tilted "sticker" with an icon, in one of the gem colors.
+import Icon, { type IconName } from './Icon.astro';
+export type Gem = 'emerald' | 'sapphire' | 'amethyst' | 'ruby' | 'teal';
+interface Props { name: IconName; gem?: Gem; size?: 'sm' | 'md' | 'lg'; tilt?: number }
+const { name, gem = 'emerald', size = 'md', tilt = -4 } = Astro.props;
+const px = { sm: 18, md: 26, lg: 34 }[size];
+---
+<span class={`badge badge--${gem} badge--${size}`} style={`--tilt:${tilt}deg`}><Icon name={name} size={px} /></span>
