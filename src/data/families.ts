@@ -70,8 +70,8 @@ export const FAMILY_GUIDES: FamilyGuide[] = [
         {
           h: 'Health care',
           places: [
-            { name: 'Summa Health Pride Clinic', detail: 'Primary care for LGBTQ+ adults. 1260 Independence Ave. (North Hill) · 234-867-7740.' },
-            { name: "Akron Children's Center for Gender Affirming Medicine", detail: 'Care for young people up to age 25. 215 W. Bowery St. · 330-543-8538.' },
+            { name: 'Summa Health Pride Clinic', detail: 'Primary care for LGBTQ+ adults. 1260 Independence Ave. (North Hill) · appointments 866-927-0632.' },
+            { name: "Akron Children's Center for Gender Affirming Medicine", detail: 'Care for young people through age 24, including therapy support and well visits. Ohio law and federal rules limit some treatments for patients under 18, so call and ask what they can offer. 215 W. Bowery St. · 330-543-8538.' },
           ],
         },
         {
@@ -103,8 +103,8 @@ export const FAMILY_GUIDES: FamilyGuide[] = [
         {
           h: 'स्वास्थ्य सेवा',
           places: [
-            { name: 'Summa Health Pride Clinic', detail: 'LGBTQ+ वयस्कका लागि प्राथमिक उपचार। 1260 Independence Ave. (North Hill) · 234-867-7740।' },
-            { name: "Akron Children's Center for Gender Affirming Medicine", detail: '25 वर्षसम्मका युवाका लागि उपचार। 215 W. Bowery St. · 330-543-8538।' },
+            { name: 'Summa Health Pride Clinic', detail: 'LGBTQ+ वयस्कका लागि प्राथमिक उपचार। 1260 Independence Ave. (North Hill) · अपोइन्टमेन्ट 866-927-0632।' },
+            { name: "Akron Children's Center for Gender Affirming Medicine", detail: '24 वर्षसम्मका युवाका लागि उपचार, परामर्श सहयोग र नियमित जाँचसहित। ओहायो कानुन र संघीय नियमले 18 वर्षमुनिका बिरामीका लागि केही उपचार सीमित गर्छन्, त्यसैले के उपलब्ध छ भनेर फोन गरेर सोध्नुहोस्। 215 W. Bowery St. · 330-543-8538।' },
           ],
         },
         {
@@ -136,8 +136,8 @@ export const FAMILY_GUIDES: FamilyGuide[] = [
         {
           h: 'Salud',
           places: [
-            { name: 'Summa Health Pride Clinic', detail: 'Atención primaria para adultos LGBTQ+. 1260 Independence Ave. (North Hill) · 234-867-7740.' },
-            { name: "Akron Children's Center for Gender Affirming Medicine", detail: 'Atención para jóvenes hasta los 25 años. 215 W. Bowery St. · 330-543-8538.' },
+            { name: 'Summa Health Pride Clinic', detail: 'Atención primaria para adultos LGBTQ+. 1260 Independence Ave. (North Hill) · citas 866-927-0632.' },
+            { name: "Akron Children's Center for Gender Affirming Medicine", detail: 'Atención para jóvenes hasta los 24 años, incluido apoyo de terapia y chequeos. La ley de Ohio y normas federales limitan algunos tratamientos para menores de 18, así que llama y pregunta qué pueden ofrecer. 215 W. Bowery St. · 330-543-8538.' },
           ],
         },
         {
