@@ -56,7 +56,7 @@ const xDefault = new URL(path, SITE.url).href;
 const abs = (p: string) => new URL(p, SITE.url).href;
 
 // Breadcrumbs: every page except the homepage and 404.
-const GUIDE_PAGES = ['/enrollment/', '/snow-days/', '/school-meals/', '/iep-504/', '/school-board/', '/food-help/', '/childcare/', '/free-things-to-do/'];
+const GUIDE_PAGES = ['/enrollment/', '/snow-days/', '/school-meals/', '/iep-504/', '/school-board/', '/food-help/', '/childcare/', '/free-things-to-do/', '/summer-camps/'];
 const SECTION: Record<string, string> = {
   '/guides/': t_nav('guides'), '/calendar/': t_nav('calendar'), '/events/': t_nav('events'),
   '/families/': t_nav('families'), '/about/': t_nav('about'), '/contact/': t_nav('contact'),
@@ -203,7 +203,7 @@ const isCurrent = (m: string[]) => m.some((x) => path === x || (x !== '/' && pat
   <footer class="footer">
     <div class="wrap footer__inner">
       <span>{t.footer}</span>
-      <span><a href={localize('en', '/about/')}>{t.nav.about}</a> · <a href={localize(lang, '/contact/')}>{t.nav.contact}</a> · <a href={SITE.schoolsSite}>Rubber City Schools</a></span>
+      <span><a href={localize('en', '/about/')}>{t.nav.about}</a> · <a href={localize(lang, '/how-we-make-money/')}>{t.money}</a> · <a href="/advertise/">{t.advertise}</a> · <a href={localize(lang, '/contact/')}>{t.nav.contact}</a> · <a href={SITE.schoolsSite}>Rubber City Schools</a></span>
     </div>
   </footer>
 </body>

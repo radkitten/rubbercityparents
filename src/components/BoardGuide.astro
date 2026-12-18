@@ -11,6 +11,7 @@ const CONTACT = 'https://www.akronschools.com/district/board-of-education/contac
 const STREAMS = 'https://www.youtube.com/@akronschools/streams';
 const RCS_BOARD = 'https://rubbercityschools.org/board/';
 const SIGNAL = 'https://signalakron.org/akron-school-closings-faq-2027-2028/';
+const AUDIT = 'https://signalakron.org/akron-public-schools-treasurer-wayne-bowers-discusses-state-performance-audit/';
 
 // Board members and emails, as listed on rubbercityschools.org/board/ (checked 2026-12-13).
 const MEMBERS = [
@@ -50,6 +51,16 @@ const T: Record<Lang, { title: string; description: string; h1: string; before: 
         p: [
           'The Akron Board of Education is seven people elected by Akron voters. They hire the superintendent, pass the budget and vote on big decisions like closing schools. They work for you, and they have to hold their meetings in public.',
         ],
+      },
+      {
+        id: 'now',
+        h: "What's in front of them now",
+        p: [
+          'APS has proposed closing six schools in five buildings (East\'s middle and high schools, Mason, McEbright, Portage Path and Windemere) plus job cuts, to close a budget gap. No vote has been scheduled.',
+          "Ohio's state auditor released a performance audit of APS on Dec. 15. It suggests closing at least three buildings and cutting 78 teaching jobs, for about $11 million a year in savings. Board members questioned parts of its staffing data.",
+          'At a special meeting on Dec. 16, a board member asked for a forecast of delaying closures by at least a year, while the state works on a new budget that could change school funding. Expect more meetings on this in January.',
+        ],
+        links: [{ label: 'Signal Akron: the audit and a possible delay', href: AUDIT }, { label: 'Rubber City Schools: closures', href: 'https://rubbercityschools.org/closures/' }],
       },
       {
         id: 'when',
@@ -114,6 +125,16 @@ const T: Record<Lang, { title: string; description: string; h1: string; before: 
         p: ['एक्रन शिक्षा बोर्डमा एक्रनका मतदाताले चुनेका सात जना हुन्छन्। उहाँहरूले सुपरिटेन्डेन्ट नियुक्त गर्छन्, बजेट पास गर्छन् र स्कुल बन्द गर्ने जस्ता ठूला निर्णयमा मतदान गर्छन्। उहाँहरू तपाईंका लागि काम गर्छन्, र बैठक सार्वजनिक रूपमा गर्नुपर्छ।'],
       },
       {
+        id: 'now',
+        h: 'अहिले उहाँहरूको अगाडि के छ',
+        p: [
+          'APS ले बजेट घाटा पूरा गर्न पाँच भवनका छवटा स्कुल (East का मिडल र हाई स्कुल, Mason, McEbright, Portage Path र Windemere) बन्द गर्ने र जागिर कटौती गर्ने प्रस्ताव गरेको छ। मतदानको मिति तय भएको छैन।',
+          'ओहायोका राज्य अडिटरले डिसेम्बर 15 मा APS को कार्यसम्पादन अडिट सार्वजनिक गरे। यसले कम्तीमा तीन भवन बन्द गर्न र 78 शिक्षण पद कटौती गर्न सुझाव दिन्छ, जसबाट वर्षमा करिब $11 मिलियन बचत हुन्छ। बोर्ड सदस्यहरूले यसको कर्मचारी तथ्याङ्कका केही भागमा प्रश्न उठाए।',
+          'डिसेम्बर 16 को विशेष बैठकमा एक बोर्ड सदस्यले स्कुल बन्द गर्ने काम कम्तीमा एक वर्ष ढिलो गर्दा के हुन्छ भन्ने अनुमान मागे, किनकि राज्यले स्कुल बजेट बदल्न सक्ने नयाँ बजेटमा काम गर्दैछ। जनवरीमा यसबारे थप बैठक हुने अपेक्षा छ।',
+        ],
+        links: [{ label: 'Signal Akron: अडिट र सम्भावित ढिलाइ (अंग्रेजीमा)', href: AUDIT }, { label: 'Rubber City Schools: स्कुल बन्द', href: 'https://rubbercityschools.org/closures/' }],
+      },
+      {
         id: 'when',
         h: 'कहिले र कहाँ बैठक बस्छ',
         callout: nextText,
@@ -172,6 +193,16 @@ const T: Record<Lang, { title: string; description: string; h1: string; before: 
       {
         h: 'Quiénes son',
         p: ['La Junta de Educación de Akron son siete personas elegidas por los votantes de Akron. Contratan al superintendente, aprueban el presupuesto y votan en decisiones grandes como cerrar escuelas. Trabajan para ti, y sus reuniones tienen que ser públicas.'],
+      },
+      {
+        id: 'now',
+        h: 'Lo que tienen enfrente ahora',
+        p: [
+          'APS propuso cerrar seis escuelas en cinco edificios (la secundaria y preparatoria de East, Mason, McEbright, Portage Path y Windemere) y recortar empleos para cubrir un déficit. No hay fecha de votación.',
+          'El auditor estatal de Ohio publicó una auditoría de desempeño de APS el 15 de diciembre. Sugiere cerrar al menos tres edificios y recortar 78 puestos de enseñanza, para ahorrar unos $11 millones al año. Miembros de la junta cuestionaron partes de sus datos de personal.',
+          'En una reunión especial el 16 de diciembre, un miembro pidió calcular qué pasaría si los cierres se retrasan al menos un año, mientras el estado prepara un nuevo presupuesto que podría cambiar el financiamiento escolar. Habrá más reuniones sobre esto en enero.',
+        ],
+        links: [{ label: 'Signal Akron: la auditoría y un posible retraso (en inglés)', href: AUDIT }, { label: 'Rubber City Schools: cierres', href: 'https://rubbercityschools.org/closures/' }],
       },
       {
         id: 'when',
@@ -233,11 +264,12 @@ const t = T[lang];
   title={t.title}
   description={t.description}
   h1={t.h1}
-  updated="2026-12-13"
+  updated="2026-12-17"
   sources={[
     { label: 'Akron Public Schools: Board of Education', href: BOARD },
     { label: 'Akron Public Schools: Contact the Board', href: CONTACT },
     { label: 'Signal Akron: Akron school closings FAQ (3-minute public comment)', href: SIGNAL },
+    { label: 'Signal Akron: Akron schools could delay closures (Dec. 16 meeting)', href: 'https://signalakron.org/akron-public-schools-treasurer-wayne-bowers-discusses-state-performance-audit/' },
     { label: 'Rubber City Schools: Board members and contacts', href: RCS_BOARD },
   ]}
 >

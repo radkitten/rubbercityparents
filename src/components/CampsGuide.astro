@@ -1,0 +1,197 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+import { splitCamps, CAMPS_CHECKED, type Camp } from '../data/camps';
+import { localize, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { featured, regular } = splitCamps();
+
+const T = {
+  en: {
+    title: 'Summer camps for Akron kids, 2027: free and cheap options, and when to sign up',
+    description: 'Free and low-cost summer camps in Akron for 2027: APS Summer Adventure, city rec center camps, Camp Invention, the Y, the zoo, and when each one opens sign-ups.',
+    h1: 'Summer camps in Akron, 2027',
+    lede: "Good camps fill up months before school lets out. Most 2027 details aren't posted yet, so we list what each camp did last summer and when it opened sign-ups. We'll update this as 2027 dates and prices post.",
+    timelineH: 'When sign-ups open',
+    timeline: [
+      ['Now', 'Camp Invention preregistration for 2027 is open.'],
+      ['February', 'The Y opened summer day camp sign-ups in February last year. Early birds skip the $40 fee.'],
+      ['Early spring', 'Watch the Akron Zoo and the Akron Children\'s Museum camp pages.'],
+      ['April', 'APS Summer Adventure opened April 20 last year. City rec camps on Akron RecDesk were open by then too.'],
+    ],
+    listH: 'The camps',
+    all: 'All camps', freeF: 'Free options', aidF: 'Help paying',
+    featuredH: 'Featured camps',
+    featuredTag: 'Featured · paid listing',
+    who: 'Who', where: 'Where', cost: 'Cost', when: 'Sign-up',
+    free: 'Free', aid: 'Financial help',
+    go: 'Camp details',
+    payH: 'Help paying for camp',
+    pay: [
+      'The Akron Area YMCA offers financial assistance to families who qualify, and its day camps take publicly funded child care (Title XX). Ask the branch before you pay full price.',
+      'If your kid gets services through the Summit County Developmental Disabilities Board, ask about help covering camp.',
+      'Free summer meals: kids 18 and under can get free breakfast and lunch at city sites all summer.',
+    ],
+    mealsLink: 'Free meals guide',
+    runH: 'Run a camp for Akron kids?',
+    run: "Get listed for free. Send us your dates, ages, price and sign-up link. Want more eyes on it? Featured spots are available, always labeled as paid, and they never push free listings off this page.",
+    runBtn: 'Send us your camp', adBtn: 'Featured listings',
+  },
+  ne: {
+    title: 'एक्रनका बच्चाका लागि गर्मी क्याम्प, 2027: निःशुल्क र सस्ता विकल्प, र कहिले दर्ता गर्ने',
+    description: '2027 का लागि एक्रनका निःशुल्क र सस्ता गर्मी क्याम्प: APS Summer Adventure, सहरका रिक सेन्टर क्याम्प, Camp Invention, YMCA, चिडियाखाना, र हरेकको दर्ता कहिले खुल्छ।',
+    h1: 'एक्रनमा गर्मी क्याम्प, 2027',
+    lede: 'राम्रा क्याम्प स्कुल सकिनुभन्दा महिनौं अगाडि भरिन्छन्। 2027 का धेरैजसो विवरण अझै आएका छैनन्, त्यसैले हरेक क्याम्पले गत गर्मीमा के गर्‍यो र दर्ता कहिले खोल्यो भनेर राखेका छौं। 2027 का मिति र मूल्य आएपछि अद्यावधिक गर्नेछौं।',
+    timelineH: 'दर्ता कहिले खुल्छ',
+    timeline: [
+      ['अहिले', '2027 का लागि Camp Invention को पूर्व-दर्ता खुला छ।'],
+      ['फेब्रुअरी', 'गत वर्ष YMCA ले फेब्रुअरीमा गर्मी डे क्याम्पको दर्ता खोल्यो। छिटो दर्ता गर्नेले $40 शुल्क तिर्नु पर्दैन।'],
+      ['वसन्तको सुरु', 'Akron Zoo र Akron Children\'s Museum का क्याम्प पृष्ठ हेर्नुहोस्।'],
+      ['अप्रिल', 'गत वर्ष APS Summer Adventure अप्रिल 20 मा खुल्यो। Akron RecDesk मा सहरका क्याम्प पनि त्यतिबेलासम्म खुलिसकेका थिए।'],
+    ],
+    listH: 'क्याम्पहरू',
+    all: 'सबै क्याम्प', freeF: 'निःशुल्क विकल्प', aidF: 'तिर्न सहयोग',
+    featuredH: 'विशेष क्याम्प',
+    featuredTag: 'विशेष · सशुल्क सूची',
+    who: 'कसका लागि', where: 'कहाँ', cost: 'शुल्क', when: 'दर्ता',
+    free: 'निःशुल्क', aid: 'आर्थिक सहयोग',
+    go: 'क्याम्पको विवरण',
+    payH: 'क्याम्पको शुल्क तिर्न सहयोग',
+    pay: [
+      'Akron Area YMCA ले योग्य परिवारलाई आर्थिक सहयोग दिन्छ, र यसका डे क्याम्पले सरकारी सहयोगको बाल हेरचाह (Title XX) स्वीकार गर्छन्। पूरा शुल्क तिर्नुअघि शाखामा सोध्नुहोस्।',
+      'तपाईंको बच्चाले Summit County Developmental Disabilities Board मार्फत सेवा पाउँछ भने क्याम्प खर्चमा सहयोगबारे सोध्नुहोस्।',
+      'गर्मीमा निःशुल्क खाना: 18 वर्ष र कम उमेरका बच्चाले पूरा गर्मी सहरका स्थानमा निःशुल्क बिहानको खाना र दिउँसोको खाना पाउन सक्छन्।',
+    ],
+    mealsLink: 'निःशुल्क खाना गाइड',
+    runH: 'एक्रनका बच्चाका लागि क्याम्प चलाउनुहुन्छ?',
+    run: 'निःशुल्क सूचीमा राख्नुहोस्। मिति, उमेर, मूल्य र दर्ताको लिङ्क पठाउनुहोस्। धेरैले देखून् भन्ने चाहनुहुन्छ? विशेष स्थान उपलब्ध छन्, सधैं सशुल्क भनेर लेखिन्छ, र निःशुल्क सूचीलाई यो पृष्ठबाट हटाउँदैनन्।',
+    runBtn: 'क्याम्प पठाउनुहोस्', adBtn: 'विशेष सूची',
+  },
+  es: {
+    title: 'Campamentos de verano para niños de Akron, 2027: opciones gratis y baratas, y cuándo inscribirse',
+    description: 'Campamentos de verano gratis y baratos en Akron para 2027: APS Summer Adventure, centros recreativos de la ciudad, Camp Invention, la YMCA, el zoológico y cuándo abre cada inscripción.',
+    h1: 'Campamentos de verano en Akron, 2027',
+    lede: 'Los buenos campamentos se llenan meses antes de que acaben las clases. La mayoría de los detalles de 2027 aún no se publican, así que mostramos lo que hizo cada campamento el verano pasado y cuándo abrió la inscripción. Lo actualizaremos cuando salgan fechas y precios de 2027.',
+    timelineH: 'Cuándo abren las inscripciones',
+    timeline: [
+      ['Ahora', 'La preinscripción de Camp Invention para 2027 ya está abierta.'],
+      ['Febrero', 'La YMCA abrió su campamento de día en febrero el año pasado. Si te inscribes temprano no pagas los $40.'],
+      ['Inicios de primavera', 'Revisa las páginas de campamentos del Akron Zoo y del Akron Children\'s Museum.'],
+      ['Abril', 'APS Summer Adventure abrió el 20 de abril el año pasado. Los campamentos de la ciudad en Akron RecDesk ya estaban abiertos para entonces.'],
+    ],
+    listH: 'Los campamentos',
+    all: 'Todos', freeF: 'Opciones gratis', aidF: 'Ayuda para pagar',
+    featuredH: 'Campamentos destacados',
+    featuredTag: 'Destacado · anuncio pagado',
+    who: 'Para quién', where: 'Dónde', cost: 'Costo', when: 'Inscripción',
+    free: 'Gratis', aid: 'Ayuda económica',
+    go: 'Detalles',
+    payH: 'Ayuda para pagar el campamento',
+    pay: [
+      'La Akron Area YMCA ofrece ayuda económica a familias que califican, y sus campamentos aceptan cuidado infantil con fondos públicos (Title XX). Pregunta en la sede antes de pagar el precio completo.',
+      'Si tu hijo recibe servicios del Summit County Developmental Disabilities Board, pregunta por ayuda para cubrir el campamento.',
+      'Comidas gratis en verano: menores de 18 años pueden recibir desayuno y almuerzo gratis en sitios de la ciudad todo el verano.',
+    ],
+    mealsLink: 'Guía de comidas gratis',
+    runH: '¿Diriges un campamento para niños de Akron?',
+    run: 'Aparece gratis. Mándanos fechas, edades, precio y enlace de inscripción. ¿Quieres más visibilidad? Hay espacios destacados, siempre marcados como pagados, y nunca sacan a los listados gratis de esta página.',
+    runBtn: 'Envíanos tu campamento', adBtn: 'Espacios destacados',
+  },
+}[lang];
+
+const card = (c: Camp, feat = false) => ({ c, feat });
+const items = [...featured.map((c) => card(c, true)), ...regular.map((c) => card(c))];
+const itemList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: T.h1,
+  itemListElement: CAMPS_SCHEMA(),
+};
+function CAMPS_SCHEMA() {
+  return [...featured, ...regular].map((c, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Thing', name: c.name, url: c.url, description: c.what[lang] } }));
+}
+---
+<GuideLayout
+  lang={lang}
+  path="/summer-camps/"
+  title={T.title}
+  description={T.description}
+  h1={T.h1}
+  updated={CAMPS_CHECKED}
+  about={null}
+  sources={[
+    { label: 'Signal Akron: Where to sign up for Akron summer camps (2026)', href: 'https://signalakron.org/where-to-sign-up-for-akron-summer-camp-registration-2026/' },
+    { label: 'Signal Akron: Free summer camps in Akron', href: 'https://signalakron.org/free-summer-camps-in-akron-from-day-camps-to-soccer-clubs/' },
+    { label: 'Akron Public Schools: Summer experiences', href: 'https://ccaa.akronschools.com/expanded-learning/summer-experiences' },
+    { label: 'Camp Invention: Akron 2027', href: 'https://www.invent.org/program-search/camp-invention/oh01/10147' },
+    { label: 'Akron Area YMCA', href: 'https://www.akronymca.org/' },
+    { label: 'Akron Zoo: ZooCamp', href: 'https://akronzoo.org/zoocamp' },
+    { label: 'Akron-Summit County Public Library: Summer Reading', href: 'https://www.akronlibrary.org/summer-reading' },
+  ]}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(itemList)} />
+  <p class="lede">{T.lede}</p>
+
+  <section id="when">
+    <h2>{T.timelineH}</h2>
+    <ul class="places">
+      {T.timeline.map(([w, t]) => <li><strong>{w}</strong><br />{t}</li>)}
+    </ul>
+  </section>
+
+  <section id="camps">
+    <h2>{T.listH}</h2>
+    <div class="filters" role="group" aria-label={T.listH}>
+      <button type="button" data-f="all" aria-pressed="true">{T.all}</button>
+      <button type="button" data-f="free" aria-pressed="false">{T.freeF}</button>
+      <button type="button" data-f="aid" aria-pressed="false">{T.aidF}</button>
+    </div>
+    {featured.length > 0 && <h3 class="camps__band">{T.featuredH}</h3>}
+    <ul class="camps">
+      {items.map(({ c, feat }) => (
+        <li class={`camp${feat ? ' camp--featured' : ''}`} id={c.id} data-free={String(c.free)} data-aid={String(!!c.aid || c.free)}>
+          {feat && <p class="camp__paid">{T.featuredTag}</p>}
+          <h3 class="camp__name"><a href={c.url}>{c.name}</a></h3>
+          <p class="camp__org">{c.org}
+            {c.free && <span class="chip chip--free">{T.free}</span>}
+            {c.aid && <span class="chip chip--aid">{T.aid}</span>}
+          </p>
+          <p class="camp__what">{c.what[lang]}</p>
+          <dl class="camp__facts">
+            <dt>{T.who}</dt><dd>{c.ages[lang]}</dd>
+            <dt>{T.where}</dt><dd>{c.where[lang]}</dd>
+            <dt>{T.cost}</dt><dd>{c.cost[lang]}</dd>
+            <dt>{T.when}</dt><dd>{c.when[lang]}</dd>
+          </dl>
+          <p class="camp__go"><a href={c.url}>{T.go} →</a></p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="paying">
+    <h2>{T.payH}</h2>
+    <ul>{T.pay.map((p) => <li>{p}</li>)}</ul>
+    <p class="btnrow"><a class="btn btn--emerald" href={localize(lang, '/school-meals/')}>{T.mealsLink} →</a></p>
+  </section>
+
+  <section id="list-your-camp" class="runbox">
+    <h2>{T.runH}</h2>
+    <p>{T.run}</p>
+    <p class="btnrow">
+      <a class="btn btn--emerald" href={localize(lang, '/contact/')}>{T.runBtn} →</a>
+      <a class="btn btn--amethyst" href="/advertise/#camps">{T.adBtn} →</a>
+    </p>
+  </section>
+
+  <script>
+    const btns = document.querySelectorAll<HTMLButtonElement>('#camps .filters button');
+    const camps = document.querySelectorAll<HTMLElement>('#camps .camp');
+    btns.forEach((b) => b.addEventListener('click', () => {
+      const f = b.dataset.f;
+      btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      camps.forEach((c) => { c.hidden = f === 'free' ? c.dataset.free !== 'true' : f === 'aid' ? c.dataset.aid !== 'true' : false; });
+    }));
+  </script>
+</GuideLayout>

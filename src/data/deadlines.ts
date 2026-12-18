@@ -44,6 +44,28 @@ export const DEADLINES: Deadline[] = [
     },
   },
   {
+    id: 'board-2027-01-11',
+    date: '2027-01-11',
+    time: '17:30',
+    url: '/school-board/',
+    label: {
+      en: 'Board of Education meeting, 5:30 p.m., 10 N. Main St.',
+      ne: 'शिक्षा बोर्डको बैठक, बेलुका 5:30 बजे, 10 N. Main St.',
+      es: 'Reunión de la Junta de Educación, 5:30 p.m., 10 N. Main St.',
+    },
+  },
+  {
+    id: 'board-2027-01-25',
+    date: '2027-01-25',
+    time: '17:30',
+    url: '/school-board/',
+    label: {
+      en: 'Board of Education meeting, 5:30 p.m., 10 N. Main St.',
+      ne: 'शिक्षा बोर्डको बैठक, बेलुका 5:30 बजे, 10 N. Main St.',
+      es: 'Reunión de la Junta de Educación, 5:30 p.m., 10 N. Main St.',
+    },
+  },
+  {
     id: 'specialty-results',
     date: '2027-02-06',
     url: '/enrollment/#open-enrollment',

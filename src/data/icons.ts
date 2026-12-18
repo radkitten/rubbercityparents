@@ -13,6 +13,7 @@ export const PAGE_ICONS: Record<string, [IconName, Gem]> = {
   '/iep-504/': ['puzzle', 'amethyst'],
   '/school-board/': ['megaphone', 'ruby'],
   '/events/': ['party', 'ruby'],
+  '/summer-camps/': ['tent', 'teal'],
   '/families/lgbtq/': ['rainbow', 'ruby'],
   '/families/new-to-akron/': ['globe', 'sapphire'],
   '/families/caregivers/': ['home', 'emerald'],
