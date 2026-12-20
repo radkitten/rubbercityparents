@@ -37,14 +37,16 @@ const P = {
   civic: { name: 'Akron Civic Theatre', address: '182 S. Main St.', area: 'Downtown' },
   kidsMuseum: { name: "Akron Children's Museum", address: '216 S. Main St.', area: 'Downtown' },
   artMuseum: { name: 'Akron Art Museum', address: '1 S. High St.', area: 'Downtown' },
+  lock3: { name: 'Lock 3', address: '200 S. Main St.', area: 'Downtown' },
+  zoo: { name: 'Akron Zoo', address: '500 Edgewood Ave.', area: 'West Akron' },
 } satisfies Record<string, Place>;
 
 const SMP = 'Summit Metro Parks';
 const SIGNAL = 'Signal Akron holiday events list';
 const FREE_NO_FEE: T = { en: 'No fee listed', ne: 'कुनै शुल्क उल्लेख छैन', es: 'Sin costo indicado' };
 
-// Akron Art Museum: free every Thursday, noon to 9 p.m. Closed Christmas Eve (Thu Dec 24, 2026).
-const FREE_THURSDAYS = ['2026-12-17', '2026-12-31', '2027-01-07', '2027-01-14', '2027-01-21', '2027-01-28'].map<Event>((date) => ({
+// Akron Art Museum: free every Thursday, noon to 9 p.m. Closed Christmas Eve (Thu Dec 24, 2026). Checked Dec 20, 2026.
+const FREE_THURSDAYS = ['2026-12-31', '2027-01-07', '2027-01-14', '2027-01-21', '2027-01-28'].map<Event>((date) => ({
   id: `aam-free-thursday-${date}`,
   date,
   start: '12:00',
@@ -63,51 +65,6 @@ const FREE_THURSDAYS = ['2026-12-17', '2026-12-31', '2027-01-07', '2027-01-14', 
 
 export const EVENTS: Event[] = [
   ...FREE_THURSDAYS,
-  {
-    id: 'lib-nw-winter-open-house-2026',
-    date: '2026-12-19', start: '10:30', end: '12:30',
-    title: 'Winter Open House',
-    what: { en: 'Winter open house at the library.', ne: 'पुस्तकालयमा जाडोको खुला कार्यक्रम।', es: 'Puertas abiertas de invierno en la biblioteca.' },
-    place: P.libNW, cost: 'free',
-    url: 'https://services.akronlibrary.org/event/17481357', source: SIGNAL,
-  },
-  {
-    id: 'smp-winter-ornaments-2026',
-    date: '2026-12-19', start: '11:00', end: '13:00',
-    title: 'Drop-In: Winter Ornaments',
-    what: {
-      en: 'Paint a wood ornament inspired by nature and take it home. All ages, drop in, while supplies last.',
-      ne: 'प्रकृतिबाट प्रेरित काठको गहना रङ लगाएर घर लैजानुहोस्। सबै उमेर, जुनसुकै बेला आउनुहोस्, सामग्री रहुन्जेल।',
-      es: 'Pinta un adorno de madera inspirado en la naturaleza y llévatelo. Todas las edades, sin cita, hasta agotar materiales.',
-    },
-    place: P.natureRealm, cost: 'free', price: FREE_NO_FEE,
-    url: 'https://www.summitmetroparks.org/program-events/winter-ornaments/', source: SMP,
-  },
-  {
-    id: 'tubachristmas-2026',
-    date: '2026-12-19', start: '12:00', end: '13:30',
-    title: 'TubaChristmas',
-    what: {
-      en: 'A stage full of tubas playing holiday songs. A second show starts at 2:30 p.m.',
-      ne: 'धेरै ट्युबाले चाडपर्वका गीत बजाउने कार्यक्रम। दोस्रो कार्यक्रम दिउँसो 2:30 मा।',
-      es: 'Un escenario lleno de tubas tocando canciones navideñas. Segunda función a las 2:30 p.m.',
-    },
-    place: P.ejThomas, cost: 'free',
-    url: 'https://calendar.uakron.edu/event/26876-tubachristmas-2026-1200pm', source: SIGNAL,
-  },
-  {
-    id: 'civic-holiday-movies-2026',
-    date: '2026-12-19', start: '14:00',
-    title: 'Holiday Movies: Elf and The Polar Express',
-    what: {
-      en: '"Elf" at 2 p.m. and "The Polar Express" at 6 p.m. Doors open at 1 p.m.',
-      ne: '"Elf" दिउँसो 2 बजे र "The Polar Express" बेलुका 6 बजे। ढोका 1 बजे खुल्छ।',
-      es: '"Elf" a las 2 p.m. y "The Polar Express" a las 6 p.m. Abren a la 1 p.m.',
-    },
-    place: P.civic, cost: 'free',
-    note: { en: 'Free, but you need tickets.', ne: 'निःशुल्क, तर टिकट चाहिन्छ।', es: 'Gratis, pero necesitas boletos.' },
-    url: 'https://akroncivic.com/wayside-holiday-movie-elf-and-the-polar-express-2026-12-19', source: SIGNAL,
-  },
   {
     id: 'smp-campfire-open-house-2026',
     date: '2026-12-20', start: '12:00', end: '15:00',
@@ -250,8 +207,8 @@ export const EVENTS: Event[] = [
     date: '2027-01-20', start: '10:30', end: '11:30',
     title: 'Kinderealm: Sleeping Seeds',
     what: { en: 'Nature class for ages 3 to 6 with a grown-up.', ne: '3 देखि 6 वर्षका बच्चा र अभिभावकका लागि प्रकृति कक्षा।', es: 'Clase de naturaleza para niños de 3 a 6 años con un adulto.' },
-    place: P.liberty, cost: 'free',
-    note: { en: 'Registration required.', ne: 'दर्ता आवश्यक।', es: 'Requiere inscripción.' },
+    place: P.liberty, cost: 'free', price: { en: 'Free', ne: 'निःशुल्क', es: 'Gratis' },
+    note: { en: 'Registration required, opened Dec. 1. A few spots left as of Dec. 20.', ne: 'दर्ता आवश्यक, डिसेम्बर 1 देखि खुला। डिसेम्बर 20 सम्म केही ठाउँ बाँकी।', es: 'Requiere inscripción, abrió el 1 de dic. Quedaban pocos lugares al 20 de dic.' },
     url: 'https://www.summitmetroparks.org/program-events/kinderealm-sleeping-seeds-2/', source: SMP,
   },
   {
@@ -275,9 +232,82 @@ export const EVENTS: Event[] = [
     id: 'smp-whodunnit-tracks-2027-01-31',
     date: '2027-01-31', start: '14:00', end: '15:30',
     title: 'Whodunnit? Tracks for Kids',
-    what: { en: 'Be an animal detective and read tracks in the snow.', ne: 'जनावरको जासुस बनेर हिउँमा पाइला पढ्नुहोस्।', es: 'Sé detective de animales y lee huellas en la nieve.' },
-    place: { name: 'Summit Metro Parks (see link for location)', area: 'Summit County' }, cost: 'free', price: FREE_NO_FEE,
+    what: { en: 'Be an animal detective: learn tracking, solve a mystery, then hunt for tracks outside. For school-age kids and teens.', ne: 'जनावरको जासुस बन्नुहोस्: पाइला चिन्न सिक्नुहोस्, रहस्य सुल्झाउनुहोस्, अनि बाहिर पाइला खोज्नुहोस्। स्कुल उमेरका बच्चा र किशोरका लागि।', es: 'Sé detective de animales: aprende a rastrear, resuelve un misterio y busca huellas afuera. Para niños en edad escolar y adolescentes.' },
+    place: { name: 'Summit Lake Nature Center', address: '411 Ira Ave.', area: 'South Akron' }, cost: 'free', price: FREE_NO_FEE,
     url: 'https://www.summitmetroparks.org/program-events/whodunnit-tracks-for-kids-2/', source: SMP,
+  },
+  {
+    id: 'smp-jolly-for-holly-2026',
+    date: '2026-12-23', start: '13:00', end: '14:30',
+    title: 'Jolly for Holly',
+    what: {
+      en: 'Naturalist-led hike on the 1.4-mile Alder Trail about how hollies stay green all winter. All ages.',
+      ne: 'होली बोट जाडोभर कसरी हरियो रहन्छ भनेर प्रकृतिविद्सँग 1.4 माइलको Alder Trail मा हिँडाइ। सबै उमेर।',
+      es: 'Caminata guiada por un naturalista en el Alder Trail de 1.4 millas sobre cómo el acebo sigue verde todo el invierno. Todas las edades.',
+    },
+    place: { name: 'Goodyear Heights Metro Park, Pioneer Area', address: '550 Frazier Ave.', area: 'East Akron' }, cost: 'free', price: FREE_NO_FEE,
+    url: 'https://www.summitmetroparks.org/program-events/jolly-for-holly-2/', source: SMP,
+  },
+  {
+    id: 'lock3-santa-2026-12-23',
+    date: '2026-12-23', start: '18:00', end: '20:00',
+    title: 'Visit with Santa at Lock 3',
+    what: {
+      en: 'Last Santa night of the season at Winterblast. Free to get in. Skating costs extra.',
+      ne: 'Winterblast मा यो सिजनको अन्तिम सान्ता रात। प्रवेश निःशुल्क। स्केटिङको छुट्टै शुल्क।',
+      es: 'Última noche con Santa de la temporada en Winterblast. Entrada gratis. Patinar cuesta aparte.',
+    },
+    place: P.lock3, cost: 'free',
+    url: 'https://www.akronohio.gov/departments/lock_3/winterblast.php', source: 'City of Akron',
+  },
+  {
+    id: 'aam-mlk-day-2027',
+    date: '2027-01-18', start: '12:00', end: '17:00',
+    title: 'MLK Day at the Akron Art Museum',
+    what: {
+      en: 'Free museum day for MLK Day. No school that day.',
+      ne: 'MLK दिवसमा संग्रहालय निःशुल्क। त्यो दिन स्कुल बिदा।',
+      es: 'Museo gratis por el Día de MLK. No hay clases ese día.',
+    },
+    place: P.artMuseum, cost: 'free',
+    url: 'https://akronartmuseum.org/calendar/', source: 'Akron Art Museum',
+  },
+  {
+    id: 'zoo-mlk-day-2027',
+    date: '2027-01-18', start: '11:00', end: '16:00',
+    title: 'Martin Luther King Jr. Day at the Akron Zoo',
+    what: {
+      en: 'Free zoo admission for everyone to honor Dr. King. Parking is free too.',
+      ne: 'डा. किङको सम्मानमा सबैका लागि चिडियाखाना निःशुल्क। पार्किङ पनि निःशुल्क।',
+      es: 'Entrada gratis al zoológico para todos en honor al Dr. King. El estacionamiento también es gratis.',
+    },
+    place: P.zoo, cost: 'free',
+    url: 'https://www.akronzoo.org/martin-luther-king-jr-day', source: 'Akron Zoo',
+  },
+  {
+    id: 'smp-hot-chocolate-hike-2027',
+    date: '2027-01-23', start: '12:00', end: '13:30',
+    title: 'Hot Chocolate Hike',
+    what: {
+      en: 'Grab hot chocolate (or bring your own drink) and hike the 1.3-mile Firefly Trail. All ages. Dress for the weather.',
+      ne: 'तातो चकलेट लिनुहोस् (वा आफ्नै पेय ल्याउनुहोस्) र 1.3 माइलको Firefly Trail हिँड्नुहोस्। सबै उमेर। मौसमअनुसार लुगा लगाउनुहोस्।',
+      es: 'Toma chocolate caliente (o trae tu bebida) y camina el Firefly Trail de 1.3 millas. Todas las edades. Vístete para el clima.',
+    },
+    place: { name: 'Munroe Falls Metro Park, Lake Area', address: '521 S. River Rd., Munroe Falls', area: 'Munroe Falls' }, cost: 'free', price: FREE_NO_FEE,
+    url: 'https://www.summitmetroparks.org/program-events/hot-chocolate-hike-2/', source: SMP,
+  },
+  {
+    id: 'dap-frost-fest-2027',
+    date: '2027-01-23', start: '12:00', end: '17:00',
+    title: 'Downtown Akron Frost Fest',
+    what: {
+      en: 'Ice carving, costumed characters, kids activities, live music and a hot cocoa and cookie crawl around downtown, plus Winterblast at Lock 3.',
+      ne: 'डाउनटाउनभरि बरफ कुँद्ने, पोशाक लगाएका पात्र, बच्चाका गतिविधि, लाइभ संगीत र तातो कोको र कुकी घुमाइ, साथै Lock 3 मा Winterblast।',
+      es: 'Esculturas de hielo, personajes disfrazados, actividades para niños, música en vivo y una ruta de chocolate caliente y galletas por el centro, más Winterblast en Lock 3.',
+    },
+    place: { name: 'Downtown Akron and Lock 3', area: 'Downtown' }, cost: 'free', price: FREE_NO_FEE,
+    note: { en: 'Skating at Lock 3 costs extra.', ne: 'Lock 3 मा स्केटिङको छुट्टै शुल्क।', es: 'Patinar en Lock 3 cuesta aparte.' },
+    url: 'https://www.downtownakron.com/event/2027-downtown-akron-frost-fest', source: 'Downtown Akron Partnership',
   },
 ];
 
@@ -286,30 +316,44 @@ export interface Ongoing { id: string; until: string; title: string; what: T; pl
 export const ONGOING: Ongoing[] = [
   {
     id: 'lock3-winterblast',
-    until: '2027-02-15', // Winterblast runs select days through Feb. 15 (confirmed Nov 2026)
+    until: '2027-02-15', // Winterblast runs select days through Feb. 15 (confirmed Nov 2026). Holiday hours checked Dec 20, 2026.
     title: 'Winterblast at Lock 3',
     what: {
-      en: 'Free to walk in: holiday displays, Archie the Talking Snowman, the ice rink. Skating costs extra ($10 with skate rental, $5 with your own skates). Wed–Thu 3–9 p.m., Fri–Sat 11 a.m.–11 p.m., Sun 11 a.m.–6 p.m. Closed Mon–Tue.',
-      ne: 'प्रवेश निःशुल्क: चाडपर्वका सजावट, Archie बोल्ने हिउँमानव, आइस रिङ्क। स्केटिङको छुट्टै शुल्क (स्केट भाडासहित $10, आफ्नै स्केटसँग $5)। बुध–बिहि दिउँसो 3–बेलुका 9, शुक्र–शनि बिहान 11–राति 11, आइत बिहान 11–बेलुका 6। सोम–मंगल बन्द।',
-      es: 'Entrada gratis: decoraciones navideñas, Archie el muñeco de nieve que habla, la pista de hielo. Patinar cuesta aparte ($10 con renta de patines, $5 con los tuyos). Mié–jue 3–9 p.m., vie–sáb 11 a.m.–11 p.m., dom 11 a.m.–6 p.m. Cerrado lun–mar.',
+      en: 'Free to walk in: Holiday Lane displays, Archie the Talking Snowman (talks through Dec. 31), the ice rink. Skating costs extra ($10 with skate rental, $5 with your own). Kids 8 and under get a free skate aid for 30 minutes. Wed to Thu 3 to 9 p.m., Fri to Sat 11 a.m. to 11 p.m., Sun 11 a.m. to 6 p.m., closed Mon to Tue. Winter break: open 11 a.m. to 9 p.m. Dec. 21, 22, 23, 28, 29 and 30; 11 a.m. to 6 p.m. Dec. 24, Dec. 31 and MLK Day (Jan. 18). Closed Christmas and New Year\'s Day.',
+      ne: 'प्रवेश निःशुल्क: Holiday Lane सजावट, Archie बोल्ने हिउँमानव (डिसेम्बर 31 सम्म बोल्छ), आइस रिङ्क। स्केटिङको छुट्टै शुल्क (स्केट भाडासहित $10, आफ्नै स्केटसँग $5)। 8 वर्ष र कमका बच्चालाई 30 मिनेट निःशुल्क स्केट सहायक। बुध देखि बिहि दिउँसो 3 देखि बेलुका 9, शुक्र देखि शनि बिहान 11 देखि राति 11, आइत बिहान 11 देखि बेलुका 6, सोम र मंगल बन्द। जाडो बिदा: डिसेम्बर 21, 22, 23, 28, 29 र 30 बिहान 11 देखि राति 9; डिसेम्बर 24, 31 र MLK दिवस (जनवरी 18) बिहान 11 देखि बेलुका 6। क्रिसमस र नयाँ वर्षको दिन बन्द।',
+      es: 'Entrada gratis: decoraciones de Holiday Lane, Archie el muñeco de nieve que habla (hasta el 31 de dic.), la pista de hielo. Patinar cuesta aparte ($10 con renta de patines, $5 con los tuyos). Niños de 8 años o menos usan gratis un apoyo para patinar por 30 minutos. Mié a jue 3 a 9 p.m., vie a sáb 11 a.m. a 11 p.m., dom 11 a.m. a 6 p.m., cerrado lun y mar. Vacaciones: abierto 11 a.m. a 9 p.m. el 21, 22, 23, 28, 29 y 30 de dic.; 11 a.m. a 6 p.m. el 24 y 31 de dic. y el Día de MLK (18 de ene.). Cerrado en Navidad y Año Nuevo.',
     },
-    place: { name: 'Lock 3', address: '200 S. Main St.', area: 'Downtown' },
+    place: P.lock3,
     cost: 'free',
-    price: { en: 'Free entry · skating $5–$10', ne: 'निःशुल्क प्रवेश · स्केटिङ $5–$10', es: 'Entrada gratis · patinar $5–$10' },
-    url: 'https://akronohio.gov/departments/lock_3/winter_activities.php',
+    price: { en: 'Free entry · skating $5 to $10', ne: 'निःशुल्क प्रवेश · स्केटिङ $5 देखि $10', es: 'Entrada gratis · patinar $5 a $10' },
+    url: 'https://www.akronohio.gov/departments/lock_3/winterblast.php',
+  },
+  {
+    id: 'acm-delight-nights',
+    until: '2027-01-31', // "Every Thursday", no end date posted. Re-check monthly.
+    title: "Delight Nights at Akron Children's Museum",
+    what: {
+      en: 'Thursday nights, 5 to 8 p.m. Cheaper evening play. No registration. Bring a bag of clean recyclables for the makerspace if you can. Check the museum before holiday Thursdays.',
+      ne: 'हरेक बिहिबार बेलुका 5 देखि 8। सस्तो साँझको खेल। दर्ता चाहिँदैन। सके मेकरस्पेसका लागि सफा पुनःप्रयोग सामग्रीको झोला ल्याउनुहोस्। चाडपर्वका बिहिबार अघि संग्रहालयमा जाँच्नुहोस्।',
+      es: 'Jueves en la noche, 5 a 8 p.m. Juego por la tarde más barato. Sin inscripción. Si puedes, trae una bolsa de reciclables limpios para el makerspace. Confirma con el museo antes de los jueves festivos.',
+    },
+    place: P.kidsMuseum,
+    cost: 'low',
+    price: { en: '$8, members free', ne: '$8, सदस्य निःशुल्क', es: '$8, miembros gratis' },
+    url: 'https://akronkids.org/calendar/programs/delight-nights-every-thursday',
   },
   {
     id: 'hower-house-holiday',
     until: '2026-12-27',
     title: 'Holiday Tours at Hower House',
     what: {
-      en: 'A Victorian mansion decorated for the holidays. Thu–Sat noon–3 p.m., Sun 1–4 p.m. Closed Christmas Eve and Christmas.',
-      ne: 'चाडपर्वका लागि सजाइएको पुरानो भिक्टोरियन महल। बिहि–शनि दिउँसो 12–3, आइत 1–4। क्रिसमस इभ र क्रिसमसमा बन्द।',
-      es: 'Una mansión victoriana decorada para las fiestas. Jue–sáb 12–3 p.m., dom 1–4 p.m. Cerrado Nochebuena y Navidad.',
+      en: 'A Victorian mansion decorated for the holidays. Thu to Sat noon to 3 p.m., Sun 1 to 4 p.m. Closed Christmas Eve and Christmas.',
+      ne: 'चाडपर्वका लागि सजाइएको पुरानो भिक्टोरियन महल। बिहि देखि शनि दिउँसो 12 देखि 3, आइत 1 देखि 4। क्रिसमस इभ र क्रिसमसमा बन्द।',
+      es: 'Una mansión victoriana decorada para las fiestas. Jue a sáb 12 a 3 p.m., dom 1 a 4 p.m. Cerrado Nochebuena y Navidad.',
     },
     place: { name: 'Hower House Museum', address: '302 E. Buchtel Ave.', area: 'Downtown / UA' },
     cost: 'low',
-    price: { en: 'Free–$10', ne: 'निःशुल्क–$10', es: 'Gratis–$10' },
+    price: { en: 'Free to $10', ne: 'निःशुल्क देखि $10', es: 'Gratis a $10' },
     url: 'https://www.uakron.edu/howerhousemuseum/visit-us/',
   },
 ];
