@@ -1,0 +1,228 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Rubber City Parents//Events//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Free + cheap kids stuff in Akron (Rubber City Parents)
+X-WR-TIMEZONE:America/New_York
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:lib-kenmore-shrek-2026@rubbercityparents.org
+DTSTAMP:20261226T162709Z
+DTSTART;TZID=America/New_York:20261226T120000
+DTEND;TZID=America/New_York:20261226T130000
+SUMMARY:Deck the Halls with Shrek (Free)
+LOCATION:Kenmore Branch Library\, 969 Kenmore Blvd.
+DESCRIPTION:Shrek-themed holiday fun at the library.\nhttps://services.akronlibrary.org/event/17659342
+URL:https://services.akronlibrary.org/event/17659342
+END:VEVENT
+BEGIN:VEVENT
+UID:smp-cool-winters-hike-2026@rubbercityparents.org
+DTSTAMP:20261226T162709Z
+DTSTART;TZID=America/New_York:20261227T130000
+DTEND;TZID=America/New_York:20261227T143000
+SUMMARY:Cool Winter's Hike (Free)
+LOCATION:F.A. Seiberling Nature Realm\, 1828 Smith Rd.
+DESCRIPTION:A 1.4-mile guided hike on the Seneca Trail. Best for school-age kids and up.\nhttps://www.summitmetroparks.org/program-events/cool-winters-hike/
+URL:https://www.summitmetroparks.org/program-events/cool-winters-hike/
+END:VEVENT
+BEGIN:VEVENT
+UID:acm-make-believe-midnight-2026@rubbercityparents.org
+DTSTAMP:20261226T162709Z
+DTSTART;TZID=America/New_York:20261230T100000
+DTEND;TZID=America/New_York:20261230T180000
+SUMMARY:Make Believe Midnight ($12)
+LOCATION:Akron Children's Museum\, 216 S. Main St.
+DESCRIPTION:A kid-friendly New Year's countdown with crafts and a balloon drop. Pick a session: 10 a.m.\, 1 p.m. or 4 p.m.\nTimed tickets\, can sell out. Buy online.\nhttps://akronkids.org/calendar/special-events/make-believe-midnight-2026
+URL:https://akronkids.org/calendar/special-events/make-believe-midnight-2026
+END:VEVENT
+BEGIN:VEVENT
+UID:smp-schools-out-smores-2026@rubbercityparents.org
+DTSTAMP:20261226T162709Z
+DTSTART;TZID=America/New_York:20261230T123000
+DTEND;TZID=America/New_York:20261230T133000
+SUMMARY:School's Out S'mores (Free)
+LOCATION:F.A. Seiberling Nature Realm\, 1828 Smith Rd.
+DESCRIPTION:Campfire stories and deluxe s'mores with a naturalist. All ages\, while supplies last.\nhttps://www.summitmetroparks.org/program-events/schools-out-smores/
+URL:https://www.summitmetroparks.org/program-events/schools-out-smores/
+END:VEVENT
+BEGIN:VEVENT
+UID:aam-free-thursday-2026-12-31@rubbercityparents.org
+DTSTAMP:20261226T162709Z
+DTSTART;TZID=America/New_York:20261231T120000
+DTEND;TZID=America/New_York:20261231T210000
+SUMMARY:Free Thursday at the Akron Art Museum (Free)
+LOCATION:Akron Art Museum\, 1 S. High St.
+DESCRIPTION:Galleries are free for everyone. Kids 17 and under are free every day.\nhttps://akronartmuseum.org/visit/
+URL:https://akronartmuseum.org/visit/
+END:VEVENT
+BEGIN:VEVENT
+UID:aam-free-thursday-2027-01-07@rubbercityparents.org
+DTSTAMP:20261226T162709Z
+DTSTART;TZID=America/New_York:20270107T120000
+DTEND;TZID=America/New_York:20270107T210000
+SUMMARY:Free Thursday at the Akron Art Museum (Free)
+LOCATION:Akron Art Museum\, 1 S. High St.
+DESCRIPTION:Galleries are free for everyone. Kids 17 and under are free every day.\nhttps://akronartmuseum.org/visit/
+URL:https://akronartmuseum.org/visit/
+END:VEVENT
+BEGIN:VEVENT
+UID:smp-smore-birds-2027@rubbercityparents.org
+DTSTAMP:20261226T162709Z
+DTSTART;TZID=America/New_York:20270109T120000
+DTEND;TZID=America/New_York:20270109T150000
+SUMMARY:S'more Birds\, Please! (Free)
+LOCATION:F.A. Seiberling Nature Realm\, 1828 Smith Rd.
+DESCRIPTION:Campfire open house with birds and s'mores.\nhttps://www.summitmetroparks.org/program-events/smore-birds-please/
+URL:https://www.summitmetroparks.org/program-events/smore-birds-please/
+END:VEVENT
+BEGIN:VEVENT
+UID:aam-free-thursday-2027-01-14@rubbercityparents.org
+DTSTAMP:20261226T162709Z
+DTSTART;TZID=America/New_York:20270114T120000
+DTEND;TZID=America/New_York:20270114T210000
+SUMMARY:Free Thursday at the Akron Art Museum (Free)
+LOCATION:Akron Art Museum\, 1 S. High St.
+DESCRIPTION:Galleries are free for everyone. Kids 17 and under are free every day.\nhttps://akronartmuseum.org/visit/
+URL:https://akronartmuseum.org/visit/
+END:VEVENT
+BEGIN:VEVENT
+UID:smp-nature-tales-2027-01-15@rubbercityparents.org
+DTSTAMP:20261226T162709Z
+DTSTART;TZID=America/New_York:20270115T103000
+DTEND;TZID=America/New_York:20270115T110000
+SUMMARY:Nature Tales (Free)
+LOCATION:Liberty Park Nature Center\, 9999 Liberty Rd.\, Twinsburg
+DESCRIPTION:Nature storytime for little kids with a grown-up.\nhttps://www.summitmetroparks.org/program-events/nature-tales-6/
+URL:https://www.summitmetroparks.org/program-events/nature-tales-6/
+END:VEVENT
+BEGIN:VEVENT
+UID:smp-intro-archery-2027-01-17@rubbercityparents.org
+DTSTAMP:20261226T162709Z
+DTSTART;TZID=America/New_York:20270117T103000
+DTEND;TZID=America/New_York:20270117T120000
+SUMMARY:Intro to Archery ($10)
+LOCATION:Firestone Metro Park
+DESCRIPTION:Learn archery basics. Ages 9 and up\, at least 50 inches tall.\nRegistration required.\nhttps://www.summitmetroparks.org/programs-events/month/2027-01/
+URL:https://www.summitmetroparks.org/programs-events/month/2027-01/
+END:VEVENT
+BEGIN:VEVENT
+UID:smp-drop-in-hibernation-2027@rubbercityparents.org
+DTSTAMP:20261226T162709Z
+DTSTART;TZID=America/New_York:20270117T120000
+DTEND;TZID=America/New_York:20270117T150000
+SUMMARY:Drop-in Discovery: Hibernation (Free)
+LOCATION:Liberty Park Nature Center\, 9999 Liberty Rd.\, Twinsburg
+DESCRIPTION:Drop in and learn how animals make it through winter. All ages.\nhttps://www.summitmetroparks.org/program-events/drop-in-discovery-hibernation/
+URL:https://www.summitmetroparks.org/program-events/drop-in-discovery-hibernation/
+END:VEVENT
+BEGIN:VEVENT
+UID:smp-mlk-seed-balls-2027@rubbercityparents.org
+DTSTAMP:20261226T162709Z
+DTSTART;TZID=America/New_York:20270118T100000
+DTEND;TZID=America/New_York:20270118T120000
+SUMMARY:MLK Day of Service: Seed Balls (Free)
+LOCATION:Towpath Trail (check link for meeting spot)
+DESCRIPTION:Make seed balls for the parks on MLK Day. No school that day.\nRegistration required.\nhttps://www.summitmetroparks.org/programs-events/month/2027-01/
+URL:https://www.summitmetroparks.org/programs-events/month/2027-01/
+END:VEVENT
+BEGIN:VEVENT
+UID:zoo-mlk-day-2027@rubbercityparents.org
+DTSTAMP:20261226T162709Z
+DTSTART;TZID=America/New_York:20270118T110000
+DTEND;TZID=America/New_York:20270118T160000
+SUMMARY:Martin Luther King Jr. Day at the Akron Zoo (Free)
+LOCATION:Akron Zoo\, 500 Edgewood Ave.
+DESCRIPTION:Free zoo admission for everyone to honor Dr. King. Parking is free too.\nhttps://www.akronzoo.org/martin-luther-king-jr-day
+URL:https://www.akronzoo.org/martin-luther-king-jr-day
+END:VEVENT
+BEGIN:VEVENT
+UID:aam-mlk-day-2027@rubbercityparents.org
+DTSTAMP:20261226T162709Z
+DTSTART;TZID=America/New_York:20270118T120000
+DTEND;TZID=America/New_York:20270118T170000
+SUMMARY:MLK Day at the Akron Art Museum (Free)
+LOCATION:Akron Art Museum\, 1 S. High St.
+DESCRIPTION:Free museum day for MLK Day. No school that day.\nhttps://akronartmuseum.org/calendar/
+URL:https://akronartmuseum.org/calendar/
+END:VEVENT
+BEGIN:VEVENT
+UID:smp-kinderealm-2027-01-20@rubbercityparents.org
+DTSTAMP:20261226T162709Z
+DTSTART;TZID=America/New_York:20270120T103000
+DTEND;TZID=America/New_York:20270120T113000
+SUMMARY:Kinderealm: Sleeping Seeds (Free)
+LOCATION:Liberty Park Nature Center\, 9999 Liberty Rd.\, Twinsburg
+DESCRIPTION:Nature class for ages 3 to 6 with a grown-up.\nRegistration required\, opened Dec. 1. A few spots left as of Dec. 20.\nhttps://www.summitmetroparks.org/program-events/kinderealm-sleeping-seeds-2/
+URL:https://www.summitmetroparks.org/program-events/kinderealm-sleeping-seeds-2/
+END:VEVENT
+BEGIN:VEVENT
+UID:aam-free-thursday-2027-01-21@rubbercityparents.org
+DTSTAMP:20261226T162709Z
+DTSTART;TZID=America/New_York:20270121T120000
+DTEND;TZID=America/New_York:20270121T210000
+SUMMARY:Free Thursday at the Akron Art Museum (Free)
+LOCATION:Akron Art Museum\, 1 S. High St.
+DESCRIPTION:Galleries are free for everyone. Kids 17 and under are free every day.\nhttps://akronartmuseum.org/visit/
+URL:https://akronartmuseum.org/visit/
+END:VEVENT
+BEGIN:VEVENT
+UID:smp-hot-chocolate-hike-2027@rubbercityparents.org
+DTSTAMP:20261226T162709Z
+DTSTART;TZID=America/New_York:20270123T120000
+DTEND;TZID=America/New_York:20270123T133000
+SUMMARY:Hot Chocolate Hike (Free)
+LOCATION:Munroe Falls Metro Park\, Lake Area\, 521 S. River Rd.\, Munroe Falls
+DESCRIPTION:Grab hot chocolate (or bring your own drink) and hike the 1.3-mile Firefly Trail. All ages. Dress for the weather.\nhttps://www.summitmetroparks.org/program-events/hot-chocolate-hike-2/
+URL:https://www.summitmetroparks.org/program-events/hot-chocolate-hike-2/
+END:VEVENT
+BEGIN:VEVENT
+UID:dap-frost-fest-2027@rubbercityparents.org
+DTSTAMP:20261226T162709Z
+DTSTART;TZID=America/New_York:20270123T120000
+DTEND;TZID=America/New_York:20270123T170000
+SUMMARY:Downtown Akron Frost Fest (Free)
+LOCATION:Downtown Akron and Lock 3
+DESCRIPTION:Ice carving\, costumed characters\, kids activities\, live music and a hot cocoa and cookie crawl around downtown\, plus Winterblast at Lock 3.\nSkating at Lock 3 costs extra.\nhttps://www.downtownakron.com/event/2027-downtown-akron-frost-fest
+URL:https://www.downtownakron.com/event/2027-downtown-akron-frost-fest
+END:VEVENT
+BEGIN:VEVENT
+UID:smp-kinderealm-2027-01-27@rubbercityparents.org
+DTSTAMP:20261226T162709Z
+DTSTART;TZID=America/New_York:20270127T103000
+DTEND;TZID=America/New_York:20270127T113000
+SUMMARY:Kinderealm: Sleeping Seeds (Free)
+LOCATION:Towpath Trail (check link for meeting spot)
+DESCRIPTION:Nature class for ages 3 to 6 with a grown-up.\nRegistration required.\nhttps://www.summitmetroparks.org/program-events/kinderealm-sleeping-seeds-3/
+URL:https://www.summitmetroparks.org/program-events/kinderealm-sleeping-seeds-3/
+END:VEVENT
+BEGIN:VEVENT
+UID:aam-free-thursday-2027-01-28@rubbercityparents.org
+DTSTAMP:20261226T162709Z
+DTSTART;TZID=America/New_York:20270128T120000
+DTEND;TZID=America/New_York:20270128T210000
+SUMMARY:Free Thursday at the Akron Art Museum (Free)
+LOCATION:Akron Art Museum\, 1 S. High St.
+DESCRIPTION:Galleries are free for everyone. Kids 17 and under are free every day.\nhttps://akronartmuseum.org/visit/
+URL:https://akronartmuseum.org/visit/
+END:VEVENT
+BEGIN:VEVENT
+UID:smp-young-birders-2027-01-30@rubbercityparents.org
+DTSTAMP:20261226T162709Z
+DTSTART;TZID=America/New_York:20270130T100000
+DTEND;TZID=America/New_York:20270130T110000
+SUMMARY:Young Birders: Notable Nuthatches (Free)
+LOCATION:F.A. Seiberling Nature Realm\, 1828 Smith Rd.
+DESCRIPTION:Birdwatching for kids 8 and up.\nhttps://www.summitmetroparks.org/program-events/young-birders-nuthatches/
+URL:https://www.summitmetroparks.org/program-events/young-birders-nuthatches/
+END:VEVENT
+BEGIN:VEVENT
+UID:smp-whodunnit-tracks-2027-01-31@rubbercityparents.org
+DTSTAMP:20261226T162709Z
+DTSTART;TZID=America/New_York:20270131T140000
+DTEND;TZID=America/New_York:20270131T153000
+SUMMARY:Whodunnit? Tracks for Kids (Free)
+LOCATION:Summit Lake Nature Center\, 411 Ira Ave.
+DESCRIPTION:Be an animal detective: learn tracking\, solve a mystery\, then hunt for tracks outside. For school-age kids and teens.\nhttps://www.summitmetroparks.org/program-events/whodunnit-tracks-for-kids-2/
+URL:https://www.summitmetroparks.org/program-events/whodunnit-tracks-for-kids-2/
+END:VEVENT
+END:VCALENDAR

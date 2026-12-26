@@ -1,0 +1,212 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Rubber City Parents//Deadlines//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Akron school days off + deadlines (Rubber City Parents)
+X-WR-TIMEZONE:America/New_York
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:open-enrollment-2027-28@rubbercityparents.org
+DTSTAMP:20261226T162709Z
+DTSTART;TZID=America/New_York:20261215T163000
+SUMMARY:Open enrollment for 2027-28 closes at 4:30 p.m.
+URL:https://rubbercityparents.org/enrollment/#open-enrollment
+END:VEVENT
+BEGIN:VEVENT
+UID:board-2026-12-21@rubbercityparents.org
+DTSTAMP:20261226T162709Z
+DTSTART;TZID=America/New_York:20261221T173000
+SUMMARY:Board of Education meeting\, 5:30 p.m.\, 10 N. Main St.
+URL:https://rubbercityparents.org/school-board/
+END:VEVENT
+BEGIN:VEVENT
+UID:winter-break-starts@rubbercityparents.org
+DTSTAMP:20261226T162709Z
+DTSTART;VALUE=DATE:20261221
+SUMMARY:Winter break starts. No school through Jan. 1
+URL:https://rubbercityparents.org/calendar/
+END:VEVENT
+BEGIN:VEVENT
+UID:board-2027-01-11@rubbercityparents.org
+DTSTAMP:20261226T162709Z
+DTSTART;TZID=America/New_York:20270111T173000
+SUMMARY:Board of Education meeting\, 5:30 p.m.\, 10 N. Main St.
+URL:https://rubbercityparents.org/school-board/
+END:VEVENT
+BEGIN:VEVENT
+UID:board-2027-01-25@rubbercityparents.org
+DTSTAMP:20261226T162709Z
+DTSTART;TZID=America/New_York:20270125T173000
+SUMMARY:Board of Education meeting\, 5:30 p.m.\, 10 N. Main St.
+URL:https://rubbercityparents.org/school-board/
+END:VEVENT
+BEGIN:VEVENT
+UID:specialty-results@rubbercityparents.org
+DTSTAMP:20261226T162709Z
+DTSTART;VALUE=DATE:20270206
+SUMMARY:Specialty school placement emails go out
+URL:https://rubbercityparents.org/enrollment/#open-enrollment
+END:VEVENT
+BEGIN:VEVENT
+UID:aps-staff-start@rubbercityparents.org
+DTSTAMP:20261226T162709Z
+DTSTART;VALUE=DATE:20260824
+DTEND;VALUE=DATE:20260827
+SUMMARY:APS: No school for students (staff training day)
+URL:https://rubbercityparents.org/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aps-first-day@rubbercityparents.org
+DTSTAMP:20261226T162709Z
+DTSTART;VALUE=DATE:20260827
+DTEND;VALUE=DATE:20260828
+SUMMARY:APS: First day of school
+URL:https://rubbercityparents.org/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aps-labor-day@rubbercityparents.org
+DTSTAMP:20261226T162709Z
+DTSTART;VALUE=DATE:20260907
+DTEND;VALUE=DATE:20260908
+SUMMARY:APS: Labor Day (no school)
+URL:https://rubbercityparents.org/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aps-pd-sep@rubbercityparents.org
+DTSTAMP:20261226T162709Z
+DTSTART;VALUE=DATE:20260925
+DTEND;VALUE=DATE:20260926
+SUMMARY:APS: No school for students (staff training day)
+URL:https://rubbercityparents.org/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aps-pd-nov@rubbercityparents.org
+DTSTAMP:20261226T162709Z
+DTSTART;VALUE=DATE:20261103
+DTEND;VALUE=DATE:20261104
+SUMMARY:APS: No school for students (staff training day)
+URL:https://rubbercityparents.org/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aps-conf-nov@rubbercityparents.org
+DTSTAMP:20261226T162709Z
+DTSTART;VALUE=DATE:20261125
+DTEND;VALUE=DATE:20261126
+SUMMARY:APS: Parent-teacher conferences (no school for students)
+URL:https://rubbercityparents.org/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aps-thanksgiving@rubbercityparents.org
+DTSTAMP:20261226T162709Z
+DTSTART;VALUE=DATE:20261126
+DTEND;VALUE=DATE:20261128
+SUMMARY:APS: Thanksgiving break (no school)
+URL:https://rubbercityparents.org/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aps-winter-break@rubbercityparents.org
+DTSTAMP:20261226T162709Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20270102
+SUMMARY:APS: Winter break (no school)
+URL:https://rubbercityparents.org/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aps-records-day@rubbercityparents.org
+DTSTAMP:20261226T162709Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:APS: Records day (no school for students)
+URL:https://rubbercityparents.org/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aps-mlk@rubbercityparents.org
+DTSTAMP:20261226T162709Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:APS: Martin Luther King Jr. Day (no school)
+URL:https://rubbercityparents.org/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aps-pd-jan@rubbercityparents.org
+DTSTAMP:20261226T162709Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:APS: No school for students (staff training day)
+URL:https://rubbercityparents.org/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aps-conf-feb@rubbercityparents.org
+DTSTAMP:20261226T162709Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270213
+SUMMARY:APS: Parent-teacher conferences (no school for students)
+URL:https://rubbercityparents.org/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aps-presidents@rubbercityparents.org
+DTSTAMP:20261226T162709Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:APS: Presidents' Day (no school)
+URL:https://rubbercityparents.org/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aps-good-friday@rubbercityparents.org
+DTSTAMP:20261226T162709Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270327
+SUMMARY:APS: Good Friday (no school)
+URL:https://rubbercityparents.org/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aps-spring-break@rubbercityparents.org
+DTSTAMP:20261226T162709Z
+DTSTART;VALUE=DATE:20270329
+DTEND;VALUE=DATE:20270403
+SUMMARY:APS: Spring break (no school)
+URL:https://rubbercityparents.org/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aps-pd-may@rubbercityparents.org
+DTSTAMP:20261226T162709Z
+DTSTART;VALUE=DATE:20270504
+DTEND;VALUE=DATE:20270505
+SUMMARY:APS: No school for students (staff training day)
+URL:https://rubbercityparents.org/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aps-memorial@rubbercityparents.org
+DTSTAMP:20261226T162709Z
+DTSTART;VALUE=DATE:20270531
+DTEND;VALUE=DATE:20270601
+SUMMARY:APS: Memorial Day (no school)
+URL:https://rubbercityparents.org/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aps-last-day@rubbercityparents.org
+DTSTAMP:20261226T162709Z
+DTSTART;VALUE=DATE:20270603
+DTEND;VALUE=DATE:20270604
+SUMMARY:APS: Last day of school
+URL:https://rubbercityparents.org/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
